@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Demo — Full-Chain Comparison</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    background: #f0f2f5;
+    color: #222;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── Top bar ── */
+  .topbar {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .topbar h1 { font-size: 14px; font-weight: 600; color: #fff; }
+  .topbar label { font-size: 12px; color: #aaa; }
+  .topbar select {
+    background: #2a2a3e;
+    color: #ddd;
+    border: 1px solid #444;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .topbar input[type="number"] {
+    background: #2a2a3e;
+    color: #ddd;
+    border: 1px solid #444;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    width: 60px;
+  }
+
+  /* Tab buttons */
+  .tab-group { display: flex; gap: 0; margin-right: 8px; }
+  .tab-btn {
+    background: #2a2a3e;
+    color: #aaa;
+    border: 1px solid #444;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn:first-child { border-radius: 4px 0 0 4px; }
+  .tab-btn:last-child  { border-radius: 0 4px 4px 0; border-left: none; }
+  .tab-btn.active { background: #4f8ef7; color: #fff; border-color: #4f8ef7; }
+
+  /* context toggle buttons */
+  .ctx-group { display: flex; gap: 0; }
+  .ctx-btn {
+    background: #2a2a3e;
+    color: #aaa;
+    border: 1px solid #444;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .ctx-btn:first-child { border-radius: 4px 0 0 4px; }
+  .ctx-btn:last-child  { border-radius: 0 4px 4px 0; border-left: none; }
+  .ctx-btn.active { background: #4f8ef7; color: #fff; border-color: #4f8ef7; }
+
+  .btn-fetch {
+    background: #4f8ef7;
+    color: #fff;
+    border: none;
+    padding: 5px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: auto;
+  }
+  .btn-fetch:disabled { background: #555; cursor: not-allowed; }
+  .btn-fetch:hover:not(:disabled) { background: #3a7be8; }
+
+  .status-bar {
+    font-size: 11px;
+    color: #aaa;
+    min-width: 200px;
+    padding-left: 8px;
+  }
+  .status-bar.error { color: #ff7676; }
+  .status-bar.ok { color: #76d7a0; }
+
+  /* hide/show topbar sections by mode */
+  .topbar-retrieve { display: flex; align-items: center; gap: 16px; }
+  .topbar-chat     { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+  body.mode-chat .topbar-retrieve { display: none; }
+  body.mode-retrieve .topbar-chat { display: none; }
+
+  /* Loading spinner */
+  .loading {
+    display: none;
+    width: 16px; height: 16px;
+    border: 2px solid #ddd;
+    border-top-color: #4f8ef7;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    flex-shrink: 0;
+  }
+  .loading.show { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Main grid 1:1:4 ── */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 1fr 4fr;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    gap: 0;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    border-right: 1px solid #ddd;
+    background: #fff;
+  }
+  .panel:last-child { border-right: none; }
+
+  .panel-header {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .panel-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+  }
+
+  /* ── Session list ── */
+  .session-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.1s;
+  }
+  .session-item:hover { background: #f5f7ff; }
+  .session-item.active { background: #e8eeff; border-left: 3px solid #4f8ef7; }
+  .session-item .s-key { font-weight: 600; font-size: 11px; color: #333; word-break: break-all; }
+  .session-item .s-meta { font-size: 10px; color: #888; margin-top: 2px; }
+  .session-item .s-badge {
+    display: inline-block;
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-top: 2px;
+    font-weight: 600;
+  }
+  .badge-completed { background: #d4f7d4; color: #2a8a2a; }
+  .badge-in_progress { background: #fff3cd; color: #856404; }
+  .badge-error { background: #fde8e8; color: #cc3333; }
+
+  /* ── Message list ── */
+  .msg-item {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f5f5f5;
+    cursor: default;
+    transition: background 0.1s;
+  }
+  .msg-item.user-msg { cursor: pointer; }
+  .msg-item.user-msg:hover { background: #f0f5ff; }
+  .msg-item.selected {
+    background: #dbeafe;
+    border-left: 3px solid #2563eb;
+  }
+  .msg-item .m-meta {
+    font-size: 10px;
+    color: #aaa;
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .msg-item .m-role {
+    font-weight: 600;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .msg-item.user-msg .m-role { color: #2563eb; }
+  .msg-item:not(.user-msg) .m-role { color: #7c3aed; }
+  .msg-item .m-content {
+    font-size: 12px;
+    color: #333;
+    line-height: 1.5;
+    word-break: break-word;
+    max-height: 64px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+  .msg-item.selected .m-content { max-height: none; -webkit-line-clamp: unset; }
+
+  /* ── Retrieve mode panel (col 3) ── */
+  .retrieve-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .retrieve-toolbar {
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .mode-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #444;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    background: #fff;
+    user-select: none;
+  }
+  .mode-checkbox-label input { cursor: pointer; }
+  .mode-checkbox-label:has(input:checked) { background: #e8eeff; border-color: #4f8ef7; color: #2563eb; }
+
+  .retrieve-results {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* mode result card */
+  .mode-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .mode-card-header {
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #444;
+  }
+  .mode-card-header .mode-badge {
+    font-size: 9px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .badge-loading { background: #fff3cd; color: #856404; }
+  .badge-done    { background: #d4f7d4; color: #2a8a2a; }
+  .badge-error   { background: #fde8e8; color: #cc3333; }
+  .badge-skip    { background: #f3e8ff; color: #7c3aed; }
+
+  .mode-card-body { padding: 10px 12px; min-height: 0; max-height: clamp(180px, 36vh, 360px); overflow-y: auto; }
+
+  .constructed-query {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: #166534;
+    margin-bottom: 8px;
+    word-break: break-word;
+    max-height: 120px;
+    overflow-y: auto;
+  }
+  .constructed-query .cq-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: #4ade80;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .llm-result-box {
+    background: #faf5ff;
+    border: 1px solid #e9d5ff;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: #6b21a8;
+    margin-bottom: 8px;
+  }
+  .llm-result-box .lr-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #a855f7;
+    margin-bottom: 3px;
+  }
+
+  .summary-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: #92400e;
+    margin-bottom: 8px;
+    word-break: break-word;
+    max-height: 120px;
+    overflow-y: auto;
+  }
+  .summary-box .summary-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #d97706;
+    margin-bottom: 3px;
+  }
+
+  /* Memory list */
+  .memory-section {
+    margin-bottom: 0;
+  }
+  .memory-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #2563eb;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .memory-item {
+    font-size: 11px;
+    color: #333;
+    padding: 4px 0;
+    border-bottom: 1px solid #f0f0f0;
+    line-height: 1.4;
+    display: flex;
+    gap: 6px;
+  }
+  .memory-item:last-child { border-bottom: none; }
+  .memory-score {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    color: #4f8ef7;
+    min-width: 36px;
+  }
+  .memory-text { flex: 1; word-break: break-word; }
+  .memory-empty { font-size: 11px; color: #999; font-style: italic; }
+
+  /* ── Chat comparison panel (col 3) ── */
+  .compare-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+  .compare-col {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid #e8e8e8;
+  }
+  .compare-col:last-child { border-right: none; }
+  .compare-col-header {
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    border-bottom: 1px solid #e8e8e8;
+  }
+  .col-no-mem .compare-col-header { background: #f9f9f9; color: #666; }
+  .col-with-mem .compare-col-header { background: #f0f5ff; color: #2563eb; }
+  .compare-col-body { flex: 1; overflow-y: auto; padding: 12px; }
+
+  /* Response bubble */
+  .response-box {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #222;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .response-placeholder {
+    font-size: 12px;
+    color: #bbb;
+    font-style: italic;
+    text-align: center;
+    padding: 32px 12px;
+  }
+  .response-error { color: #cc3333; background: #fff5f5; border-color: #fca5a5; }
+
+  /* Memory section in chat mode */
+  .chat-memory-section {
+    margin-bottom: 12px;
+    padding: 10px;
+    background: #f0f5ff;
+    border: 1px solid #c7d7f9;
+    border-radius: 6px;
+  }
+  .chat-memory-section .memory-section-title { color: #2563eb; margin-bottom: 6px; }
+  .chat-memory-section .memory-item { border-bottom-color: #dbeafe; }
+
+  /* System prompt toggle */
+  .prompt-toggle {
+    font-size: 11px;
+    color: #4f8ef7;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .prompt-box {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 10px;
+    font-family: monospace;
+    color: #444;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+  }
+  .hidden { display: none; }
+
+  /* Query preview */
+  .query-preview {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #166534;
+    margin-bottom: 10px;
+    word-break: break-word;
+  }
+  .query-label { font-size: 10px; font-weight: 700; color: #4ade80; text-transform: uppercase; margin-bottom: 4px; }
+
+  /* Cursor indicator */
+  .cursor-info {
+    font-size: 11px;
+    color: #2563eb;
+    background: #dbeafe;
+    border-radius: 4px;
+    padding: 4px 8px;
+  }
+
+  .retrieve-placeholder {
+    color: #bbb;
+    font-size: 12px;
+    font-style: italic;
+    text-align: center;
+    padding: 32px 12px;
+  }
+
+  /* ── Ignore filter toggle ── */
+  .ignore-toggle-btn {
+    margin-left: auto;
+    background: #2a2a3e;
+    color: #888;
+    border: 1px solid #444;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .ignore-toggle-btn.active {
+    background: #7f1d1d;
+    color: #fca5a5;
+    border-color: #991b1b;
+  }
+  .ignore-toggle-btn:hover { opacity: 0.85; }
+
+  /* 被屏蔽的 session（屏蔽关闭时显示，带红色标注） */
+  .session-item.ignored { opacity: 0.5; border-left: 3px solid #f87171; }
+  .session-item.ignored .s-key { color: #f87171; }
+
+  /* ── Follow 结果 mode ── */
+  body.mode-follow .topbar-retrieve { display: none; }
+  body.mode-follow .topbar-chat     { display: none; }
+  .topbar-follow { display: none; align-items: center; gap: 12px; }
+  body.mode-follow .topbar-follow   { display: flex; }
+
+  .topbar-follow select {
+    background: #2a2a3e; color: #ddd; border: 1px solid #444;
+    padding: 3px 8px; border-radius: 4px; font-size: 12px;
+  }
+
+  /* green dot on messages with follow results */
+  .follow-dot {
+    display: inline-block; width: 7px; height: 7px;
+    border-radius: 50%; background: #22c55e;
+    margin-left: 5px; vertical-align: middle; flex-shrink: 0;
+  }
+
+  /* highlight message rows that have follow results */
+  .msg-item.has-follow { background: #f0fdf4; border-left: 2px solid #86efac; }
+  .msg-item.has-follow:hover { background: #dcfce7; }
+  .msg-item.has-follow.selected { background: #dbeafe; border-left: 3px solid #2563eb; }
+
+  /* follow count badge on session items */
+  .s-follow-count {
+    display: inline-block; font-size: 9px; padding: 1px 6px;
+    border-radius: 3px; background: #dcfce7; color: #166534;
+    font-weight: 600; margin-left: 4px; vertical-align: middle;
+  }
+
+  /* Follow export toolbar inputs */
+  .follow-range-input {
+    background: #2a2a3e; color: #ddd; border: 1px solid #444;
+    padding: 3px 5px; border-radius: 4px; font-size: 12px; width: 52px;
+  }
+  .btn-range {
+    background: #2a2a3e; color: #bbb; border: 1px solid #444;
+    padding: 3px 8px; border-radius: 4px; font-size: 11px; cursor: pointer;
+  }
+  .btn-range:hover { background: #3a3a5e; color: #ddd; }
+  .btn-export {
+    background: #059669; color: #fff; border: none;
+    padding: 4px 12px; border-radius: 4px; font-size: 12px;
+    font-weight: 600; cursor: pointer; margin-left: 4px;
+  }
+  .btn-export:hover:not(:disabled) { background: #047857; }
+  .btn-export:disabled { background: #555; cursor: not-allowed; }
+
+  /* Memory block collapsible */
+  .follow-mem-toggle {
+    flex-shrink: 0; padding: 5px 12px; font-size: 11px; font-weight: 600;
+    color: #555; cursor: pointer; user-select: none;
+    background: #f0f2f5; border-bottom: 1px solid #e0e0e0;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .follow-mem-toggle:hover { background: #e8eaf0; }
+  .follow-mem-wrap { flex-shrink: 0; overflow-y: auto; max-height: 200px; border-bottom: 1px solid #e0e0e0; background: #fafafa; }
+  .follow-mem-body { padding: 8px 12px; }
+</style>
+</head>
+<body class="mode-retrieve">
+
+<!-- Top bar -->
+<div class="topbar">
+  <h1>Memory Demo</h1>
+
+  <!-- Mode tabs -->
+  <div class="tab-group">
+    <button class="tab-btn active" data-mode="retrieve" onclick="switchMode('retrieve')">检索测试</button>
+    <button class="tab-btn" data-mode="chat" onclick="switchMode('chat')">对话测试</button>
+    <button class="tab-btn" data-mode="follow" onclick="switchMode('follow')">Follow 结果</button>
+  </div>
+  <button id="ignoreToggleBtn" class="ignore-toggle-btn active" onclick="toggleIgnoreFilter()" title="切换屏蔽过滤用例">🚫 屏蔽过滤用例</button>
+
+  <!-- Retrieve mode controls -->
+  <div class="topbar-retrieve">
+    <label>Retrieve Window:
+      <input type="number" id="retrieveWindow" value="10" min="1" max="200">
+    </label>
+    <div id="loadingSpinnerRetrieve" class="loading"></div>
+    <div id="cursorDisplayRetrieve" class="cursor-info">点击中间列消息选择对话点</div>
+  </div>
+
+  <!-- Follow mode controls -->
+  <div class="topbar-follow">
+    <label>Run: <select id="followRunSelect" onchange="onFollowRunChange()">
+      <option value="">-- 请先切换到 Follow 模式 --</option>
+    </select></label>
+    <label>Query Mode: <select id="followQModeSelect" onchange="onFollowQModeChange()">
+      <option value="window_generic">window_generic</option>
+      <option value="single">single</option>
+    </select></label>
+  </div>
+
+  <!-- Chat mode controls -->
+  <div class="topbar-chat">
+    <label>Config: <select id="configSelect">
+      <option value="config1.py">config1.py</option>
+    </select></label>
+    <label>Retrieve Mode: <select id="chatRetrieveMode">
+      <option value="single">single</option>
+      <option value="prefixed">prefixed</option>
+      <option value="window_generic">window_generic</option>
+      <option value="window_named">window_named</option>
+      <option value="llm_generated">llm_generated</option>
+    </select></label>
+    <label>Context:
+      <span class="ctx-group">
+        <button class="ctx-btn active" data-val="20" onclick="setContext(this)">20</button>
+        <button class="ctx-btn" data-val="100" onclick="setContext(this)">100</button>
+      </span>
+    </label>
+    <div id="loadingSpinnerChat" class="loading"></div>
+    <button id="fetchBtn" class="btn-fetch" disabled>Fetch ▶</button>
+    <div id="statusMsg" class="status-bar"></div>
+  </div>
+</div>
+
+<!-- Main 3-column grid -->
+<div class="main">
+
+  <!-- Col 1: Session list -->
+  <div class="panel">
+    <div class="panel-header">Sessions</div>
+    <div class="panel-body" id="sessionList">
+      <div style="padding:16px;color:#aaa;font-size:12px;">Loading…</div>
+    </div>
+  </div>
+
+  <!-- Col 2: Message preview -->
+  <div class="panel">
+    <div class="panel-header" id="msgPanelHeader">Messages</div>
+    <div class="panel-body" id="msgList">
+      <div style="padding:16px;color:#aaa;font-size:12px;">← Select a session</div>
+    </div>
+  </div>
+
+  <!-- Col 3: Mode-dependent content -->
+  <div class="panel" style="background:#f8f9fa; display:flex; flex-direction:column;" id="col3Panel">
+
+    <!-- Retrieve mode -->
+    <div id="retrieveView" class="retrieve-panel">
+      <div class="retrieve-toolbar" id="retrieveToolbar">
+        <label class="mode-checkbox-label">
+          <input type="checkbox" value="single" checked> single
+        </label>
+        <label class="mode-checkbox-label">
+          <input type="checkbox" value="prefixed" checked> prefixed
+        </label>
+        <label class="mode-checkbox-label">
+          <input type="checkbox" value="window_generic" checked> window_generic
+        </label>
+        <label class="mode-checkbox-label">
+          <input type="checkbox" value="window_named" checked> window_named
+        </label>
+        <label class="mode-checkbox-label">
+          <input type="checkbox" value="llm_generated" checked> llm_generated
+        </label>
+      </div>
+      <div class="retrieve-results" id="retrieveResults">
+        <div class="retrieve-placeholder">← 选择 Session，点击用户消息开始检索</div>
+      </div>
+    </div>
+
+    <!-- Follow 结果 mode -->
+    <div id="followView" style="display:none; flex:1; min-height:0; overflow:hidden; flex-direction:column;">
+      <!-- Export toolbar -->
+      <div class="retrieve-toolbar" style="flex-wrap:wrap; gap:8px;">
+        <span style="font-size:11px;color:#666;font-weight:600;">导出范围</span>
+        <label style="font-size:11px;color:#aaa;display:flex;align-items:center;gap:4px;">
+          cursor <input class="follow-range-input" type="number" id="exportFrom" min="1" placeholder="from">
+          ~ <input class="follow-range-input" type="number" id="exportTo" min="1" placeholder="to">
+        </label>
+        <button class="btn-range" onclick="setExportRange('all')">全部</button>
+        <button class="btn-range" onclick="setExportRange('loaded')">已加载范围</button>
+        <label style="font-size:11px;color:#aaa;display:flex;align-items:center;gap:4px;">
+          <input type="checkbox" id="exportWithHistory"> 含对话历史
+        </label>
+        <button class="btn-export" id="exportBtn" onclick="doExport()">导出 ▼</button>
+        <span id="followExportStatus" class="status-bar"></span>
+      </div>
+      <!-- Memory block (collapsible) -->
+      <div id="followMemToggle" class="follow-mem-toggle">
+        <span id="followMemArrow">▶</span>
+        <span>Retrieved Memories</span>
+        <span id="followMemCount" style="font-size:10px;color:#22c55e;font-weight:normal;margin-left:4px;"></span>
+      </div>
+      <div id="followMemWrap" class="follow-mem-wrap hidden">
+        <div class="follow-mem-body" id="followMemBody"></div>
+      </div>
+      <!-- Comparison columns -->
+      <div class="compare-panel" style="flex:1; min-height:0;">
+        <div class="compare-col col-no-mem" style="min-height:0;">
+          <div class="compare-col-header">No Memory</div>
+          <div class="compare-col-body" id="followColNoMem" style="min-height:0;">
+            <div class="response-placeholder">← 加载 Run 文件后，点击带 ● 标记的消息</div>
+          </div>
+        </div>
+        <div class="compare-col col-with-mem" style="min-height:0;">
+          <div class="compare-col-header" id="followColWithMemHdr">With Memory</div>
+          <div class="compare-col-body" id="followColWithMem" style="min-height:0;">
+            <div class="response-placeholder">← 加载 Run 文件后，点击带 ● 标记的消息</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat mode -->
+    <div id="chatView" style="display:none; flex:1; min-height:0; overflow:hidden; flex-direction:column;">
+      <div class="panel-header" style="flex-shrink:0;">Comparison</div>
+      <div class="compare-panel" style="flex:1; min-height:0;">
+        <div class="compare-col col-no-mem">
+          <div class="compare-col-header">No Memory</div>
+          <div class="compare-col-body" id="colNoMem">
+            <div class="response-placeholder">Fetch to see response</div>
+          </div>
+        </div>
+        <div class="compare-col col-with-mem">
+          <div class="compare-col-header">With Memory</div>
+          <div class="compare-col-body" id="colWithMem">
+            <div class="response-placeholder">Fetch to see response</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+'use strict';
+// ── Constants ───────────────────────────────────────────────────────────────
+const MODE_LABELS = {
+  single:         'Single',
+  prefixed:       'Prefixed',
+  window_generic: 'Window Generic',
+  window_named:   'Window Named',
+  llm_generated:  'LLM Generated',
+};
+const LS_MODES_KEY = 'memory_demo_selected_modes';
+
+// ── State ──────────────────────────────────────────────────────────────────
+let state = {
+  appMode: 'retrieve',  // 'retrieve' | 'chat' | 'follow'
+  sessions: [],
+  activeSessionKey: null,
+  messages: [],
+  selectedMsgIndex: null,   // null = nothing selected (never 0; msg index is 1-based)
+  baeName: '',
+  userName: 'user',
+  contextWindow: 20,
+  retrieveReqId: 0,         // incremented per runRetrieveAll call; stale responses are discarded
+  chatInFlight: false,      // prevents duplicate fetch while waiting for LLM response
+  // Ignore filter
+  ignoreSet: new Set(),       // session_key 集合，来自 /api/ignore-list
+  ignoreActive: true,         // 屏蔽过滤是否开启
+  // Follow mode
+  followRunFile: null,
+  followRecords: {},        // JSON.stringify([session_key, msg_cursor, query_mode]) -> record
+  followQueryMode: 'window_generic',
+  followReqId: 0,           // incremented per loadFollowRecords call; stale responses are discarded
+};
+
+// ── DOM ────────────────────────────────────────────────────────────────────
+const sessionList        = document.getElementById('sessionList');
+const msgList            = document.getElementById('msgList');
+const msgPanelHeader     = document.getElementById('msgPanelHeader');
+const fetchBtn           = document.getElementById('fetchBtn');
+const statusMsg          = document.getElementById('statusMsg');
+const configSelect         = document.getElementById('configSelect');
+const chatRetrieveMode     = document.getElementById('chatRetrieveMode');
+const retrieveWindow     = document.getElementById('retrieveWindow');
+const retrieveResults    = document.getElementById('retrieveResults');
+const cursorDisplayRetrieve = document.getElementById('cursorDisplayRetrieve');
+const loadingSpinnerRetrieve = document.getElementById('loadingSpinnerRetrieve');
+const loadingSpinnerChat = document.getElementById('loadingSpinnerChat');
+const colNoMem           = document.getElementById('colNoMem');
+const colWithMem         = document.getElementById('colWithMem');
+const retrieveView       = document.getElementById('retrieveView');
+const chatView           = document.getElementById('chatView');
+const followView         = document.getElementById('followView');
+const ignoreToggleBtn    = document.getElementById('ignoreToggleBtn');
+const followColNoMem     = document.getElementById('followColNoMem');
+const followColWithMem   = document.getElementById('followColWithMem');
+const followColWithMemHdr = document.getElementById('followColWithMemHdr');
+const followMemToggle    = document.getElementById('followMemToggle');
+const followMemWrap      = document.getElementById('followMemWrap');
+const followMemBody      = document.getElementById('followMemBody');
+const followMemArrow     = document.getElementById('followMemArrow');
+const followMemCount     = document.getElementById('followMemCount');
+const followRunSelect    = document.getElementById('followRunSelect');
+const followQModeSelect  = document.getElementById('followQModeSelect');
+const exportFromInput    = document.getElementById('exportFrom');
+const exportToInput      = document.getElementById('exportTo');
+const exportWithHistory  = document.getElementById('exportWithHistory');
+const exportBtn          = document.getElementById('exportBtn');
+const followExportStatus = document.getElementById('followExportStatus');
+
+// ── localStorage: selected modes ───────────────────────────────────────────
+function saveSelectedModes() {
+  const checked = [...document.querySelectorAll('#retrieveToolbar input[type=checkbox]')]
+    .filter(cb => cb.checked).map(cb => cb.value);
+  localStorage.setItem(LS_MODES_KEY, JSON.stringify(checked));
+}
+
+function loadSelectedModes() {
+  const saved = localStorage.getItem(LS_MODES_KEY);
+  if (!saved) return;
+  try {
+    const modes = JSON.parse(saved);
+    document.querySelectorAll('#retrieveToolbar input[type=checkbox]').forEach(cb => {
+      cb.checked = modes.includes(cb.value);
+    });
+  } catch (_) {}
+}
+
+function getSelectedModes() {
+  return [...document.querySelectorAll('#retrieveToolbar input[type=checkbox]')]
+    .filter(cb => cb.checked).map(cb => cb.value);
+}
+
+document.querySelectorAll('#retrieveToolbar input[type=checkbox]').forEach(cb => {
+  cb.addEventListener('change', saveSelectedModes);
+});
+
+// ── URL hash state routing ──────────────────────────────────────────────────
+let _restoringFromHash = false;
+
+function pushHash() {
+  if (_restoringFromHash) return;
+  const params = new URLSearchParams();
+  params.set('mode', state.appMode);
+  if (state.activeSessionKey) params.set('session', state.activeSessionKey);
+  if (state.selectedMsgIndex !== null) params.set('msg', String(state.selectedMsgIndex));
+  params.set('ctx', String(state.contextWindow));
+  params.set('qmode', chatRetrieveMode.value || 'single');
+  params.set('rwin', String(Math.max(1, Math.min(500, parseInt(retrieveWindow.value) || 10))));
+  location.hash = params.toString();
+}
+
+async function restoreFromHash() {
+  const raw = location.hash.replace(/^#/, '');
+  if (!raw) return;
+  const params = new URLSearchParams(raw);
+
+  _restoringFromHash = true;
+  try {
+    // 1. Mode
+    const mode = params.get('mode');
+    if ((mode === 'chat' || mode === 'retrieve' || mode === 'follow') && mode !== state.appMode) {
+      switchMode(mode);
+    }
+
+    // 2. Query mode and retrieve window (DOM inputs)
+    const qmode = params.get('qmode');
+    if (qmode) chatRetrieveMode.value = qmode;
+    const rwinStr = params.get('rwin');
+    if (rwinStr !== null) {
+      const rwinVal = parseInt(rwinStr);
+      if (!isNaN(rwinVal)) retrieveWindow.value = String(Math.max(1, Math.min(500, rwinVal)));
+    }
+
+    // 3. Context window
+    const ctxStr = params.get('ctx');
+    if (ctxStr !== null) {
+      const ctxVal = parseInt(ctxStr);
+      if (!isNaN(ctxVal)) {
+        state.contextWindow = ctxVal;
+        document.querySelectorAll('.ctx-btn').forEach(b => {
+          b.classList.toggle('active', parseInt(b.dataset.val) === ctxVal);
+        });
+      }
+    }
+
+    // 4. Session (async — must complete before restoring message)
+    const sessionKey = params.get('session');
+    if (sessionKey && sessionKey !== state.activeSessionKey) {
+      await selectSession(sessionKey);
+    }
+
+    // 5. Message (after session messages are loaded)
+    const msgStr = params.get('msg');
+    if (msgStr !== null) {
+      const msgVal = parseInt(msgStr);
+      if (!isNaN(msgVal) && msgVal !== state.selectedMsgIndex) {
+        selectMessage(msgVal);
+      }
+    }
+  } finally {
+    _restoringFromHash = false;
+  }
+}
+
+window.addEventListener('hashchange', () => {
+  if (!_restoringFromHash) restoreFromHash();
+});
+
+// ── Mode switch ─────────────────────────────────────────────────────────────
+function switchMode(mode) {
+  state.appMode = mode;
+  document.body.className = `mode-${mode}`;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const activeBtn = document.querySelector(`.tab-btn[data-mode="${mode}"]`);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  retrieveView.style.display = 'none';
+  chatView.style.display = 'none';
+  followView.style.display = 'none';
+
+  if (mode === 'retrieve') {
+    retrieveView.style.display = 'flex';
+  } else if (mode === 'chat') {
+    chatView.style.display = 'flex';
+  } else if (mode === 'follow') {
+    followView.style.display = 'flex';
+    loadFollowRuns();
+    if (state.messages.length > 0) renderMessageList();
+  }
+  pushHash();
+}
+
+// ── Helpers ────────────────────────────────────────────────────────────────
+function setStatus(msg, type = '') {
+  statusMsg.textContent = msg;
+  statusMsg.className = 'status-bar' + (type ? ' ' + type : '');
+}
+
+function setContext(btn) {
+  document.querySelectorAll('.ctx-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.contextWindow = parseInt(btn.dataset.val);
+  pushHash();
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
+// ── Load sessions ──────────────────────────────────────────────────────────
+async function loadSessions() {
+  try {
+    const res = await fetch('/api/sessions');
+    state.sessions = await res.json();
+    renderSessionList();
+  } catch (e) {
+    sessionList.innerHTML = `<div style="padding:12px;color:#cc3333">Failed to load sessions: ${e}</div>`;
+  }
+}
+
+function followCountForSession(sessionKey) {
+  const cursors = new Set();
+  for (const rec of Object.values(state.followRecords)) {
+    if (rec.session_key === sessionKey && rec.query_mode === state.followQueryMode) {
+      cursors.add(rec.msg_cursor);
+    }
+  }
+  return cursors.size;
+}
+
+function renderSessionList() {
+  if (!state.sessions.length) {
+    sessionList.innerHTML = '<div style="padding:16px;color:#aaa;font-size:12px;">No sessions. Run ingest.py first.</div>';
+    return;
+  }
+  let html = '';
+  for (const s of state.sessions) {
+    const isIgnored = state.ignoreSet.has(s.key);
+    if (isIgnored && state.ignoreActive) continue;  // 屏蔽开启时直接跳过
+    const active = s.key === state.activeSessionKey ? ' active' : '';
+    const ignoredCls = isIgnored ? ' ignored' : '';
+    const badgeClass = `badge-${s.status}`;
+    const cnt = state.appMode === 'follow' ? followCountForSession(s.key) : 0;
+    const followBadge = cnt > 0 ? `<span class="s-follow-count">${cnt} 可 review</span>` : '';
+    html += `
+      <div class="session-item${active}${ignoredCls}" onclick="selectSession('${escapeHtml(s.key)}')">
+        <div class="s-key">${escapeHtml(s.key)}${followBadge}</div>
+        <div class="s-meta">bot: ${escapeHtml(s.bot_name)} · rounds: ${s.ingested_rounds}/${s.total_chunks}</div>
+        <span class="s-badge ${badgeClass}">${s.status}</span>
+      </div>`;
+  }
+  sessionList.innerHTML = html || '<div style="padding:16px;color:#aaa;font-size:12px;">No sessions.</div>';
+}
+
+// ── Select session ─────────────────────────────────────────────────────────
+async function selectSession(key) {
+  state.activeSessionKey = key;
+  state.selectedMsgIndex = null;
+  state.retrieveReqId++;    // invalidate any in-flight retrieve for previous session
+  state.messages = [];
+  fetchBtn.disabled = true;
+  renderSessionList();
+  msgList.innerHTML = '<div style="padding:12px;color:#aaa">Loading…</div>';
+  retrieveResults.innerHTML = '<div class="retrieve-placeholder">点击用户消息开始检索</div>';
+  colNoMem.innerHTML = '<div class="response-placeholder">Fetch to see response</div>';
+  colWithMem.innerHTML = '<div class="response-placeholder">Fetch to see response</div>';
+  followColNoMem.innerHTML = '<div class="response-placeholder">← 点击带 ● 标记的消息</div>';
+  followColWithMem.innerHTML = '<div class="response-placeholder">← 点击带 ● 标记的消息</div>';
+  followMemBody.innerHTML = '';
+  followMemCount.textContent = '';
+  followMemWrap.classList.add('hidden');
+
+  const session = state.sessions.find(s => s.key === key);
+  if (session) {
+    state.baeName = session.bot_name || 'bae';
+    state.userName = 'user';
+  }
+  msgPanelHeader.textContent = `Messages — ${key}`;
+  cursorDisplayRetrieve.textContent = '点击用户消息选择对话点';
+
+  try {
+    const encodedKey = encodeURIComponent(key);
+    const res = await fetch(`/api/sessions/${encodedKey}/messages`);
+    // Guard: user may have switched session while this request was in-flight
+    if (state.activeSessionKey !== key) return;
+    state.messages = await res.json();
+    renderMessageList();
+    pushHash();
+  } catch (e) {
+    if (state.activeSessionKey !== key) return;
+    msgList.innerHTML = `<div style="padding:12px;color:#cc3333">Failed: ${e}</div>`;
+  }
+}
+
+function renderMessageList() {
+  if (!state.messages.length) {
+    msgList.innerHTML = '<div style="padding:16px;color:#aaa">No messages</div>';
+    return;
+  }
+  msgList.innerHTML = state.messages.map(m => {
+    const isUser = m.role === 'user';
+    const isSelected = m.index === state.selectedMsgIndex;
+    const hasFR = state.appMode === 'follow' && isUser && state.activeSessionKey
+      && hasFollowResult(state.activeSessionKey, m.index);
+    const cls = ['msg-item', isUser ? 'user-msg' : '', isSelected ? 'selected' : '', hasFR ? 'has-follow' : ''].filter(Boolean).join(' ');
+    const onclick = isUser ? `onclick="selectMessage(${m.index})"` : '';
+    const followDot = hasFR ? '<span class="follow-dot" title="有 Follow 结果"></span>' : '';
+    return `
+      <div class="${cls}" ${onclick} data-index="${m.index}">
+        <div class="m-meta">
+          <span class="m-role">${m.role}${followDot}</span>
+          <span>#${m.index}</span>
+        </div>
+        <div class="m-content">${escapeHtml(m.content)}</div>
+      </div>`;
+  }).join('');
+}
+
+// ── Select message ─────────────────────────────────────────────────────────
+function selectMessage(index) {
+  state.selectedMsgIndex = index;
+  // Only enable fetch button if not currently in-flight
+  fetchBtn.disabled = state.chatInFlight;
+  renderMessageList();
+  pushHash();
+
+  if (state.appMode === 'retrieve') {
+    runRetrieveAll(index);
+  } else if (state.appMode === 'follow') {
+    renderFollowResult(index);
+  } else {
+    cursorDisplayRetrieve.textContent = `对话点: 消息 #${index}`;
+    colNoMem.innerHTML = '<div class="response-placeholder">点击 Fetch ▶ 获取回复</div>';
+    colWithMem.innerHTML = '<div class="response-placeholder">点击 Fetch ▶ 获取有记忆的回复</div>';
+  }
+}
+
+// ── Retrieve mode: progressive rendering ───────────────────────────────────
+function runRetrieveAll(index) {
+  const modes = getSelectedModes();
+  if (!modes.length) {
+    retrieveResults.innerHTML = '<div class="retrieve-placeholder">请至少选择一种检索模式</div>';
+    return;
+  }
+
+  // Each call gets a unique ID; responses with a stale ID are silently dropped
+  const reqId = ++state.retrieveReqId;
+
+  cursorDisplayRetrieve.textContent = `对话点: 消息 #${index}`;
+  loadingSpinnerRetrieve.className = 'loading show';
+
+  // Render all skeleton cards immediately
+  const skeletonRawList = `<div class="mode-card" data-mode="__raw_list__" style="border-color:#d1d5db;">
+    <div class="mode-card-header" style="background:#f3f4f6;color:#374151;">Raw Memory List <span class="mode-badge badge-loading">loading…</span></div>
+    <div class="mode-card-body"><div class="memory-empty">查询中…</div></div>
+  </div>`;
+  retrieveResults.innerHTML = skeletonRawList + modes.map(mode => renderModeCard(mode, null, 'loading')).join('');
+
+  const winSize = Math.max(1, Math.min(500, parseInt(retrieveWindow.value) || 10));
+  let pending = modes.length + 1;
+
+  function oneDone() {
+    pending--;
+    if (pending === 0 && reqId === state.retrieveReqId) loadingSpinnerRetrieve.className = 'loading';
+  }
+
+  // Raw list — update its card as soon as result arrives
+  fetch('/api/raw-list', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ session_key: state.activeSessionKey, msg_cursor: index, top_k: 50 }),
+  })
+  .then(r => r.json())
+  .then(data => { if (reqId === state.retrieveReqId) updateRawListCard({ data, error: null }); })
+  .catch(err => { if (reqId === state.retrieveReqId) updateRawListCard({ data: null, error: String(err) }); })
+  .finally(oneDone);
+
+  // Each mode — update its card as soon as result arrives
+  modes.forEach(mode => {
+    fetch('/api/retrieve', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        session_key: state.activeSessionKey,
+        msg_cursor: index,
+        query_mode: mode,
+        retrieve_window: winSize,
+      }),
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (reqId !== state.retrieveReqId) return;
+      const status = data.error ? 'error' : (data.skip_retrieve ? 'skip' : 'done');
+      updateModeCard(mode, data, status, null);
+    })
+    .catch(err => {
+      if (reqId !== state.retrieveReqId) return;
+      updateModeCard(mode, null, 'error', String(err));
+    })
+    .finally(oneDone);
+  });
+}
+
+function updateRawListCard(result) {
+  const card = retrieveResults.querySelector('[data-mode="__raw_list__"]');
+  if (!card) return;
+  card.outerHTML = renderRawListCard(result);
+}
+
+function updateModeCard(mode, data, status, fetchError) {
+  const card = retrieveResults.querySelector(`[data-mode="${CSS.escape(mode)}"]`);
+  if (!card) return;
+  card.outerHTML = renderModeCard(mode, data, status, null, fetchError);
+}
+
+function renderRawListCard({ data, error }) {
+  let body = '';
+  if (error) {
+    body = `<div class="memory-empty" style="color:#cc3333">${escapeHtml(error)}</div>`;
+  } else if (data && data.error) {
+    body = `<div class="memory-empty" style="color:#cc3333">${escapeHtml(data.error)}</div>`;
+  } else if (data) {
+    const mems = data.memories || [];
+    if (mems.length === 0) {
+      body = '<div class="memory-empty">暂无已生成记忆</div>';
+    } else {
+      body = mems.map((m, i) => `
+        <div class="memory-item">
+          <span class="memory-score" style="color:#888;min-width:24px">${i + 1}</span>
+          <span class="memory-text">${escapeHtml(m.content)}</span>
+        </div>`).join('');
+      body = `<div class="memory-section"><div class="memory-section-title" style="color:#6b7280">已生成记忆 (${mems.length})</div>${body}</div>`;
+    }
+  }
+  return `<div class="mode-card" data-mode="__raw_list__" style="border-color:#d1d5db;">
+    <div class="mode-card-header" style="background:#f3f4f6;color:#374151;">
+      Raw Memory List
+      <span class="mode-badge" style="background:#e5e7eb;color:#374151;">${data && !error && !data.error ? (data.memories||[]).length + ' 条' : 'error'}</span>
+    </div>
+    <div class="mode-card-body" style="max-height:360px">${body}</div>
+  </div>`;
+}
+
+function renderModeCard(mode, data, status, _unused, fetchError) {
+  const label = MODE_LABELS[mode] || mode;
+  const badgeClass = {
+    loading: 'badge-loading',
+    done:    'badge-done',
+    error:   'badge-error',
+    skip:    'badge-skip',
+  }[status] || 'badge-loading';
+  const badgeText = {
+    loading: 'loading…',
+    done:    'done',
+    error:   'error',
+    skip:    'skipped',
+  }[status] || status;
+
+  let body = '';
+
+  if (status === 'loading') {
+    body = '<div class="memory-empty">检索中…</div>';
+  } else if (fetchError) {
+    body = `<div class="memory-empty" style="color:#cc3333">${escapeHtml(fetchError)}</div>`;
+  } else if (data) {
+    // Constructed query (only render if non-empty; no fallback to query_message)
+    const cq = (data.constructed_query || '').trim();
+    if (cq) {
+      body += `<div class="constructed-query">
+        <div class="cq-label">Constructed Query</div>
+        ${escapeHtml(cq)}
+      </div>`;
+    }
+
+    // LLM result (mode 5)
+    if (data.llm_result) {
+      const lr = data.llm_result;
+      body += `<div class="llm-result-box">
+        <div class="lr-label">LLM Decision</div>
+        should_retrieve: <strong>${lr.should_retrieve}</strong>
+        ${lr.query_content ? `<br>query: ${escapeHtml(lr.query_content)}` : ''}
+      </div>`;
+    }
+
+    if (data.skip_retrieve) {
+      body += `<div class="memory-empty" style="color:#7c3aed">无需检索 (should_retrieve=false)</div>`;
+    } else if (data.error) {
+      body += `<div class="memory-empty" style="color:#cc3333">${escapeHtml(data.error)}</div>`;
+    } else {
+      if (data.summary) {
+        body += `<div class="summary-box">
+          <div class="summary-label">Context Summary</div>
+          ${escapeHtml(data.summary)}
+        </div>`;
+      }
+      body += buildMemoriesHtml(data.memories, null);
+    }
+  }
+
+  return `<div class="mode-card" data-mode="${escapeHtml(mode)}">
+    <div class="mode-card-header">
+      ${escapeHtml(label)}
+      <span class="mode-badge ${badgeClass}">${badgeText}</span>
+    </div>
+    <div class="mode-card-body">${body}</div>
+  </div>`;
+}
+
+function buildMemoriesHtml(memories, error) {
+  if (error) {
+    return `<div class="memory-empty" style="color:#cc3333">${escapeHtml(error)}</div>`;
+  }
+  const memCount = (memories || []).length;
+  if (memCount > 0) {
+    const items = memories.map(m => `
+      <div class="memory-item">
+        <span class="memory-score">${(m.score || 0).toFixed(2)}</span>
+        <span class="memory-text">${escapeHtml(m.content)}</span>
+      </div>`).join('');
+    return `<div class="memory-section">
+      <div class="memory-section-title">Retrieved Memories (${memCount})</div>
+      ${items}
+    </div>`;
+  }
+  return `<div class="memory-section">
+    <div class="memory-section-title">Retrieved Memories</div>
+    <div class="memory-empty">暂无记忆</div>
+  </div>`;
+}
+
+// ── Chat mode: fetch comparison ─────────────────────────────────────────────
+fetchBtn.addEventListener('click', async () => {
+  if (!state.activeSessionKey || state.selectedMsgIndex === null) return;
+  if (state.chatInFlight) return;
+
+  state.chatInFlight = true;
+  loadingSpinnerChat.className = 'loading show';
+  fetchBtn.disabled = true;
+  setStatus('Fetching…');
+
+  const capturedSessionKey = state.activeSessionKey;
+  const capturedMsgIndex   = state.selectedMsgIndex;
+  const body = {
+    session_key:    capturedSessionKey,
+    msg_cursor:     capturedMsgIndex,
+    config_file:    configSelect.value,
+    bae_name:       state.baeName || 'bae',
+    user_name:      state.userName || 'user',
+    context_window: state.contextWindow,
+    query_mode:     chatRetrieveMode.value,
+    retrieve_window: Math.max(1, Math.min(500, parseInt(retrieveWindow.value) || 10)),
+  };
+
+  try {
+    const res = await fetch('/api/chat/fetch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    // Guard: discard if session or message changed while request was in-flight
+    if (state.activeSessionKey !== capturedSessionKey || state.selectedMsgIndex !== capturedMsgIndex) return;
+    renderComparison(data);
+    if (data.errors && data.errors.length) {
+      setStatus(`⚠ ${data.errors.join(' | ')}`, 'error');
+    } else {
+      setStatus('Done ✓', 'ok');
+    }
+  } catch (e) {
+    setStatus(`Error: ${e}`, 'error');
+    colNoMem.innerHTML = `<div class="response-placeholder" style="color:#cc3333">Error: ${e}</div>`;
+    colWithMem.innerHTML = `<div class="response-placeholder" style="color:#cc3333">Error: ${e}</div>`;
+  } finally {
+    state.chatInFlight = false;
+    loadingSpinnerChat.className = 'loading';
+    fetchBtn.disabled = state.selectedMsgIndex === null;
+  }
+});
+
+function renderComparison(data) {
+  const queryHtml = `
+    <div class="query-preview">
+      <div class="query-label">Query (msg #${data.msg_cursor})</div>
+      ${escapeHtml(data.query_message)}
+    </div>`;
+
+  const historyTag = data.history_length != null
+    ? `<div style="font-size:10px;color:#888;margin-bottom:6px">history: ${data.history_length} msg(s) · window: ${data.context_window}</div>`
+    : '';
+  const retrieveQueryTag = data.retrieve_query
+    ? `<div style="font-size:10px;color:#888;margin-bottom:6px">retrieve mode: <strong>${escapeHtml(data.query_mode||'')}</strong> · query: ${escapeHtml(data.retrieve_query.slice(0,80))}${data.retrieve_query.length>80?'…':''}</div>`
+    : '';
+  colNoMem.innerHTML = queryHtml + historyTag + retrieveQueryTag + (data.response_without_memory
+    ? `<div class="response-box">${escapeHtml(data.response_without_memory)}</div>`
+    : `<div class="response-placeholder response-error">No response</div>`);
+
+  const summaryHtml = data.summary
+    ? `<div class="summary-box">
+        <div class="summary-label">Context Summary</div>
+        ${escapeHtml(data.summary)}
+      </div>`
+    : '';
+
+  const memCount = (data.memories || []).length;
+  let memoriesHtml = '';
+  if (memCount > 0) {
+    const items = data.memories.map(m => `
+      <div class="memory-item">
+        <span class="memory-score">${(m.score || 0).toFixed(2)}</span>
+        <span class="memory-text">${escapeHtml(m.content)}</span>
+      </div>`).join('');
+    memoriesHtml = `<div class="chat-memory-section">
+      <div class="memory-section-title">Retrieved Memories (${memCount})</div>
+      ${items}
+    </div>`;
+  } else {
+    memoriesHtml = `<div class="chat-memory-section">
+      <div class="memory-section-title">Retrieved Memories</div>
+      <div class="memory-empty">暂无记忆</div>
+    </div>`;
+  }
+
+  const promptHtml = data.system_prompt_with_memory ? `
+    <span class="prompt-toggle" onclick="togglePrompt()">▶ System prompt (click to expand)</span>
+    <div class="prompt-box hidden" id="promptBox">${escapeHtml(data.system_prompt_with_memory)}</div>` : '';
+  const responseClass = 'response-box' + (data.response_with_memory?.startsWith('[Error') ? ' response-error' : '');
+  colWithMem.innerHTML = queryHtml + summaryHtml + memoriesHtml + promptHtml + (data.response_with_memory
+    ? `<div class="${responseClass}">${escapeHtml(data.response_with_memory)}</div>`
+    : `<div class="response-placeholder response-error">No response</div>`);
+}
+
+function togglePrompt() {
+  const box = document.getElementById('promptBox');
+  const toggle = box?.previousElementSibling;
+  if (!box) return;
+  const hidden = box.classList.toggle('hidden');
+  if (toggle) toggle.textContent = (hidden ? '▶' : '▼') + ' System prompt (click to ' + (hidden ? 'expand' : 'collapse') + ')';
+}
+
+// ── Follow mode ─────────────────────────────────────────────────────────────
+
+async function loadFollowRuns() {
+  try {
+    const runs = await fetch('/api/memory-follow/runs').then(r => r.json());
+    followRunSelect.innerHTML = '<option value="">-- 选择 Run 文件 --</option>' +
+      runs.map(f => `<option value="${escapeHtml(f)}"${f === state.followRunFile ? ' selected' : ''}>${escapeHtml(f)}</option>`).join('');
+    if (runs.length === 1 && !state.followRunFile) {
+      followRunSelect.value = runs[0];
+      await loadFollowRecords(runs[0]);
+    }
+  } catch (e) {
+    followRunSelect.innerHTML = `<option value="">加载失败</option>`;
+  }
+}
+
+async function onFollowRunChange() {
+  const file = followRunSelect.value;
+  if (!file) { state.followRunFile = null; state.followRecords = {}; return; }
+  await loadFollowRecords(file);
+}
+
+async function loadFollowRecords(fileName) {
+  state.followRunFile = fileName;
+  const reqId = ++state.followReqId;
+  try {
+    const data = await fetch(`/api/memory-follow/records?file=${encodeURIComponent(fileName)}`).then(r => r.json());
+    if (reqId !== state.followReqId) return;
+    state.followRecords = {};
+    for (const rec of (data.records || [])) {
+      const key = JSON.stringify([rec.session_key, rec.msg_cursor, rec.query_mode]);
+      state.followRecords[key] = rec;
+    }
+    // Update "With Memory" column header with render name
+    const first = data.records && data.records[0];
+    if (first) followColWithMemHdr.textContent = `With Memory (${first.render_name || 'unknown'})`;
+    renderSessionList();
+    if (state.messages.length > 0) renderMessageList();
+    // Re-render current message result if already selected
+    if (state.selectedMsgIndex !== null && state.appMode === 'follow') {
+      renderFollowResult(state.selectedMsgIndex);
+    }
+  } catch (e) {
+    console.error('loadFollowRecords failed:', e);
+  }
+}
+
+function onFollowQModeChange() {
+  state.followQueryMode = followQModeSelect.value;
+  renderSessionList();
+  if (state.messages.length > 0) renderMessageList();
+  if (state.selectedMsgIndex !== null) renderFollowResult(state.selectedMsgIndex);
+}
+
+function hasFollowResult(sessionKey, msgCursor) {
+  return JSON.stringify([sessionKey, msgCursor, state.followQueryMode]) in state.followRecords;
+}
+
+function lookupFollowRecord(sessionKey, msgCursor) {
+  return state.followRecords[JSON.stringify([sessionKey, msgCursor, state.followQueryMode])] || null;
+}
+
+followMemToggle.addEventListener('click', () => {
+  const open = !followMemWrap.classList.contains('hidden');
+  followMemWrap.classList.toggle('hidden', open);
+  followMemArrow.textContent = open ? '▶' : '▼';
+});
+
+function renderFollowResult(index) {
+  const rec = lookupFollowRecord(state.activeSessionKey, index);
+  if (!rec) {
+    followColNoMem.innerHTML = '<div class="response-placeholder" style="color:#bbb">此消息在当前 query_mode 下无 Follow 结果</div>';
+    followColWithMem.innerHTML = '<div class="response-placeholder" style="color:#bbb">此消息在当前 query_mode 下无 Follow 结果</div>';
+    followMemBody.innerHTML = '';
+    followMemCount.textContent = '';
+    return;
+  }
+
+  const repliesNo   = rec.replies_no_memory   || [];
+  const repliesWith = rec.replies_with_memory || [];
+  const memories    = rec.memories            || [];
+  const memBlock    = rec.rendered_memory_block || '';
+
+  // Memory block panel
+  followMemCount.textContent = memories.length > 0 ? `(${memories.length} 条)` : '';
+  followMemBody.innerHTML =
+    (rec.summary ? `<div class="summary-box" style="margin:0 0 8px;"><div class="summary-label">Summary</div>${escapeHtml(rec.summary)}</div>` : '') +
+    buildMemoriesHtml(memories, null) +
+    (memBlock ? `<div style="margin-top:8px;"><div style="font-size:9px;font-weight:700;color:#888;text-transform:uppercase;margin-bottom:3px;">Rendered Block</div><div class="prompt-box" style="max-height:100px;">${escapeHtml(memBlock)}</div></div>` : '');
+
+  const msgHtml = `<div class="query-preview"><div class="query-label">Msg #${index}</div>${escapeHtml(rec.msg_content || '')}</div>`;
+
+  followColNoMem.innerHTML = msgHtml + (repliesNo.length
+    ? repliesNo.map((r, i) => `<div class="response-box" style="margin-bottom:8px;"><div style="font-size:10px;color:#aaa;margin-bottom:3px;">[${i + 1}/${repliesNo.length}]</div>${escapeHtml(r)}</div>`).join('')
+    : '<div class="response-placeholder">无回复数据</div>');
+
+  followColWithMem.innerHTML = msgHtml + (repliesWith.length
+    ? repliesWith.map((r, i) => `<div class="response-box" style="margin-bottom:8px;"><div style="font-size:10px;color:#aaa;margin-bottom:3px;">[${i + 1}/${repliesWith.length}]</div>${escapeHtml(r)}</div>`).join('')
+    : '<div class="response-placeholder">无回复数据</div>');
+}
+
+function setExportRange(type) {
+  if (type === 'all') {
+    exportFromInput.value = '';
+    exportToInput.value = '';
+  } else if (type === 'loaded') {
+    const cursors = Object.values(state.followRecords)
+      .filter(r => r.session_key === state.activeSessionKey && r.query_mode === state.followQueryMode)
+      .map(r => r.msg_cursor)
+      .filter(n => typeof n === 'number');
+    if (cursors.length) {
+      exportFromInput.value = Math.min(...cursors);
+      exportToInput.value   = Math.max(...cursors);
+    }
+  }
+}
+
+async function doExport() {
+  if (!state.followRunFile) {
+    followExportStatus.textContent = '请先选择 Run 文件';
+    followExportStatus.className = 'status-bar error';
+    return;
+  }
+  if (!state.activeSessionKey) {
+    followExportStatus.textContent = '请先选择 Session';
+    followExportStatus.className = 'status-bar error';
+    return;
+  }
+  exportBtn.disabled = true;
+  followExportStatus.textContent = '导出中…';
+  followExportStatus.className = 'status-bar';
+  try {
+    const body = {
+      file: state.followRunFile,
+      session_key: state.activeSessionKey,
+      cursor_from: parseInt(exportFromInput.value) || 0,
+      cursor_to:   parseInt(exportToInput.value)   || 0,
+      query_mode: state.followQueryMode,
+      with_history: exportWithHistory.checked,
+    };
+    const data = await fetch('/api/memory-follow/export', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }).then(r => r.json());
+
+    const blob = new Blob([data.text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `follow_export_${state.activeSessionKey.slice(-12)}_${Date.now()}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+
+    followExportStatus.textContent = `✓ 导出 ${data.record_count} 条`;
+    followExportStatus.className = 'status-bar ok';
+  } catch (e) {
+    followExportStatus.textContent = `导出失败: ${e}`;
+    followExportStatus.className = 'status-bar error';
+  } finally {
+    exportBtn.disabled = false;
+  }
+}
+
+// ── Ignore filter ────────────────────────────────────────────────────────────
+
+async function loadIgnoreList() {
+  try {
+    const keys = await fetch('/api/ignore-list').then(r => r.json());
+    state.ignoreSet = new Set(keys);
+  } catch (_) {}
+}
+
+function toggleIgnoreFilter() {
+  state.ignoreActive = !state.ignoreActive;
+  localStorage.setItem('ignoreActive', state.ignoreActive ? '1' : '0');
+  ignoreToggleBtn.classList.toggle('active', state.ignoreActive);
+  // 若当前选中 session 被屏蔽，清空选中
+  if (state.ignoreActive && state.activeSessionKey && state.ignoreSet.has(state.activeSessionKey)) {
+    state.activeSessionKey = null;
+    state.selectedMsgIndex = null;
+    state.messages = [];
+    msgList.innerHTML = '<div style="padding:16px;color:#aaa;font-size:12px;">← Select a session</div>';
+  }
+  renderSessionList();
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────
+chatRetrieveMode.addEventListener('change', pushHash);
+retrieveWindow.addEventListener('change', pushHash);
+
+// 恢复 ignore 状态
+const _savedIgnore = localStorage.getItem('ignoreActive');
+if (_savedIgnore !== null) {
+  state.ignoreActive = _savedIgnore === '1';
+  ignoreToggleBtn.classList.toggle('active', state.ignoreActive);
+}
+
+loadSelectedModes();
+loadIgnoreList().then(() => loadSessions()).then(() => restoreFromHash());
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 13px;
+}
+
+.switcher:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.label {
+  white-space: nowrap;
+}

@@ -1,0 +1,15 @@
+
+__pycache__/
+*.py[cod]
+
+# Environment
+.env
+
+# Logs
+logs/
+*.log
+
+# Outputs
+outputs/
+
+.spec-*

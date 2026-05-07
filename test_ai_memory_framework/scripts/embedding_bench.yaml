@@ -1,0 +1,91 @@
+# Embedding Server Benchmark Configuration
+#
+# Usage:
+#   poetry run python scripts/bench_embedding_server.py --config scripts/embedding_bench.yaml
+#
+# Notes:
+#   - Groups with identical vllm_command will reuse the same server (no restart)
+#   - --hf-overrides is REQUIRED to enable variable dimensions (MRL) in vLLM
+#   - Qwen3-Embedding-4B max dim: 2560, supported range: 32~2560
+#   - Qwen3-Embedding-8B max dim: 4096, supported range: 32~4096
+
+defaults:
+  concurrency: [5, 10, 30, 50]
+  duration: 300
+  warmup_requests: 20
+  startup_timeout: 300
+  data_file: scripts/bench_embedding_queries.jsonl
+  output_file: outputs/bench_embedding_results.jsonl
+
+groups:
+  # --- Qwen3-Embedding-4B (max dim: 2560) ---
+  - name: "Qwen3-4B-dim1024"
+    vllm_command: &qwen3_4b_cmd >-
+      vllm serve /data3/public/models/Qwen3-Embedding-4B
+      --runner pooling
+      --host 0.0.0.0 --port 8991
+      --trust-remote-code
+      --gpu-memory-utilization 0.92
+      --max-model-len 8192
+      --hf-overrides '{"is_matryoshka": true, "matryoshka_dimensions": [512, 1024, 2048, 2560]}'
+    url: http://localhost:8991/v1/embeddings
+    model: /data3/public/models/Qwen3-Embedding-4B
+    dimensions: 1024
+    cuda_visible_devices: "0"
+    vllm_path: /data/shi/miniconda3/envs/vllm/bin/vllm
+
+  - name: "Qwen3-4B-dim2048"
+    vllm_command: *qwen3_4b_cmd
+    url: http://localhost:8991/v1/embeddings
+    model: /data3/public/models/Qwen3-Embedding-4B
+    dimensions: 2048
+    cuda_visible_devices: "0"
+    vllm_path: /data/shi/miniconda3/envs/vllm/bin/vllm
+
+  - name: "Qwen3-4B-dim2560"
+    vllm_command: *qwen3_4b_cmd
+    url: http://localhost:8991/v1/embeddings
+    model: /data3/public/models/Qwen3-Embedding-4B
+    dimensions: 2560
+    cuda_visible_devices: "0"
+    vllm_path: /data/shi/miniconda3/envs/vllm/bin/vllm
+
+  # --- Qwen3-Embedding-8B (max dim: 4096) ---
+  - name: "Qwen3-8B-dim1024"
+    vllm_command: &qwen3_8b_cmd >-
+      vllm serve /data3/public/models/Qwen3-Embedding-8B
+      --runner pooling
+      --host 0.0.0.0 --port 8991
+      --trust-remote-code
+      --gpu-memory-utilization 0.92
+      --max-model-len 8192
+      --hf-overrides '{"is_matryoshka": true, "matryoshka_dimensions": [512, 1024, 2048, 2560, 4096]}'
+    url: http://localhost:8991/v1/embeddings
+    model: /data3/public/models/Qwen3-Embedding-8B
+    dimensions: 1024
+    cuda_visible_devices: "0"
+    vllm_path: /data/shi/miniconda3/envs/vllm/bin/vllm
+
+  - name: "Qwen3-8B-dim2048"
+    vllm_command: *qwen3_8b_cmd
+    url: http://localhost:8991/v1/embeddings
+    model: /data3/public/models/Qwen3-Embedding-8B
+    dimensions: 2048
+    cuda_visible_devices: "0"
+    vllm_path: /data/shi/miniconda3/envs/vllm/bin/vllm
+
+  - name: "Qwen3-8B-dim2560"
+    vllm_command: *qwen3_8b_cmd
+    url: http://localhost:8991/v1/embeddings
+    model: /data3/public/models/Qwen3-Embedding-8B
+    dimensions: 2560
+    cuda_visible_devices: "0"
+    vllm_path: /data/shi/miniconda3/envs/vllm/bin/vllm
+
+  - name: "Qwen3-8B-dim4096"
+    vllm_command: *qwen3_8b_cmd
+    url: http://localhost:8991/v1/embeddings
+    model: /data3/public/models/Qwen3-Embedding-8B
+    dimensions: 4096
+    cuda_visible_devices: "0"
+    vllm_path: /data/shi/miniconda3/envs/vllm/bin/vllm

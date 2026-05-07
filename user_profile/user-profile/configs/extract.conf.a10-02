@@ -1,0 +1,6 @@
+[main]
+device          = "cuda:0"
+ckpt_path       = "./models/ct2.t5s-struct-grad_30k"
+log_dir         = './logs'
+log_level       = 10        # 10 for debug, 20 for info, 30 for warn, 40 for error
+env             = "A10-02"

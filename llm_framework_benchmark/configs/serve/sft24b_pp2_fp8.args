@@ -1,0 +1,1 @@
+--model /data3/public/models/sft.2k.24b.chai_api.s50w_nischay.70w.v1.4.2.wont.s12.4.wft.beta.2.r3.e1 --host 0.0.0.0 --port 9090 --max-model-len 8192 --pipeline-parallel-size 2 --quantization fp8

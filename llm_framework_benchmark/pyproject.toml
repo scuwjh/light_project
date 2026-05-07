@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm_framework_benchmark"
+version = "0.1.0"
+description = "A toolkit for benchmarking vLLM performance"
+readme = "README.md"
+requires-python = ">=3.12, <3.13"
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.30.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "tqdm>=4.65.0",
+    "matplotlib (>=3.10.8,<4.0.0)",
+    "packaging (>=26.0,<27.0)",
+    "aiohttp>=3.9.0",
+    "pyyaml>=6.0",
+    "numpy>=1.24.0",
+    "requests>=2.31.0",
+    "langchain (>=1.2.10,<2.0.0)",
+    "langchain-openai (>=1.1.9,<2.0.0)",
+    "openpyxl (>=3.1.5,<4.0.0)"
+]
+
+[tool.setuptools.packages.find]
+include = ["benchmark_core*"]
+exclude = ["offline_benchmarks*", "test_vllm_server_crash*"]
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.13"
+aiohttp = ">=3.9.0"
+requests = ">=2.31.0"
+tqdm = ">=4.65.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.3"
+pytest-asyncio = "^0.24.0"
+ruff = "^0.13.1"
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F"]
+
+[[tool.poetry.source]]
+name = "tsinghua"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+priority = "supplemental"

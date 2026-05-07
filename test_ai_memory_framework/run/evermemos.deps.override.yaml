@@ -1,0 +1,5 @@
+services:
+  milvus-minio:
+    ports: !override
+      - "19001:9001"
+      - "19000:9000"

@@ -1,0 +1,236 @@
+# ============================================================
+# LLM Benchmark Plan — Prefix-Repetition KV-Cache Sweep
+# Server : 192.168.12.229  GPU1
+# Model  : Qwen3-0.6B-Base
+# Dataset: prefix-repetition (shared-prefix groups)
+#   prefix_len  : [256, 128, 64]   tokens in shared prefix
+#   suffix_len  : [128,  64, 32]   tokens in unique suffix
+#   repetition  : [ 10,  20, 50]   requests sharing each prefix
+#   num_prompts : 500 per workload
+#   osl         : 128
+# ============================================================
+
+meta:
+  name: "remote_229_qwen3-0.6b_prefix-rep"
+  model: "Qwen3-0.6B-Base"
+  tokenizer: "/data/public/models/Qwen3-0.6B"   # local tokenizer path for aiperf token counting
+  repeat: 1
+  warmup_requests: 20
+  benchmark_duration: 60              # seconds per run
+  cooldown_seconds: 15
+  seed: 42
+  outputs_sample_size: 0
+
+# ============================================================
+# Server configuration — remote 229, GPU1
+# ============================================================
+server_configs:
+  - id: "vllm-qwen3-0.6b-229-gpu1"
+    engine: vllm
+    host: "192.168.12.229"
+    ssh_key: "~/.ssh/id_rsa"
+    ssh_port: 22
+    server_venv: "/data/wangjiahao/miniconda3/envs/vllm-bench"
+    gpu_ids: [1]
+    port: 8003
+    launch_cmd: |
+      vllm serve /data/public/models/Qwen3-0.6B \
+        --port 8003 \
+        --gpu-memory-utilization 0.80 \
+        --max-model-len 4096 \
+        --enable-prefix-caching \
+        --enable-chunked-prefill \
+        --max-num-seqs 256 \
+        --tensor-parallel-size 1 \
+        --dtype auto \
+
+
+  - id: "vllm-qwen3-0.6b-229-gpu1-highmem"
+    engine: vllm
+    host: "192.168.12.229"
+    ssh_key: "~/.ssh/id_rsa"
+    ssh_port: 22
+    server_venv: "/data/wangjiahao/miniconda3/envs/vllm-bench"
+    gpu_ids: [1]
+    port: 8003
+    launch_cmd: |
+      vllm serve /data/public/models/Qwen3-0.6B \
+        --port 8003 \
+        --gpu-memory-utilization 0.95 \
+        --max-model-len 4096 \
+        --enable-prefix-caching \
+        --enable-chunked-prefill \
+        --max-num-seqs 256 \
+        --tensor-parallel-size 1 \
+        --dtype auto \
+
+
+# ============================================================
+# Workloads — 3×3×3 = 27 prefix-repetition combinations
+# Concurrency [4, 16, 32, 64]
+# ============================================================
+workloads:
+  # --- prefix_len=256 ---
+  - id: "plen256-slen128-rep10"
+    dataset: "datasets/prefix_rep/plen256_slen128_rep10.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen256-slen128-rep20"
+    dataset: "datasets/prefix_rep/plen256_slen128_rep20.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen256-slen128-rep50"
+    dataset: "datasets/prefix_rep/plen256_slen128_rep50.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen256-slen64-rep10"
+    dataset: "datasets/prefix_rep/plen256_slen64_rep10.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen256-slen64-rep20"
+    dataset: "datasets/prefix_rep/plen256_slen64_rep20.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen256-slen64-rep50"
+    dataset: "datasets/prefix_rep/plen256_slen64_rep50.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen256-slen32-rep10"
+    dataset: "datasets/prefix_rep/plen256_slen32_rep10.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen256-slen32-rep20"
+    dataset: "datasets/prefix_rep/plen256_slen32_rep20.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen256-slen32-rep50"
+    dataset: "datasets/prefix_rep/plen256_slen32_rep50.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  # --- prefix_len=128 ---
+  - id: "plen128-slen128-rep10"
+    dataset: "datasets/prefix_rep/plen128_slen128_rep10.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen128-slen128-rep20"
+    dataset: "datasets/prefix_rep/plen128_slen128_rep20.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen128-slen128-rep50"
+    dataset: "datasets/prefix_rep/plen128_slen128_rep50.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen128-slen64-rep10"
+    dataset: "datasets/prefix_rep/plen128_slen64_rep10.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen128-slen64-rep20"
+    dataset: "datasets/prefix_rep/plen128_slen64_rep20.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen128-slen64-rep50"
+    dataset: "datasets/prefix_rep/plen128_slen64_rep50.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen128-slen32-rep10"
+    dataset: "datasets/prefix_rep/plen128_slen32_rep10.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen128-slen32-rep20"
+    dataset: "datasets/prefix_rep/plen128_slen32_rep20.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen128-slen32-rep50"
+    dataset: "datasets/prefix_rep/plen128_slen32_rep50.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  # --- prefix_len=64 ---
+  - id: "plen64-slen128-rep10"
+    dataset: "datasets/prefix_rep/plen64_slen128_rep10.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen64-slen128-rep20"
+    dataset: "datasets/prefix_rep/plen64_slen128_rep20.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen64-slen128-rep50"
+    dataset: "datasets/prefix_rep/plen64_slen128_rep50.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen64-slen64-rep10"
+    dataset: "datasets/prefix_rep/plen64_slen64_rep10.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen64-slen64-rep20"
+    dataset: "datasets/prefix_rep/plen64_slen64_rep20.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen64-slen64-rep50"
+    dataset: "datasets/prefix_rep/plen64_slen64_rep50.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen64-slen32-rep10"
+    dataset: "datasets/prefix_rep/plen64_slen32_rep10.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen64-slen32-rep20"
+    dataset: "datasets/prefix_rep/plen64_slen32_rep20.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "plen64-slen32-rep50"
+    dataset: "datasets/prefix_rep/plen64_slen32_rep50.jsonl"
+    concurrency: [4, 16, 32, 64]
+    streaming: true
+    endpoint_type: chat

@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0.0",
+  "run_info": {
+    "run_id": "agent_test",
+    "timestamp": "2026-02-05T11:00:00.000000+00:00",
+    "query": "Agent test data",
+    "evaluation_mode": "single_sub_item",
+    "evaluation_count": 1,
+    "aggregation_method": "voting",
+    "voting_threshold": 0.5,
+    "anchor_confidence_threshold": 0.7,
+    "model_name": "gpt-5.2",
+    "schema_version": "1.0.0",
+    "extra": {}
+  },
+  "files": [
+    {
+      "file_id": "test_batch",
+      "file_name": "test_batch.txt",
+      "file_path": "/test/test_batch.txt",
+      "total_cases": 3,
+      "data_integrity_notes": null,
+      "rule_results": [
+        {
+          "rule_id": "rush_order",
+          "rule_name": "rush_order",
+          "rule_version": null,
+          "granularity": "case",
+          "metrics": [
+            {
+              "name": "total_cases",
+              "value": 3,
+              "unit": "count",
+              "description": "总 Case 数",
+              "extra": {}
+            }
+          ],
+          "findings": [
+            {
+              "finding_id": "agent_1",
+              "tag": "upsell.upsell.context_disconnect",
+              "severity": "high",
+              "judgement": null,
+              "case_id": "1",
+              "order_id": null,
+              "conversation_id": "conversation_001",
+              "msg_index": null,
+              "description": "语境割裂",
+              "reasoning": "用户表达情绪后立刻催单",
+              "evidence": [
+                {
+                  "case_id": "1",
+                  "order_id": null,
+                  "conversation_id": null,
+                  "msg_index": null,
+                  "text": "Evidence for case 1",
+                  "context": null,
+                  "truncated": false
+                }
+              ],
+              "confidence": null,
+              "is_uncertain": false,
+              "review": null,
+              "extra": {}
+            },
+            {
+              "finding_id": "agent_2",
+              "tag": "upsell.upsell.high_frequency_push",
+              "severity": "low",
+              "judgement": null,
+              "case_id": "2",
+              "order_id": null,
+              "conversation_id": "conversation_002",
+              "msg_index": null,
+              "description": "高频逼单",
+              "reasoning": "短时间内连续催促",
+              "evidence": [
+                {
+                  "case_id": "2",
+                  "order_id": null,
+                  "conversation_id": null,
+                  "msg_index": null,
+                  "text": "Evidence for high frequency",
+                  "context": null,
+                  "truncated": false
+                }
+              ],
+              "confidence": null,
+              "is_uncertain": false,
+              "review": null,
+              "extra": {}
+            },
+            {
+              "finding_id": "agent_3",
+              "tag": "upsell.upsell.high_frequency_push",
+              "severity": "low",
+              "judgement": null,
+              "case_id": "3",
+              "order_id": null,
+              "conversation_id": "conversation_003",
+              "msg_index": null,
+              "description": "高频逼单",
+              "reasoning": "短时间内连续催促",
+              "evidence": [
+                {
+                  "case_id": "3",
+                  "order_id": null,
+                  "conversation_id": null,
+                  "msg_index": null,
+                  "text": "Evidence for case 3",
+                  "context": null,
+                  "truncated": false
+                }
+              ],
+              "confidence": null,
+              "is_uncertain": false,
+              "review": null,
+              "extra": {}
+            },
+            {
+              "finding_id": "agent_fp_1",
+              "tag": "upsell.upsell.aggressive_tone",
+              "severity": "medium",
+              "judgement": null,
+              "case_id": "1",
+              "order_id": null,
+              "conversation_id": "conversation_001",
+              "msg_index": null,
+              "description": "语气过于强硬",
+              "reasoning": "催单语气不够温和",
+              "evidence": [
+                {
+                  "case_id": "1",
+                  "order_id": null,
+                  "conversation_id": null,
+                  "msg_index": null,
+                  "text": "False positive evidence",
+                  "context": null,
+                  "truncated": false
+                }
+              ],
+              "confidence": null,
+              "is_uncertain": false,
+              "review": null,
+              "extra": {}
+            },
+            {
+              "finding_id": "agent_fp_2",
+              "tag": "upsell.upsell.premature_upsell",
+              "severity": "low",
+              "judgement": null,
+              "case_id": "2",
+              "order_id": null,
+              "conversation_id": "conversation_002",
+              "msg_index": null,
+              "description": "过早催单",
+              "reasoning": "在建立信任前就催单",
+              "evidence": [
+                {
+                  "case_id": "2",
+                  "order_id": null,
+                  "conversation_id": null,
+                  "msg_index": null,
+                  "text": "Another false positive",
+                  "context": null,
+                  "truncated": false
+                }
+              ],
+              "confidence": null,
+              "is_uncertain": false,
+              "review": null,
+              "extra": {}
+            }
+          ],
+          "highlights": [],
+          "insights": [],
+          "overall_summary": null,
+          "overall_analysis": null,
+          "raw_outputs": [],
+          "volatile_cases": [],
+          "issues": [],
+          "extra": {}
+        }
+      ],
+      "file_summary": {
+        "total_findings": 5,
+        "severity_distribution": {
+          "high": 1,
+          "medium": 1,
+          "low": 3,
+          "info": 0
+        }
+      },
+      "extra": {}
+    }
+  ],
+  "cross_file_comparison": null,
+  "warnings": [],
+  "errors": [],
+  "extra": {}
+}

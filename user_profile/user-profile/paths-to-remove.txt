@@ -1,0 +1,4 @@
+profile_229/train_set/
+ct2.t5s-struct-grad_30k/model.bin
+ct2.t5s-struct-grad_30k/tokenizer.json   # 虽然小，但一起清理
+data/robot_ctx_and_output.jsonl.0530.10k

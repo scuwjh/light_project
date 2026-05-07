@@ -1,0 +1,84 @@
+pgvectorhnsw:
+  # 配置1：label_percentage = 0.1（10% 过滤强度）
+  - db_label: pg-label-filter-1M
+    task_label: pgvectorhnsw-label-filter-10percent
+    user_name: postgres
+    password: pgvector
+    host: localhost
+    port: 6801
+    db_name: vectordb
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Medium Cohere (768dim, 1M)"
+    k: 5
+    m: 32
+    ef_construction: 256
+    ef_search: 256
+    #custom_case:
+    label_percentage: 0.1          # ← 关键参数
+    load: true
+    drop_old: true           # 强烈建议开启
+    search_serial: true
+    search_concurrent: false
+
+  # 配置2：label_percentage = 0.01（1% 过滤强度）
+  - db_label: pg-label-filter-1M
+    task_label: pgvectorhnsw-label-filter-1percent
+    user_name: postgres
+    password: pgvector 
+    host: localhost
+    port: 6801
+    db_name: vectordb
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Medium Cohere (768dim, 1M)"
+    k: 5
+    m: 32
+    ef_construction: 256
+    ef_search: 256
+    #custom_case:
+    label_percentage: 0.01         # ← 关键参数
+    load: false
+    drop_old: false           # 强烈建议开启
+    search_serial: true
+    search_concurrent: true
+
+  # 配置2：label_percentage = 0.01（1% 过滤强度）
+  - db_label: pg-label-filter-1M
+    task_label: pgvectorhnsw-label-filter-2percent
+    user_name: postgres
+    password: pgvector 
+    host: localhost
+    port: 6801
+    db_name: vectordb
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Medium Cohere (768dim, 1M)"
+    k: 5
+    m: 32
+    ef_construction: 256
+    ef_search: 256
+    #custom_case:
+    label_percentage: 0.02         # ← 关键参数
+    load: false
+    drop_old: false           # 强烈建议开启
+    search_serial: true
+    search_concurrent: true
+
+  # 配置2：label_percentage = 0.01（1% 过滤强度）
+  - db_label: pg-label-filter-1M
+    task_label: pgvectorhnsw-label-filter-50percent
+    user_name: postgres
+    password: pgvector 
+    host: localhost
+    port: 6801
+    db_name: vectordb
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Medium Cohere (768dim, 1M)"
+    k: 5
+    m: 32
+    ef_construction: 256
+    ef_search: 256
+    #custom_case:
+    label_percentage: 0.5         # ← 关键参数
+    load: false
+    drop_old: false           # 强烈建议开启
+    search_serial: true
+    search_concurrent: true

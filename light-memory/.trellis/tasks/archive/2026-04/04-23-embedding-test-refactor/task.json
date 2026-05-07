@@ -1,0 +1,53 @@
+{
+  "id": "embedding-test-refactor",
+  "name": "embedding-test-refactor",
+  "title": "brainstorm: 整理测试文件 + 新增 embedding 延时测试脚本",
+  "description": "",
+  "status": "completed",
+  "dev_type": "backend",
+  "scope": null,
+  "package": "services/light-mem0",
+  "priority": "P2",
+  "creator": "shiluan",
+  "assignee": "shiluan",
+  "createdAt": "2026-04-23",
+  "completedAt": "2026-04-23",
+  "branch": null,
+  "base_branch": "master",
+  "worktree_path": null,
+  "current_phase": 0,
+  "next_action": [
+    {
+      "phase": 1,
+      "action": "brainstorm"
+    },
+    {
+      "phase": 2,
+      "action": "research"
+    },
+    {
+      "phase": 3,
+      "action": "implement"
+    },
+    {
+      "phase": 4,
+      "action": "check"
+    },
+    {
+      "phase": 5,
+      "action": "update-spec"
+    },
+    {
+      "phase": 6,
+      "action": "record-session"
+    }
+  ],
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

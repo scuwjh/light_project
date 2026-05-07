@@ -1,0 +1,3 @@
+[submodule "services/light-mem0"]
+	path = services/light-mem0
+	url = https://codeup.aliyun.com/5ebb5f8b8123212b59d581b4/lite-ai/light-mem0.git

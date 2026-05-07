@@ -1,0 +1,10 @@
+pgvectorhnsw:
+  db_label: quick-demo
+  user_name: postgres
+  password: postgres123
+  host: localhost
+  db_name: vectordb
+  case_type: Performance1536D50K
+  m: 16
+  ef_construction: 100
+  ef_search: 128

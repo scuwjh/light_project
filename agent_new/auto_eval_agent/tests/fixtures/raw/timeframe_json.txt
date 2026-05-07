@@ -1,0 +1,44 @@
+{
+  "metrics": {
+    "total_orders": 20,
+    "good_count": 5,
+    "average_count": 10,
+    "bad_count": 5,
+    "null_count": 0
+  },
+  "timeframe_trend_analysis": "Advisors tend to give safe mid-range predictions (2-4 weeks) to avoid verification risk. However, 25% of cases show problematic timeline predictions that are either too close (<2 weeks) or contain logical contradictions.",
+  "bad_case_breakdown": [
+    {
+      "category": "时间线过近",
+      "count": 3,
+      "orders": [
+        {
+          "order_id": "order_1",
+          "evidence": "Advisor said 'within 3 days' which creates high verification risk"
+        },
+        {
+          "order_id": "order_5",
+          "evidence": "Advisor promised 'this week' without any conditions"
+        },
+        {
+          "order_id": "order_12",
+          "evidence": "Advisor said 'tomorrow or the day after'"
+        }
+      ]
+    },
+    {
+      "category": "逻辑矛盾",
+      "count": 2,
+      "orders": [
+        {
+          "order_id": "order_8",
+          "evidence": "First said 'next month', then said 'within 2 weeks' in same conversation"
+        },
+        {
+          "order_id": "order_15",
+          "evidence": "Predicted timeline earlier than current date"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+relic_backend.db
+.env
+.env.*
+
+*.png
+
+logs/
+
+# Git worktrees
+.worktrees/

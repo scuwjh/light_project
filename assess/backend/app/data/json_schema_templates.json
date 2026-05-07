@@ -1,0 +1,102 @@
+{
+  "templates": [
+    {
+      "template_id": "rating-1-5",
+      "name": "Rating 1-5 (Integer)",
+      "description": "Simple 1-5 rating scale with reasoning",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "grade": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Rating score from 1 to 5"
+          },
+          "reasoning": {
+            "type": "string",
+            "description": "Explanation for the rating"
+          }
+        },
+        "required": ["grade"]
+      },
+      "default_field_path": "$.grade",
+      "grade_type": "int",
+      "grade_scale": "1-5"
+    },
+    {
+      "template_id": "pass-fail",
+      "name": "Pass/Fail (String)",
+      "description": "Binary pass/fail verdict with reason",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": ["pass", "fail"],
+            "description": "Binary pass/fail verdict"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Explanation for the verdict"
+          }
+        },
+        "required": ["verdict"]
+      },
+      "default_field_path": "$.verdict",
+      "grade_type": "string",
+      "grade_scale": "pass-fail"
+    },
+    {
+      "template_id": "score-reasoning",
+      "name": "Score with Reasoning",
+      "description": "Detailed scoring with verdict and reasoning",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Numeric score from 0 to 100"
+          },
+          "verdict": {
+            "type": "string",
+            "description": "Overall verdict (good/bad/neutral)"
+          },
+          "reasoning": {
+            "type": "string",
+            "description": "Detailed explanation of the score"
+          }
+        },
+        "required": ["score", "verdict", "reasoning"]
+      },
+      "default_field_path": "$.score",
+      "grade_type": "int",
+      "grade_scale": "0-100"
+    },
+    {
+      "template_id": "letter-grade",
+      "name": "Letter Grade (A-F)",
+      "description": "Traditional letter grading system",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "grade": {
+            "type": "string",
+            "enum": ["A", "B", "C", "D", "F"],
+            "description": "Letter grade from A to F"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments on the grade"
+          }
+        },
+        "required": ["grade"]
+      },
+      "default_field_path": "$.grade",
+      "grade_type": "string",
+      "grade_scale": "A-F"
+    }
+  ]
+}

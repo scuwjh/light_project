@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test - LLM Assessment System</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background: #d4edda; }
+        .error { background: #f8d7da; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>LLM Assessment System - API Connection Test</h1>
+
+    <h2>Server Info:</h2>
+    <div>Backend: http://localhost:8900</div>
+    <div>Frontend: http://localhost:3008</div>
+
+    <h2>Tests:</h2>
+    <button onclick="testBackendDirect()">Test Backend Direct</button>
+    <button onclick="testBackendViaProxy()">Test Backend via Proxy</button>
+    <button onclick="testTasks()">Test Tasks API</button>
+
+    <div id="results"></div>
+
+    <script>
+        async function testBackendDirect() {
+            const div = document.getElementById('results');
+            try {
+                const response = await fetch('http://localhost:8900/');
+                const data = await response.json();
+                div.innerHTML += `<div class="test success">✓ Backend Direct: ${JSON.stringify(data)}</div>`;
+            } catch (error) {
+                div.innerHTML += `<div class="test error">✗ Backend Direct Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testBackendViaProxy() {
+            const div = document.getElementById('results');
+            try {
+                const response = await fetch('/api/v1/tasks/');
+                const data = await response.json();
+                div.innerHTML += `<div class="test success">✓ Backend via Proxy: Got ${data.length} tasks</div>`;
+            } catch (error) {
+                div.innerHTML += `<div class="test error">✗ Backend via Proxy Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testTasks() {
+            const div = document.getElementById('results');
+            try {
+                const response = await fetch('/api/v1/tasks/');
+                const data = await response.json();
+                div.innerHTML += `<div class="test success">✓ Tasks API: <pre>${JSON.stringify(data, null, 2)}</pre></div>`;
+            } catch (error) {
+                div.innerHTML += `<div class="test error">✗ Tasks API Error: ${error.message}</div>`;
+            }
+        }
+
+        // Auto test on load
+        window.onload = () => {
+            setTimeout(testBackendViaProxy, 1000);
+        };
+    </script>
+</body>
+</html>

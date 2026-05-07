@@ -1,0 +1,85 @@
+name: zep-ce-local
+
+services:
+  zep:
+    image: zepai/zep:latest
+    container_name: zep-ce-api
+    ports:
+      - "${ZEP_API_PORT:-18002}:8000"
+    volumes:
+      - "./${ZEP_CONFIG_FILENAME:-zep.yaml}:/app/zep.yaml"
+    environment:
+      ZEP_CONFIG_FILE: zep.yaml
+    depends_on:
+      graphiti:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+
+  db:
+    image: ankane/pgvector:v0.5.1
+    container_name: zep-ce-postgres
+    restart: on-failure
+    shm_size: "128mb"
+    environment:
+      POSTGRES_USER: "${ZEP_POSTGRES_USER:-postgres}"
+      POSTGRES_PASSWORD: "${ZEP_POSTGRES_PASSWORD:-postgres}"
+      POSTGRES_DB: "${ZEP_POSTGRES_DB:-postgres}"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-d", "${ZEP_POSTGRES_DB:-postgres}", "-U", "${ZEP_POSTGRES_USER:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - zep_db_data:/var/lib/postgresql/data
+    ports:
+      - "${ZEP_POSTGRES_PORT:-15432}:5432"
+
+  graphiti:
+    image: zepai/graphiti:0.3
+    container_name: zep-ce-graphiti
+    ports:
+      - "${ZEP_GRAPHITI_PORT:-18003}:8003"
+    volumes:
+      - "./zep_graphiti_compat/config.py:/app/graph_service/config.py:ro"
+      - "./zep_graphiti_compat/zep_graphiti.py:/app/graph_service/zep_graphiti.py:ro"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/healthcheck')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    environment:
+      OPENAI_API_KEY: "${ZEP_GRAPHITI_OPENAI_API_KEY}"
+      OPENAI_BASE_URL: "${ZEP_GRAPHITI_OPENAI_BASE_URL}"
+      MODEL_NAME: "${ZEP_GRAPHITI_MODEL_NAME:-gpt-4o-mini}"
+      EMBEDDING_API_KEY: "${ZEP_GRAPHITI_EMBEDDING_API_KEY}"
+      EMBEDDING_BASE_URL: "${ZEP_GRAPHITI_EMBEDDING_BASE_URL}"
+      EMBEDDING_MODEL_NAME: "${ZEP_GRAPHITI_EMBEDDING_MODEL}"
+      NEO4J_URI: "bolt://neo4j:7687"
+      NEO4J_USER: "${ZEP_NEO4J_USER:-neo4j}"
+      NEO4J_PASSWORD: "${ZEP_NEO4J_PASSWORD:-zepzepzep}"
+      PORT: "8003"
+
+  neo4j:
+    image: neo4j:5.22.0
+    container_name: zep-ce-neo4j
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:7474"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    ports:
+      - "${ZEP_NEO4J_HTTP_PORT:-17475}:7474"
+      - "${ZEP_NEO4J_BOLT_PORT:-17688}:7687"
+    volumes:
+      - zep_neo4j_data:/data
+    environment:
+      NEO4J_AUTH: "${ZEP_NEO4J_USER:-neo4j}/${ZEP_NEO4J_PASSWORD:-zepzepzep}"
+
+volumes:
+  zep_neo4j_data:
+  zep_db_data:

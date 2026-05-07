@@ -1,0 +1,9 @@
+.spec-workflow/
+__pycache__/
+*.pyc
+
+.env
+logs/
+tmp/
+pytools
+tests/

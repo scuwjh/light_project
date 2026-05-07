@@ -1,0 +1,62 @@
+.DS_Store
+
+# Local tooling
+.claude/
+.worktrees/
+.venv/
+node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets and local env
+.env
+*.env
+EverMemOS/.env
+mem0_server/.env
+
+# Logs
+*.log
+
+# Generated experiment outputs
+outputs/
+archive/
+*raw_storage*.json
+*results*.json
+*results*.jsonl
+*report*.json
+mock_full_chat/batch_eval_*.jsonl
+mock_full_chat/memory_follow_run_*.jsonl
+mock_full_chat/memory_follow_run_*.txt
+mock_full_chat/*.msg_cache.jsonl
+
+# Local runtime artifacts
+mem0_server/mem0_server.log
+EverMemOS/evermemos_server.log
+run/*.pid
+run/current_benchmark_run_label.txt
+run/tmp/
+run/hf_cache/
+run/*.runtime.yaml
+run/.venv_memos/
+run/memos/
+memU_server/.venv/
+memU_server/.pytest_cache/
+memU_server/data/
+logs/services/memu*.log
+logs/services/memos*.log
+logs/services/zep*.log
+memU_core/
+
+data/
+.logs/
+tmp/
+pytools
+
+mem0_server/history/history.db
+chat_history
+mock_full_chat/ingest_state.json
+mock_full_chat/logs/

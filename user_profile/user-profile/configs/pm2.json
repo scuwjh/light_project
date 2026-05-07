@@ -1,0 +1,10 @@
+[
+{
+    "name": "user_profile",
+    "script": "cd /home/ubuntu/virginia-data/work_data/release/user-profile && CONF_FILE=configs/extract.conf.a10-02 /home/worker/data/miniconda3_a10_01/envs/nlp/bin/uvicorn src.user_profile_api:app --port 8027 --host 0.0.0.0",
+    "out_file": "/home/worker/logs/user_profile/out.log",
+    "error_file": "/home/worker/logs/user_profile/out.log",
+    "autorestart": false,
+    "exec_mode": "fork"
+}
+]

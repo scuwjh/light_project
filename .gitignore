@@ -1,0 +1,100 @@
+# ===== 模型文件 =====
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.gguf
+*.ggml
+*.pb
+*.tflite
+*.onnx
+
+# ===== 数据集文件 =====
+*.parquet
+*.arrow
+*.feather
+*.jsonl
+*.csv
+# 大型 JSON 数据集（根据需要调整）
+vllm/benchmark/datasets/
+bench-llm/datasets/
+
+# ===== 模型权重目录 =====
+user_profile/user-profile/models/
+user_profile/user-profile/reports/
+user_profile/user-profile/data/
+user_profile/user-profile/profile_*/
+user_profile/user-profile/tests/
+user_profile/Meta-Llama-3-8B-Instruct/
+
+# ===== 运行输出 / 日志 =====
+bench-llm/results/
+bench-llm/logs/
+vllm/benchmark/datasets/
+mempalace/scripts/output/
+nlp/nlptutorial/task06-train-word2vec/word_vectors/
+nlp/nlptutorial/task06-train-word2vec/word_vectors_backup/
+
+# ===== Python 虚拟环境 =====
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# ===== Node.js =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== 压缩包 =====
+*.tar.gz
+*.zip
+*.tar.bz2
+*.tar.xz
+*.7z
+*.rar
+
+# ===== 向量数据库输出 =====
+*.npy
+*.npz
+
+# ===== 词向量 / GloVe 文件 =====
+glove_data/
+*.txt.gz
+glove.*.txt
+
+# ===== 环境变量 =====
+.env
+.env.local
+.env.*.local
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# ===== 日志 =====
+*.log
+logs/
+
+# ===== 临时文件 =====
+tmp/
+temp/
+.cache/

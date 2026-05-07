@@ -1,0 +1,63 @@
+qdrantcloud:
+  # 1. 先加载数据（只跑一次，使用上面手动创建的 collection）
+  - url: http://localhost:6333
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    label_percentage: 0.01
+    db_label: qdrant-label-filter-50k-base          # ← 必须和脚本里的 collection_name 一致
+    k: 5
+    load: true
+    drop_old: true                           # ← 关键！不要删手动创建的 collection
+    search_serial: true
+    search_concurrent: false
+
+  # 2~5. 后续只跑搜索（0.01%、2%、10%、50%）
+  - url: http://localhost:6333
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    label_percentage: 0.0001
+    db_label: qdrant-label-filter-50k
+    task_label: label-50k-1pct-k5
+    k: 5
+    load: false
+    drop_old: false
+    search_serial: true
+    search_concurrent: true
+
+  - url: http://localhost:6333
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    label_percentage: 0.001
+    db_label: qdrant-label-filter-50k
+    task_label: label-50k-pct-k5
+    k: 5
+    load: false
+    drop_old: false
+    search_serial: true
+    search_concurrent: true
+
+  - url: http://localhost:6333
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    label_percentage: 0.7
+    db_label: qdrant-label-filter-50k
+    task_label: label-50k-70pct-k5
+    k: 5
+    load: false
+    drop_old: false
+    search_serial: true
+    search_concurrent: true
+
+  - url: http://localhost:6333
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    label_percentage: 0.9
+    db_label: qdrant-label-filter-50k
+    task_label: label-50k-90pct-k5
+    k: 5
+    load: false
+    drop_old: false
+    search_serial: true
+    search_concurrent: true
+
+  

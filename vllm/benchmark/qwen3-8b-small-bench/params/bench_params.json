@@ -1,0 +1,26 @@
+[
+  {
+    "_benchmark_name": "short_low",
+    "random_input_len": 256,
+    "random_output_len": 64,
+    "max_concurrency": 32
+  },
+  {
+    "_benchmark_name": "short_high",
+    "random_input_len": 256,
+    "random_output_len": 64,
+    "max_concurrency": 128
+  },
+  {
+    "_benchmark_name": "medium",
+    "random_input_len": 512,
+    "random_output_len": 128,
+    "max_concurrency": 64
+  },
+  {
+    "_benchmark_name": "long",
+    "random_input_len": 1024,
+    "random_output_len": 256,
+    "max_concurrency": 64
+  }
+]

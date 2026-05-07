@@ -1,0 +1,52 @@
+qdrantcloud:
+  # 1. COSINE（当前 Mem0 默认）
+  - url: http://localhost:6333
+    case_type: Performance1536D50K 
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    k: 5
+    # metric_type: COSINE                      # ← 关键参数
+    db_label: qdrant-openai50k-cosine
+    task_label: openai50k-cosine
+    load: false 
+    drop_old: false
+    search_serial: true
+    search_concurrent: true
+
+  # 2. DOT
+  - url: http://localhost:6333
+    case_type: Performance1536D50K
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    k: 5
+    # metric_type: DOT
+    db_label: qdrant-openai50k-dot
+    task_label: openai50k-dot
+    load: false
+    drop_old: false 
+    search_serial: true
+    search_concurrent: true
+
+  # 3. EUCLID
+  - url: http://localhost:6333
+    case_type: Performance1536D50K
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    k: 5
+    # metric_type: EUCLID
+    db_label: qdrant-openai50k-euclid
+    task_label: openai50k-euclid
+    load: false 
+    drop_old: false 
+    search_serial: true
+    search_concurrent: true
+
+  # 4. MANHATTAN
+  - url: http://localhost:6333
+    case_type: Performance1536D50K
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    k: 5
+    # metric_type: MANHATTAN
+    db_label: qdrant-openai50k-manhattan
+    task_label: openai50k-manhattan
+    load: false 
+    drop_old: false 
+    search_serial: true
+    search_concurrent: true

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+
+configs/*.real.toml
+
+logs/
+data/*.db
+data/*.db-*
+data/*.lock
+
+data/qdrant/*
+!data/qdrant/.gitkeep
+
+configs/*debug*.toml

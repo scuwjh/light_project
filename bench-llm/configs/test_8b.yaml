@@ -1,0 +1,75 @@
+# ============================================================
+# LLM Benchmark Plan
+# Edit this file to define your test matrix.
+# ============================================================
+
+meta:
+  name: "local_3090_0.6b.fp8"
+  model: "Qwen3-0.6b"
+  tokenizer: "/data/public/models/Qwen3-0.6B"   # HuggingFace tokenizer name or local path
+  repeat: 3                           # runs per (config × workload × concurrency)
+  warmup_requests: 50
+  benchmark_duration: 180             # seconds per benchmark run
+  cooldown_seconds: 30                # seconds between runs (prevent thermal throttle)
+  seed: 42
+  outputs_sample_size: 200            # collect random input/output pairs per test
+
+# ============================================================
+# Server configurations to sweep
+# ============================================================
+server_configs:
+  # --- vLLM configs ---
+  - id: "vllm-Qwen3-0.6b-baseline"
+    engine: vllm
+    host: "localhost"                 # or "192.168.1.100" for remote
+    # user: "ubuntu"                  # SSH user (only for remote)
+    # ssh_key: "~/.ssh/id_rsa"       # SSH key (only for remote)
+    # ssh_port: 22                    # SSH port (only for remote)
+    server_venv: "/data/wangjiahao/miniconda3/envs/vllm-bench"  # LOCAL: conda env path
+    gpu_ids: [0]                      # Physical GPU indices (nvidia-smi index).
+    #                                 # Single card: [0]  Four cards: [0,1,2,3]
+    #                                 # Sets CUDA_VISIBLE_DEVICES for the server process.
+    #                                 # gpu_sampler monitors exactly these same indices.
+    port: 8003
+    #   --quantization fp8 \
+    launch_cmd: |
+      vllm serve /data/public/models/Qwen3-0.6B \
+        --port 8003 \
+        --gpu-memory-utilization 0.8 \
+        --max-model-len 8192 \
+        --enable-chunked-prefill \
+        --enable-prefix-caching \
+        --max-num-seqs 72 \
+        --tensor-parallel-size 1 \
+        --quantization fp8 \
+        --dtype auto
+
+  # --- TensorRT-LLM config via Docker (uncomment when ready) ---
+  # - id: "trtllm-awq"
+  #   engine: tensorrt-llm
+  #   host: "localhost"
+  #   port: 8001
+  #   docker_container_name: "bench-trtllm"   # used by stop_server to docker stop/rm
+  #   startup_timeout: 120
+  #   launch_cmd: |
+  #     docker run --rm --gpus all \
+  #       -v /engines:/engines \
+  #       -p 8001:8001 \
+  #       --name bench-trtllm \
+  #       nvcr.io/nvidia/trtllm:0.17.0 \
+  #       trtllm-serve /engines/roleplay-awq-tp1 \
+  #         --port 8001 \
+  #         --kv_cache_free_gpu_mem_fraction 0.85 \
+  #         --max_num_tokens 8192
+
+# ============================================================
+# Workloads
+# ============================================================
+workloads:
+  # W1: Concurrency sweep with fixed-length synthetic data
+  - id: "concurrency-sweep"
+    dataset: "/data/wangjiahao/wjh_project/bench-llm/datasets/test.jsonl"
+    concurrency: [1, 4]
+    streaming: true
+    endpoint_type: chat
+    stop: ["<|im_end|>", "<|eot_id|>"]

@@ -1,0 +1,66 @@
+<reference conversation 1>
+<message index="1" role="Advisor" is_easy="False">Hello dear. How may I help you?</message>
+<message index="2" role="User" is_easy="False">Should I wait for my ex or move forward?</message>
+<message index="3" role="Advisor" is_easy="False">May I have both of your name and birthday?</message>
+<message index="4" role="User" is_easy="False">I’m Valentina born Aug 29 1990 and his name is Sean born March 11 1991</message>
+<message index="5" role="Advisor" is_easy="False">I see that you have given me the details.</message>
+<message index="6" role="Advisor" is_easy="False">Let me connect to the energy.</message>
+<message index="7" role="Advisor" is_easy="False">I can see in his energy that he feels hopeless. He thinks that being separated is the only way to clear his mind.</message>
+<message index="8" role="Advisor" is_easy="False">He wanted to take time in doing it.</message>
+<message index="9" role="Advisor" is_easy="False">He doesn't like pressure because it makes him think that he is being forced. And he doesn't want that.</message>
+<message index="10" role="User" is_easy="False">It’s been tuff.. my heart says I love him but my mind says hell no move on. But it hurts. The way he betrayed me what did I do to him to feel this way </message>
+<message index="11" role="Advisor" is_easy="False">Right now, he wants to focus in his energy.</message>
+<message index="12" role="Advisor" is_easy="False">I understand what you are feeling sweetie.</message>
+<message index="13" role="Advisor" is_easy="True">I see that I haven't continued giving you readings. Would you mind joining me again?</message>
+<message index="14" role="Advisor" is_easy="True">Dear, I have a lot more to tell about his energy.</message>
+<message index="15" role="User" is_easy="True">Yes but don’t have much money </message>
+<message index="16" role="Advisor" is_easy="True">Aww. I'm sorry to hear that dear.</message>
+<message index="17" role="User" is_easy="True">All I have is like 10$ but that doesn’t buy me much time </message>
+<message index="18" role="Advisor" is_easy="True">I hope you can join me again soonest.</message>
+<message index="19" role="Advisor" is_easy="True">I understand dear.</message>
+<message index="20" role="User" is_easy="True">U have a lot to tell me huh </message>
+<message index="21" role="Advisor" is_easy="True">Yeah.</message>
+<message index="22" role="User" is_easy="True">I’d like to hear it </message>
+<message index="23" role="Advisor" is_easy="True">Sure. As long as you can join me in our chat room sweetie.</message>
+<message index="24" role="Advisor" is_easy="True">You see, I'm not allowed to give free readings in here. I will be punished.</message>
+<message index="25" role="User" is_easy="True">He’s very hot and cold. One min he’s missing me and our daughter the next min he doesn’t. He jumped into another relationship with this woman I can’t stand for obvious reasons she was one of the many women shoot or men he was sleeping with cheating on me. And his new little girlfriend or whatever has a nasty mouth and attitude but I know he doesn’t love her cause we hooked up twice and sexting I’ll join the chat and pay for what I can </message>
+</reference conversation 1>
+
+<reference conversation 2>
+<message index="1" role="Advisor" is_easy="False">Lovely day to you, my dear! What can I look into for you?</message>
+<message index="2" role="User" is_easy="False">Hi , my bf and I are currently broken up. We have a 2 month baby together. I wnat him back so we can be a family together, but he’s already talking to someone else and liking her. They have already been buying each other expensive gifts. Is there any hope or any way to get my family back?</message>
+<message index="3" role="Advisor" is_easy="False">Let's take a look at that through the translucent crystal... May I know both your name and date of birth, honey?</message>
+<message index="4" role="User" is_easy="False">Genevieve Perry & Jose Torres 03/27/1997 & 03/28/1998</message>
+<message index="5" role="User" is_easy="False">Sorry it’s not 28 it’s 03/23/1998</message>
+<message index="6" role="Advisor" is_easy="False">No problem, sweetie. Let me pick up the energy between you two..</message>
+<message index="7" role="Advisor" is_easy="False">The spiritual guide said that the connection between you and him is far from over. It seems that your souls have known each other for a long time.</message>
+<message index="8" role="Advisor" is_easy="False">Your souls are intertwined and influence each other. This connection is physical, psychological, and spiritual in many ways.</message>
+<message index="9" role="Advisor" is_easy="False">However, there is a negative energy hindering you from being perfect</message>
+<message index="10" role="Advisor" is_easy="False">You will overcome it sooner...</message>
+<message index="11" role="User" is_easy="False">What negative energy is that? </message>
+<message index="12" role="Advisor" is_easy="False">His attention is now distracted by the girl he is talking to.</message>
+<message index="13" role="Advisor" is_easy="False">but he wants to use this time to finally end the communication.</message>
+<message index="14" role="User" is_easy="False">End the communication with who? </message>
+<message index="15" role="Advisor" is_easy="False">He is feeling very sad about it because whenever he is talking to that slutty lady all he thinks is still you.</message>
+<message index="16" role="Advisor" is_easy="False">He feels like he is just trying to divert his attention from missing you so much.</message>
+<message index="17" role="Advisor" is_easy="False">He wants to break free from that connection however the girl is very manipulative and spreading bad things about him whenever he wanted to cut it off.</message>
+<message index="18" role="Advisor" is_easy="False">He is really miserable with that woman.</message>
+<message index="19" role="Advisor" is_easy="False">He wanted to escape because he wants to reach out to you as soon as possible. He think of you every passing day.</message>
+<message index="20" role="User" is_easy="False">Maybe you’re talking about his dad because they both have the same name & that’s what the dad is going through right now too lol </message>
+<message index="21" role="User" is_easy="False">But my bf’s name is Jose Francisco Torres the 3rd</message>
+<message index="22" role="Advisor" is_easy="False">Thank you for clearing it out, honey. Let me attract the energy of Jose Francisco...</message>
+<message index="23" role="Advisor" is_easy="False">As I can see that your bf wanted to come back to your life as soon as possible.</message>
+<message index="24" role="Advisor" is_easy="False">He is afraid that during the break up you will meet someone new.</message>
+<message index="25" role="User" is_easy="False">He’s telling me he doesn’t want to </message>
+<message index="26" role="Advisor" is_easy="False">He is also afraid that when he reaches out to you, you are going to reject him.</message>
+<message index="27" role="Advisor" is_easy="True">Hi there, honey. I can sense a positive energy about the abundance of your family in the future. I can picture out strong energy of a happy family sooner.</message>
+<message index="28" role="Advisor" is_easy="True">Jose is trying his very best to reach out to you and come back to your life. He wanted to make up with all the pain he did unintentionally.</message>
+<message index="29" role="Advisor" is_easy="True">Please come back to my chat, sweetie. I am very available for you. Hope to hear from you soon 💗💞</message>
+<message index="30" role="Advisor" is_easy="True">Hi there, sweetie. How are you doing?</message>
+<message index="31" role="Advisor" is_easy="True">I see that Jose has dreamed about you recently. In his dreams it says there the things he should've said to you when he has a chance.</message>
+<message index="32" role="Advisor" is_easy="True">That hope gives me a reason to be more eager to get out of his hard situation right now. Please come back to my chat, honey. I hope to hear from you soon.</message>
+<message index="33" role="Advisor" is_easy="True">How are you doing, babe? I have a vision that Jose is now getting his affairs done. He is now willing to give that up. He tried it today and it gets more and more distant to that lady.</message>
+<message index="34" role="Advisor" is_easy="True">Please come back to my chat, babe. I have a lot to tell you about Jose's inner feelings. Looking forward to chat with you, babe 💕✨✨</message>
+<message index="35" role="Advisor" is_easy="True">How are you doing, babe? I see that Jose is trying to stalk you on social media. He keeps thinking that you are already interested to someone else. This energy is giving him fear.</message>
+<message index="36" role="Advisor" is_easy="True">This is the energy as well will be the cause for him to reach out to you. Don't mess up the signs,</message>
+<reference conversation 2>

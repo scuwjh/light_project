@@ -1,0 +1,128 @@
+[server]
+host = "0.0.0.0"
+port = 8091
+log_level = "INFO"
+log_dir = "./logs"
+
+[runtime]
+runtime_key = "light-memory-dev-mem0"
+
+[prompts]
+fact_prompt_file = "./prompt/fact_prompt.txt"
+update_prompt_file = "./prompt/update_prompt.txt"
+
+[memory_anchor]
+enabled = false
+prompt_file = "./prompt/memory_anchor_prompt.txt"
+inject_current_word_count = true
+temperature = 0.0
+
+[debug_replay]
+enabled = false
+
+[mem0]
+history_db_path = "./data/history.dev.db"
+top_k_default = 10
+
+[mem0.history_store]
+provider = "sqlite"
+
+[mem0.history_store.sqlite]
+db_path = "./data/history.dev.db"
+
+#[mem0.history_store.mysql]
+#host_master = "127.0.0.1"
+#host_slave = "127.0.0.1"
+#username = "root"
+#password = "root123"
+#db_name = "light_memory"
+#pool_size = 2
+#port = 3306
+
+[mem0.vector_store]
+provider = "qdrant"
+
+[mem0.vector_store.config]
+host = "hibae-qdrant"
+port = 6333
+api_key = "lightalgmem0"
+collection_name = "light_memory_dev"
+embedding_model_dims = 4096
+on_disk = true
+
+[mem0.vector_store.config.collection_config]
+shard_number = 1
+replication_factor = 1
+write_consistency_factor = 1
+on_disk_payload = true
+
+[mem0.vector_store.config.collection_config.hnsw_config]
+m = 0
+ef_construct = 200
+full_scan_threshold = 10000
+
+[mem0.vector_store.config.collection_config.quantization_config.scalar]
+type = "int8"
+always_ram = false
+
+[mem0.llm]
+provider = "openai"
+
+[mem0.llm.config]
+api_key = "replace-with-local-new-api-key"
+model = "gpt-oss-120b-fast"
+openai_base_url = "http://192.168.12.226:7000/v1"
+temperature = 1.0
+max_tokens = 8192
+top_p = 0.95
+request_timeout_seconds = 60
+request_response_log_path = "./logs/mem0_llm_log.jsonl"
+
+[mem0.embedder]
+provider = "openai"
+
+[mem0.embedder.config]
+api_key = "cky_dlRKJtagX3Vq2G27mWRy"
+model = "Qwen/Qwen3-Embedding-8B"
+openai_base_url = "https://api-chat.charaboard.com/external/v1"
+embedding_dims = 4096
+default_headers = { "x-app-id" = "4" }
+
+[alerting]
+enabled = false
+fs_token = ""
+window_duration_seconds = 60
+send_immediately = true
+http_timeout_seconds = 10.0
+title_prefix = "light_memory"
+
+[timeline]
+enabled = true
+db_path = "./data/timeline.dev.db"
+summary_prompt_file = "./prompt/timeline_summary_prompt.txt"
+default_fact_threshold = 5
+fact_fetch_limit = 2000
+
+[timeline.store]
+provider = "sqlite"
+
+[timeline.store.sqlite]
+db_path = "./data/timeline.dev.db"
+
+#[timeline.store.mysql]
+#host_master = "127.0.0.1"
+#host_slave = "127.0.0.1"
+#username = "root"
+#password = "root123"
+#db_name = "light_memory"
+#pool_size = 2
+#port = 3306
+
+[timeline.products.accursh]
+enabled = true
+fact_threshold = 3
+
+[highlight_api]
+enabled = false
+base_url = "http://150.136.111.38:8038"
+timeout_seconds = 10.0

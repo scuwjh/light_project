@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light;
+  font-family: "IBM Plex Sans", "Avenir Next", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --bg: #f4efe4;
+  --panel: rgba(255, 251, 244, 0.86);
+  --panel-strong: #fffaf0;
+  --ink: #1f2520;
+  --muted: #546255;
+  --line: rgba(31, 37, 32, 0.12);
+  --accent: #17624a;
+  --accent-soft: rgba(23, 98, 74, 0.12);
+  --user: #aa4b22;
+  --user-soft: rgba(170, 75, 34, 0.12);
+  --assistant: #285f99;
+  --assistant-soft: rgba(40, 95, 153, 0.12);
+  --ok: #17624a;
+  --partial: #8b5e16;
+  --empty: #6e6a61;
+  --error: #8c2e28;
+  --shadow: 0 20px 50px rgba(53, 47, 35, 0.12);
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+}

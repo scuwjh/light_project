@@ -1,0 +1,8 @@
+configs/serve/fsft_tp2.args
+configs/serve/fsft_pp2.args
+configs/serve/fsft_tp2_fp8.args
+configs/serve/fsft_pp2_fp8.args
+configs/serve/sft24b_tp2.args
+configs/serve/sft24b_pp2.args
+configs/serve/sft24b_tp2_fp8.args
+configs/serve/sft24b_pp2_fp8.args

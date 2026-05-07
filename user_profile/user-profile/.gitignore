@@ -1,0 +1,26 @@
+order_data/
+models/
+__pycache__/
+light_ner_share/
+user_data/
+logs/
+metrics_log/
+bad_orders/
+tests/
+data/
+reports/
+profile_229/
+
+# 模型文件
+*.bin
+*.pth
+*.h5
+*.ckpt
+*.safetensors
+*.onnx
+ct2.*/
+*.model
+
+# 大数据文件
+*.jsonl
+

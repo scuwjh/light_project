@@ -1,0 +1,10 @@
+{
+  "monitor_samples": 51,
+  "duration_seconds": 68.1,
+  "gpu_util_avg": 83.8,
+  "gpu_mem_used_avg_mb": 23410.8,
+  "gpu_power_avg_watt": 334.71,
+  "gpu_temp_avg_c": 65.24,
+  "cpu_percent_avg": 14.78,
+  "mem_used_percent_avg": 30.75
+}

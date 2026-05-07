@@ -1,0 +1,7 @@
+{
+  "name": "灵境古物 (Relic Realm)",
+  "description": "AI驱动的文物互动讲解平台，支持多文物群聊与沉浸式历史探索。",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

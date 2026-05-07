@@ -1,0 +1,96 @@
+"""示例：LLM 调用日志的实际输出格式"""
+
+# 普通调用示例
+{
+  "timestamp": "2026-02-26T10:30:45.123456+00:00",
+  "call_type": "complete",
+  "request": {
+    "gpt_type": 1,
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是文物讲解对话助手。"
+      },
+      {
+        "role": "user",
+        "content": "请介绍一下青铜器"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 200,
+    "response_format": null,
+    "api_version": "v1",
+    "enable_search": false
+  },
+  "response": {
+    "content": "青铜器是中国古代重要的文化遗产...",
+    "reasoning_content": null,
+    "raw": {
+      "choices": [
+        {
+          "message": {
+            "content": "青铜器是中国古代重要的文化遗产..."
+          },
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  },
+  "error": null
+}
+
+# 流式调用示例
+{
+  "timestamp": "2026-02-26T10:31:12.456789+00:00",
+  "call_type": "stream_complete",
+  "request": {
+    "gpt_type": 2,
+    "messages": [
+      {
+        "role": "system",
+        "content": "你现在是刚刚被用户\"扫码\"唤醒的文物—— 司母戊鼎。"
+      },
+      {
+        "role": "user",
+        "content": "你好"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 500,
+    "response_format": null,
+    "api_version": "v1",
+    "enable_search": null
+  },
+  "response": {
+    "content": "哈喽！我是司母戊鼎，商代晚期的青铜重器。你知道吗，我可是目前已知最大的青铜器之一...",
+    "reasoning_content": null,
+    "raw": null
+  },
+  "error": null
+}
+
+# 错误调用示例
+{
+  "timestamp": "2026-02-26T10:32:30.789012+00:00",
+  "call_type": "complete",
+  "request": {
+    "gpt_type": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "测试请求"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 100,
+    "response_format": null,
+    "api_version": "v1",
+    "enable_search": false
+  },
+  "response": {
+    "content": "",
+    "reasoning_content": null,
+    "raw": null
+  },
+  "error": "LLM request failed: HTTPStatusError('500 Internal Server Error')"
+}

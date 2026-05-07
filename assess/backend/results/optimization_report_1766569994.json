@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "timestamp": 1766569994,
+    "total_combinations": 1,
+    "test_set_size": 185,
+    "fewshot_set_size": 11351,
+    "dry_run": false,
+    "primary_metric": "kappa"
+  },
+  "results": [
+    {
+      "config": {
+        "judger_id": "22b2605c-0f78-4262-8587-751b9b40cbb3",
+        "judger_name": "gemini-3-flash-preview",
+        "model": "gemini-3-flash-preview",
+        "temperature": 0.3,
+        "fewshot_k": 0,
+        "fewshot_strategy": "random"
+      },
+      "metrics": {
+        "accuracy": 0.0,
+        "kappa": 0.0,
+        "f1_macro": 0.0,
+        "f1_per_class": {},
+        "confusion_matrix": [],
+        "valid_predictions": 0,
+        "total_predictions": 185
+      },
+      "errors": null
+    }
+  ]
+}

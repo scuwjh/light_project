@@ -1,0 +1,1 @@
+--model /data3/public/compressor_models/fsft.f2k.chaiapi_pref_v1.3.1.e1.dpo.pref.s180.v1.3.1.e1.pk32_175.s12.8.r3.r32.e1_w4a16_awq --host 0.0.0.0 --port 9090 --max-model-len 8192 --pipeline-parallel-size 2

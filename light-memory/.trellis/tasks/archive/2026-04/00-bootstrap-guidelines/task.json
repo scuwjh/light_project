@@ -1,0 +1,31 @@
+{
+  "id": "00-bootstrap-guidelines",
+  "name": "Bootstrap Guidelines",
+  "description": "Fill in project development guidelines for AI agents",
+  "status": "completed",
+  "dev_type": "fullstack",
+  "priority": "P1",
+  "creator": "shiluan",
+  "assignee": "shiluan",
+  "createdAt": "2026-04-17",
+  "completedAt": "2026-04-17",
+  "commit": null,
+  "subtasks": [
+    {
+      "name": "Fill guidelines for services/light-mem0",
+      "status": "pending"
+    },
+    {
+      "name": "Add code examples",
+      "status": "pending"
+    }
+  ],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [
+    ".trellis/spec/services/light-mem0/"
+  ],
+  "notes": "First-time setup task created by trellis init (backend project)",
+  "meta": {},
+  "package": "services/light-mem0"
+}

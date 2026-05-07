@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LLM Benchmark Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f5f4f0;--bg2:#fff;--fg:#1a1a1a;--fg2:#666;--fg3:#999;--border:#ddd8d0;--accent:#4f46e5;--accent2:#0d9488;
+--green:#16a34a;--red:#dc2626;--amber:#d97706;--radius:8px;--shadow:0 1px 4px rgba(0,0,0,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--bg2:#1e1e1e;--fg:#ddd;--fg2:#999;--fg3:#666;--border:#333;--shadow:0 1px 4px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);padding:16px 20px;max-width:1500px;margin:0 auto}
+h1{font-size:18px;font-weight:600}
+h2{font-size:15px;font-weight:600;margin-bottom:8px;color:var(--fg2)}
+.sub{font-size:12px;color:var(--fg3);margin-bottom:12px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.row>*{flex:1;min-width:180px}
+button,.btn{padding:5px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg2);color:var(--fg);cursor:pointer;font-size:12px;transition:.15s}
+button:hover,.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:3px 8px;font-size:11px}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{opacity:.9;color:#fff}
+select{padding:4px 8px;border-radius:5px;border:1px solid var(--border);background:var(--bg2);color:var(--fg);font-size:12px}
+label{font-size:11px;color:var(--fg2);display:block;margin-bottom:3px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.tabs{display:flex;gap:2px;margin-bottom:12px;border-bottom:1px solid var(--border)}
+.tab{padding:7px 14px;cursor:pointer;font-size:13px;font-weight:500;color:var(--fg2);border-bottom:2px solid transparent;transition:.15s}
+.tab:hover{color:var(--fg)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tc{display:none}.tc.active{display:block}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:6px 8px;border-bottom:2px solid var(--border);cursor:pointer;user-select:none;white-space:nowrap;font-weight:600;color:var(--fg2);font-size:11px;text-transform:uppercase;letter-spacing:.3px}
+th:hover{color:var(--accent)}
+th.asc::after{content:" ▲";font-size:9px}
+th.desc::after{content:" ▼";font-size:9px}
+td{padding:5px 8px;border-bottom:1px solid var(--border);white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:hover td{background:rgba(79,70,229,.04)}
+.best{color:var(--green);font-weight:600}
+.chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;border:1px solid var(--border);cursor:pointer;margin:2px;transition:.15s}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:12px}
+.stat{text-align:center;padding:10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg2)}
+.stat b{font-size:20px;display:block;color:var(--accent)}
+.stat span{font-size:11px;color:var(--fg2)}
+.chart-box{position:relative;height:340px;margin:8px 0}
+.badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:600}
+.up{background:#dcfce7;color:#166534}
+.dn{background:#fee2e2;color:#991b1b}
+@media(prefers-color-scheme:dark){.up{background:#14532d;color:#86efac}.dn{background:#450a0a;color:#fca5a5}}
+.cmp-grid{display:grid;grid-template-columns:200px 1fr 1fr 100px;gap:0;font-size:12px}
+.cmp-grid>div{padding:6px 10px;border-bottom:1px solid var(--border)}
+.cmp-hdr{font-weight:600;color:var(--fg2);font-size:11px;text-transform:uppercase;background:rgba(0,0,0,.02)}
+.file-item{padding:8px 12px;border:1px solid var(--border);border-radius:6px;margin:4px 0;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:12px;transition:.15s}
+.file-item:hover{border-color:var(--accent)}
+.file-item.loaded{border-color:var(--accent);background:rgba(79,70,229,.05)}
+.file-item input{margin:0}
+.file-meta{color:var(--fg3);font-size:11px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+.empty{text-align:center;padding:40px;color:var(--fg3)}
+#status{font-size:12px;color:var(--fg3);margin:8px 0}
+.case-text{white-space:pre-wrap;word-break:break-word;font-size:11px;font-family:monospace;background:var(--bg);padding:8px 10px;border-radius:4px;border:1px solid var(--border);max-height:520px;overflow-y:auto;line-height:1.5}
+.case-meta{font-size:11px;color:var(--fg3);margin-bottom:6px;display:flex;gap:12px;flex-wrap:wrap}
+.case-meta b{color:var(--fg2)}
+</style>
+</head>
+<body>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+<div><h1>LLM Benchmark Dashboard</h1><div class="sub">Auto-loads from server results directory. Start server: <code>python dashboard/server.py</code></div></div>
+<button class="btn-primary" onclick="refreshResults()">Refresh</button>
+</div>
+
+<!-- Data source -->
+<div class="card" id="srcPanel">
+<h2>Data sources</h2>
+<div id="fileList"><div class="empty">Connecting to server...</div></div>
+<div id="status"></div>
+</div>
+
+<!-- Filters -->
+<div class="card" id="filterPanel" style="display:none">
+<h2>Filters</h2>
+<div class="row">
+<div><label>Engine</label><div id="fEngine"></div></div>
+<div><label>Config</label><div id="fConfig"></div></div>
+<div><label>Workload</label><div id="fWorkload"></div></div>
+<div><label>Concurrency</label><div id="fConc"></div></div>
+<div><label>Source</label><div id="fSource"></div></div>
+</div>
+</div>
+
+<!-- Stats -->
+<div class="stats" id="statsRow" style="display:none"></div>
+
+<!-- Main tabs -->
+<div id="mainArea" style="display:none">
+<div class="tabs">
+<div class="tab active" data-t="table">Table</div>
+<div class="tab" data-t="charts">Charts</div>
+<div class="tab" data-t="scatter">Trade-off</div>
+<div class="tab" data-t="compare">Compare</div>
+<div class="tab" data-t="params">Param impact</div>
+<div class="tab" data-t="dist">Distribution</div>
+<div class="tab" data-t="cases">Cases</div>
+<div class="tab" data-t="resources">Resources</div>
+</div>
+
+<!-- TABLE -->
+<div class="tc active" id="t-table"><div class="card">
+<div style="margin-bottom:6px">
+<label style="margin-bottom:4px">Columns</label>
+<div id="colSelector" style="line-height:2"></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+<span id="tableCount" style="font-size:12px;color:var(--fg2)"></span>
+<button class="btn-sm" onclick="exportCSV()">Export CSV</button>
+</div>
+<div style="overflow-x:auto"><table id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
+</div></div>
+
+<!-- CHARTS -->
+<div class="tc" id="t-charts"><div class="card">
+<div class="row" style="margin-bottom:10px">
+<div><label>Y metric</label><select id="cMetric"></select></div>
+<div><label>X axis</label><select id="cX"><option value="concurrency">Concurrency</option><option value="config_id">Config</option><option value="workload_id">Workload</option></select></div>
+<div><label>Type</label><select id="cType"><option value="line">Line</option><option value="bar">Bar</option></select></div>
+<div><label>Group by</label><select id="cGroup"><option value="config_id">Config</option><option value="workload_id">Workload</option><option value="engine">Engine</option><option value="source">Source</option></select></div>
+</div>
+<div class="chart-box"><canvas id="mainChart"></canvas></div>
+</div></div>
+
+<!-- SCATTER (Throughput vs Latency) -->
+<div class="tc" id="t-scatter"><div class="card">
+<div class="row" style="margin-bottom:10px">
+<div><label>X metric</label><select id="sX"></select></div>
+<div><label>Y metric</label><select id="sY"></select></div>
+<div><label>Bubble size</label><select id="sBubble"><option value="none">None</option></select></div>
+</div>
+<div class="chart-box"><canvas id="scatterChart"></canvas></div>
+</div></div>
+
+<!-- COMPARE -->
+<div class="tc" id="t-compare"><div class="card">
+<div class="row" style="margin-bottom:12px">
+<div><label>Baseline (A)</label><select id="cmpA"></select></div>
+<div><label>Compare (B)</label><select id="cmpB"></select></div>
+<div><label>Filter workload</label><select id="cmpWL"><option value="*">All</option></select></div>
+<div style="padding-top:16px"><button class="btn-primary" onclick="doCompare()">Compare</button></div>
+</div>
+<div id="cmpResult"></div>
+</div></div>
+
+<!-- PARAM IMPACT -->
+<div class="tc" id="t-params"><div class="card">
+<div class="row" style="margin-bottom:10px">
+<div><label>Parameter</label><select id="pParam"></select></div>
+<div><label>Metric</label><select id="pMetric"></select></div>
+<div><label>Fix concurrency</label><select id="pConc"></select></div>
+</div>
+<div class="chart-box"><canvas id="paramChart"></canvas></div>
+</div></div>
+
+<!-- DISTRIBUTION -->
+<div class="tc" id="t-dist"><div class="card">
+<div class="row" style="margin-bottom:10px">
+<div><label>Token type</label><select id="distType"><option value="osl">Output tokens (OSL)</option><option value="isl">Input tokens (ISL)</option></select></div>
+<div><label>Group by</label><select id="distGroup"><option value="config_id">Config</option><option value="workload_id">Workload</option></select></div>
+<div><label>Filter test</label><select id="distTestSel"><option value="*">All (aggregate)</option></select></div>
+</div>
+<div class="grid-2">
+<div class="chart-box"><canvas id="distHistChart"></canvas></div>
+<div class="chart-box"><canvas id="distBoxChart"></canvas></div>
+</div>
+<div style="margin-top:12px">
+<h2>Per-test token statistics</h2>
+<div style="overflow-x:auto"><table id="distTable" style="font-size:11px"><thead><tr></tr></thead><tbody></tbody></table></div>
+</div>
+</div></div>
+
+<!-- CASES -->
+<div class="tc" id="t-cases"><div class="card">
+<h2>Case Detail</h2>
+<div class="row" style="margin-bottom:10px;align-items:flex-end;gap:12px;flex-wrap:wrap">
+<div style="flex:2;min-width:200px"><label>Test (with saved outputs)</label><select id="caseTestSel" onchange="loadCaseOutputs(this.value)"><option value="">-- select test --</option></select></div>
+<div style="flex:1.5;min-width:160px"><label>Search source_id</label><input id="caseIdSearch" type="text" placeholder="type source_id to jump..." style="width:100%;box-sizing:border-box" oninput="searchCaseById(this.value)"></div>
+<div style="display:flex;gap:6px;align-items:flex-end">
+<button class="btn" onclick="navigateCase(-1)">← Prev</button>
+<button class="btn" onclick="navigateCase(1)">Next →</button>
+<button class="btn" onclick="navigateCase(0)">Random</button>
+</div>
+<div><span id="caseCounter" style="font-size:12px;color:var(--fg3)"></span></div>
+</div>
+<div id="caseDetail"><div class="empty">Select a test with saved outputs to view case details.</div></div>
+</div></div>
+
+<!-- RESOURCES -->
+<div class="tc" id="t-resources"><div class="card">
+<h2>GPU resource timeseries</h2>
+<div style="margin-bottom:8px"><label>Select sample file</label><select id="resSel" onchange="loadSamples(this.value)"><option value="">-- select --</option></select></div>
+<div class="grid-2">
+<div class="chart-box"><canvas id="gpuChart"></canvas></div>
+<div class="chart-box"><canvas id="sysChart"></canvas></div>
+</div>
+</div></div>
+
+</div><!-- mainArea -->
+
+<script>
+const API = location.origin;
+let allData=[],filtered=[],allFiles=[];
+let fil={engine:new Set,config:new Set,workload:new Set,conc:new Set,source:new Set};
+let sortK='',sortD='asc';
+let charts={main:null,scatter:null,param:null,gpu:null,sys:null,distHist:null,distBox:null};
+const COL=['#4f46e5','#0d9488','#dc2626','#d97706','#7c3aed','#059669','#e11d48','#0284c7','#ca8a04','#6366f1','#be185d','#065f46'];
+const ML={
+'metrics.ttft_ms_avg':'TTFT avg','metrics.ttft_ms_p50':'TTFT p50','metrics.ttft_ms_p90':'TTFT p90','metrics.ttft_ms_p99':'TTFT p99',
+'metrics.itl_ms_avg':'ITL avg','metrics.itl_ms_p50':'ITL p50','metrics.itl_ms_p90':'ITL p90','metrics.itl_ms_p99':'ITL p99',
+'metrics.e2e_latency_ms_avg':'E2E avg','metrics.e2e_latency_ms_p99':'E2E p99',
+'metrics.output_throughput_tps':'Tok/s','metrics.request_throughput_rps':'Req/s',
+'metrics.goodput_rps':'Goodput','metrics.total_requests':'Total Req','metrics.error_count':'Errors',
+'metrics.avg_input_tokens':'Avg ISL','metrics.avg_output_tokens':'Avg OSL',
+'resource.gpu_util_pct_avg':'GPU% avg','resource.gpu_util_pct_max':'GPU% max',
+'resource.gpu_mem_used_mb_avg':'GPU Mem avg','resource.gpu_mem_used_mb_max':'GPU Mem max',
+'resource.gpu_temp_c_avg':'Temp°C','resource.gpu_power_w_avg':'Power W','resource.cpu_pct_avg':'CPU%',
+'resource.ram_used_mb_avg':'RAM avg'};
+const HIB=new Set(['metrics.output_throughput_tps','metrics.request_throughput_rps','metrics.goodput_rps','metrics.total_requests']);
+// ALL_COLS: full column registry. always=fixed, defaultOn=shown by default
+const ALL_COLS=[
+{k:'_source',l:'Source'},{k:'_ns_config',l:'Config',always:true},{k:'config.engine',l:'Engine',always:true},
+{k:'workload.concurrency',l:'Conc',always:true},{k:'workload.workload_id',l:'Workload',always:true},
+{k:'metrics.ttft_ms_p50',l:'TTFT p50',defaultOn:true},{k:'metrics.ttft_ms_p99',l:'TTFT p99',defaultOn:true},
+{k:'metrics.ttft_ms_avg',l:'TTFT avg'},{k:'metrics.ttft_ms_p90',l:'TTFT p90'},
+{k:'metrics.itl_ms_p50',l:'ITL p50',defaultOn:true},{k:'metrics.itl_ms_p99',l:'ITL p99',defaultOn:true},
+{k:'metrics.itl_ms_avg',l:'ITL avg'},{k:'metrics.itl_ms_p90',l:'ITL p90'},
+{k:'metrics.output_throughput_tps',l:'Tok/s',defaultOn:true},{k:'metrics.request_throughput_rps',l:'Req/s',defaultOn:true},
+{k:'metrics.e2e_latency_ms_avg',l:'E2E avg',defaultOn:true},{k:'metrics.e2e_latency_ms_p99',l:'E2E p99',defaultOn:true},
+{k:'metrics.avg_input_tokens',l:'Avg ISL'},{k:'metrics.avg_output_tokens',l:'Avg OSL'},
+{k:'metrics.total_requests',l:'Total Req'},{k:'metrics.error_count',l:'Err',defaultOn:true},
+{k:'resource.gpu_util_pct_avg',l:'GPU%',defaultOn:true},{k:'resource.gpu_util_pct_max',l:'GPU% max'},
+{k:'resource.gpu_mem_used_mb_avg',l:'GPU Mem avg',defaultOn:true},{k:'resource.gpu_mem_used_mb_max',l:'GPU Mem max',defaultOn:true},
+{k:'resource.gpu_temp_c_avg',l:'Temp°C'},{k:'resource.gpu_power_w_avg',l:'Power W',defaultOn:true},
+{k:'resource.cpu_pct_avg',l:'CPU%'},{k:'resource.ram_used_mb_avg',l:'RAM avg'},
+];
+let visibleCols=new Set(ALL_COLS.filter(c=>c.always||c.defaultOn).map(c=>c.k));
+
+function G(o,p){return p.split('.').reduce((a,k)=>(a&&a[k]!=null)?a[k]:null,o)}
+function F(v){if(v==null)return'—';if(typeof v==='number')return v>=10000?Math.round(v).toLocaleString():v>=100?v.toFixed(1):v.toFixed(2);return String(v)}
+
+// Compute _ns_config: prefix config_id with source name when the same config_id
+// appears in multiple datasources, so cross-source data can be compared in parallel.
+function computeNamespaces(){
+  const cfgSrc={};
+  allData.forEach(d=>{const cfg=G(d,'config.config_id')||'?',src=d._source||'';
+    if(!cfgSrc[cfg])cfgSrc[cfg]=new Set();cfgSrc[cfg].add(src)});
+  allData.forEach(d=>{const cfg=G(d,'config.config_id')||'?',src=d._source||'';
+    d._ns_config=cfgSrc[cfg].size>1?`${src}::${cfg}`:cfg});
+}
+
+// ── Data Loading ──
+async function refreshResults(){
+  document.getElementById('fileList').innerHTML='<div class="empty">Loading...</div>';
+  try{
+    const r=await fetch(API+'/api/results');const d=await r.json();
+    allFiles=d.results||[];
+    renderFileList();
+  }catch(e){document.getElementById('fileList').innerHTML=`<div class="empty">Cannot connect to server at ${API}. Run: python dashboard/server.py</div>`}
+}
+
+function renderFileList(){
+  const c=document.getElementById('fileList');
+  if(!allFiles.length){c.innerHTML='<div class="empty">No summary.jsonl found in results directory.</div>';return}
+  c.innerHTML=allFiles.map((f,i)=>`<label class="file-item" id="fi-${i}">
+<input type="checkbox" data-idx="${i}" onchange="toggleFile(${i},this.checked)">
+<div><b>${f.plan_name}</b> <span class="file-meta">${f.num_rows} runs · ${f.configs?.join(', ')||''} · ${f.gpu_model||''}</span></div>
+</label>`).join('');
+}
+
+async function toggleFile(idx,checked){
+  const f=allFiles[idx];const el=document.getElementById('fi-'+idx);
+  if(checked){
+    el.classList.add('loaded');
+    try{
+      const r=await fetch(API+'/api/summary?path='+encodeURIComponent(f.path));
+      const d=await r.json();
+      if(d.data){
+        d.data.forEach(row=>{row._source=f.plan_name;allData.push(row)});
+        // populate sample file selector
+        if(f.sample_files?.length){
+          const sel=document.getElementById('resSel');
+          f.sample_files.forEach(sf=>{const o=document.createElement('option');o.value=sf;o.textContent=sf.split('/').pop();sel.appendChild(o)});
+        }
+      }
+    }catch(e){console.error(e)}
+  }else{
+    el.classList.remove('loaded');
+    allData=allData.filter(r=>r._source!==f.plan_name);
+  }
+  computeNamespaces();
+  document.getElementById('status').textContent=`Loaded: ${allData.length} test runs`;
+  initFilters();
+  refreshCaseSelector(true);
+}
+
+// ── Filters ──
+function initFilters(){
+  if(!allData.length){
+    ['filterPanel','statsRow','mainArea'].forEach(id=>document.getElementById(id).style.display='none');return}
+  const e=new Set,c=new Set,w=new Set,cn=new Set,src=new Set;
+  allData.forEach(d=>{e.add(G(d,'config.engine')||'?');c.add(d._ns_config||'?');w.add(G(d,'workload.workload_id')||'?');cn.add(G(d,'workload.concurrency')||0);src.add(d._source||'')});
+  fil={engine:new Set(e),config:new Set(c),workload:new Set(w),conc:new Set(cn),source:new Set(src)};
+  chips('fEngine',[...e].sort(),fil.engine);chips('fConfig',[...c].sort(),fil.config);
+  chips('fWorkload',[...w].sort(),fil.workload);chips('fConc',[...cn].sort((a,b)=>a-b),fil.conc);
+  chips('fSource',[...src].sort(),fil.source);
+  // Auto-show Source column when multiple datasources are loaded
+  if(src.size>1)visibleCols.add('_source');else visibleCols.delete('_source');
+
+  // populate selects
+  const mOpts=Object.entries(ML).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  ['cMetric','sX','sY','pMetric'].forEach(id=>{document.getElementById(id).innerHTML=mOpts});
+  document.getElementById('cMetric').value='metrics.output_throughput_tps';
+  document.getElementById('sX').value='metrics.output_throughput_tps';
+  document.getElementById('sY').value='metrics.ttft_ms_p99';
+  document.getElementById('pMetric').value='metrics.output_throughput_tps';
+  document.getElementById('sBubble').innerHTML='<option value="none">None</option>'+mOpts;
+
+  const cfgOpts=[...c].sort().map(x=>`<option value="${x}">${x}</option>`).join('');
+  document.getElementById('cmpA').innerHTML=cfgOpts;document.getElementById('cmpB').innerHTML=cfgOpts;
+  const wlOpts='<option value="*">All</option>'+[...w].sort().map(x=>`<option value="${x}">${x}</option>`).join('');
+  document.getElementById('cmpWL').innerHTML=wlOpts;
+
+  // param impact selects
+  const paramKeys=new Set();
+  allData.forEach(d=>{if(d.config)Object.keys(d.config).forEach(k=>{if(k!=='config_id'&&k!=='engine')paramKeys.add(k)})});
+  document.getElementById('pParam').innerHTML=[...paramKeys].sort().map(k=>`<option value="${k}">${k}</option>`).join('');
+  document.getElementById('pConc').innerHTML=[...cn].sort((a,b)=>a-b).map(c=>`<option value="${c}">${c}</option>`).join('');
+
+  ['filterPanel','statsRow','mainArea'].forEach(id=>document.getElementById(id).style.display='');
+  renderColSelector();
+  apply();
+}
+
+function chips(id,vals,activeSet){
+  const c=document.getElementById(id);c.innerHTML='';
+  vals.forEach(v=>{const ch=document.createElement('span');ch.className='chip'+(activeSet.has(v)?' on':'');ch.textContent=v;
+    ch.onclick=()=>{if(activeSet.has(v))activeSet.delete(v);else activeSet.add(v);ch.classList.toggle('on');apply()};c.appendChild(ch)})
+}
+
+function apply(){
+  filtered=allData.filter(d=>fil.engine.has(G(d,'config.engine')||'?')&&fil.source.has(d._source||'')&&fil.config.has(d._ns_config||'?')&&fil.workload.has(G(d,'workload.workload_id')||'?')&&fil.conc.has(G(d,'workload.concurrency')||0));
+  renderStats();renderTable();
+  // re-render active chart tab
+  const at=document.querySelector('.tab.active')?.dataset.t;
+  if(at==='charts')renderMainChart();else if(at==='scatter')renderScatter();else if(at==='params')renderParamImpact();else if(at==='dist')renderDistribution();else if(at==='cases')refreshCaseSelector();
+}
+
+// ── Stats Row ──
+function renderStats(){
+  const g=document.getElementById('statsRow');if(!filtered.length){g.innerHTML='';return}
+  const tps=filtered.map(d=>G(d,'metrics.output_throughput_tps')).filter(v=>v!=null);
+  const ttft=filtered.map(d=>G(d,'metrics.ttft_ms_p99')).filter(v=>v!=null);
+  const gpu=filtered.map(d=>G(d,'resource.gpu_util_pct_avg')).filter(v=>v!=null);
+  const err=filtered.reduce((s,d)=>(G(d,'metrics.error_count')||0)+s,0);
+  g.innerHTML=[
+    {v:filtered.length,l:'Test runs'},{v:tps.length?Math.max(...tps).toFixed(0):'—',l:'Peak tok/s'},
+    {v:ttft.length?Math.min(...ttft).toFixed(1):'—',l:'Best TTFT p99 ms'},
+    {v:gpu.length?(gpu.reduce((a,b)=>a+b,0)/gpu.length).toFixed(1)+'%':'—',l:'Avg GPU util'},
+    {v:err,l:'Total errors'},
+  ].map(c=>`<div class="stat"><b>${c.v}</b><span>${c.l}</span></div>`).join('');
+}
+
+// ── Table ──
+function activeCols(){return ALL_COLS.filter(c=>c.always||visibleCols.has(c.k))}
+
+function renderColSelector(){
+  const div=document.getElementById('colSelector');if(!div)return;
+  div.innerHTML=ALL_COLS.filter(c=>!c.always).map(c=>
+    `<span class="chip btn-sm ${visibleCols.has(c.k)?'on':''}" onclick="toggleCol('${c.k}',this)">${c.l}</span>`
+  ).join('');
+}
+
+function toggleCol(k,el){
+  if(visibleCols.has(k))visibleCols.delete(k);else visibleCols.add(k);
+  el.classList.toggle('on');renderTable();
+}
+
+function renderTable(){
+  const cols=activeCols();
+  const th=document.querySelector('#tbl thead tr'),tb=document.querySelector('#tbl tbody');
+  th.innerHTML=cols.map(c=>`<th class="${sortK===c.k?(sortD==='asc'?'asc':'desc'):''}" data-k="${c.k}">${c.l}</th>`).join('');
+  th.querySelectorAll('th').forEach(t=>t.onclick=()=>{const k=t.dataset.k;if(sortK===k)sortD=sortD==='asc'?'desc':'asc';else{sortK=k;sortD='asc'}renderTable()});
+
+  let rows=[...filtered];
+  if(sortK)rows.sort((a,b)=>{let va=G(a,sortK),vb=G(b,sortK);if(va==null)return 1;if(vb==null)return -1;if(typeof va==='string')return sortD==='asc'?va.localeCompare(vb):vb.localeCompare(va);return sortD==='asc'?va-vb:vb-va});
+
+  // best per group
+  const grp={};filtered.forEach(d=>{const gk=G(d,'workload.workload_id')+'_'+G(d,'workload.concurrency');(grp[gk]=grp[gk]||[]).push(d)});
+  const bestMap=new Map();
+  Object.values(grp).forEach(g=>{cols.forEach(c=>{if(!c.k.startsWith('metrics.')&&!c.k.startsWith('resource.'))return;
+    const vals=g.map(d=>({id:d.test_id,v:G(d,c.k)})).filter(x=>x.v!=null);if(!vals.length)return;
+    vals.sort((a,b)=>HIB.has(c.k)?b.v-a.v:a.v-b.v);bestMap.set(vals[0].id+'_'+c.k,'best')})});
+
+  tb.innerHTML=rows.map(d=>'<tr>'+cols.map(c=>{const v=G(d,c.k);const cls=bestMap.get(d.test_id+'_'+c.k)==='best'?' class="best"':'';return`<td${cls}>${F(v)}</td>`}).join('')+'</tr>').join('');
+  document.getElementById('tableCount').textContent=`${filtered.length} rows`;
+}
+
+function exportCSV(){
+  const cols=activeCols();
+  let csv=cols.map(c=>c.l).join(',')+'\n';
+  filtered.forEach(d=>{csv+=cols.map(c=>{const v=G(d,c.k);return v==null?'':typeof v==='string'?'"'+v+'"':v}).join(',')+'\n'});
+  const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='benchmark_results.csv';a.click();
+}
+
+// ── Charts ──
+['cMetric','cX','cType','cGroup'].forEach(id=>document.getElementById(id).onchange=renderMainChart);
+
+function renderMainChart(){
+  const mk=document.getElementById('cMetric').value,xk=document.getElementById('cX').value,
+        ct=document.getElementById('cType').value,gk=document.getElementById('cGroup').value;
+  if(charts.main)charts.main.destroy();if(!filtered.length)return;
+
+  const groupKey=d=>{if(gk==='config_id')return d._ns_config||G(d,'config.config_id');if(gk==='workload_id')return G(d,'workload.workload_id');if(gk==='source')return d._source||'?';return G(d,'config.engine')};
+
+  if(xk==='concurrency'){
+    const byG={};filtered.forEach(d=>{const g=groupKey(d)||'?';(byG[g]=byG[g]||[]).push(d)});
+    const allX=[...new Set(filtered.map(d=>G(d,'workload.concurrency')||0))].sort((a,b)=>a-b);
+    let ci=0;const ds=[];
+    for(const[g,rows]of Object.entries(byG)){
+      const pts=allX.map(x=>{const m=rows.filter(r=>G(r,'workload.concurrency')===x);const v=m.map(r=>G(r,mk)).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+      ds.push({label:g,data:pts,borderColor:COL[ci%COL.length],backgroundColor:COL[ci%COL.length]+'33',tension:.3,fill:false});ci++}
+    charts.main=new Chart(document.getElementById('mainChart'),{type:ct,data:{labels:allX.map(String),datasets:ds},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},
+        scales:{x:{title:{display:true,text:'Concurrency'}},y:{title:{display:true,text:ML[mk]||mk},beginAtZero:true}}}});
+  }else{
+    const byG={};filtered.forEach(d=>{const g=G(d,'config.'+xk)||G(d,'workload.'+xk)||'?';(byG[g]=byG[g]||[]).push(d)});
+    const labels=Object.keys(byG).sort();
+    const data=labels.map(g=>{const v=byG[g].map(r=>G(r,mk)).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b)/v.length:0});
+    charts.main=new Chart(document.getElementById('mainChart'),{type:'bar',data:{labels,datasets:[{label:ML[mk],data,backgroundColor:labels.map((_,i)=>COL[i%COL.length]+'99')}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:ML[mk]},beginAtZero:true}}}});
+  }
+}
+
+// ── Scatter ──
+['sX','sY','sBubble'].forEach(id=>document.getElementById(id).onchange=renderScatter);
+
+function renderScatter(){
+  const xk=document.getElementById('sX').value,yk=document.getElementById('sY').value,bk=document.getElementById('sBubble').value;
+  if(charts.scatter)charts.scatter.destroy();if(!filtered.length)return;
+
+  const byC={};filtered.forEach(d=>{const c=d._ns_config||G(d,'config.config_id')||'?';(byC[c]=byC[c]||[]).push(d)});
+  let ci=0;const ds=[];
+  for(const[cid,rows]of Object.entries(byC)){
+    ds.push({label:cid,data:rows.map(r=>{const x=G(r,xk),y=G(r,yk);if(x==null||y==null)return null;const pt={x,y};
+      if(bk!=='none'){const bv=G(r,bk);pt.r=bv!=null?Math.max(3,Math.min(20,bv/100)):5}return pt}).filter(Boolean),
+      backgroundColor:COL[ci%COL.length]+'88',borderColor:COL[ci%COL.length]});ci++}
+
+  charts.scatter=new Chart(document.getElementById('scatterChart'),{type:'bubble',data:{datasets:ds},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},
+      scales:{x:{title:{display:true,text:ML[xk]||xk}},y:{title:{display:true,text:ML[yk]||yk}}}}});
+}
+
+// ── Compare ──
+function doCompare(){
+  const aId=document.getElementById('cmpA').value,bId=document.getElementById('cmpB').value,wl=document.getElementById('cmpWL').value;
+  const c=document.getElementById('cmpResult');
+  if(aId===bId){c.innerHTML='<div class="empty">Select two different configs</div>';return}
+  let aR=filtered.filter(d=>d._ns_config===aId);
+  let bR=filtered.filter(d=>d._ns_config===bId);
+  if(wl!=='*'){aR=aR.filter(d=>G(d,'workload.workload_id')===wl);bR=bR.filter(d=>G(d,'workload.workload_id')===wl)}
+
+  let h='<div class="cmp-grid"><div class="cmp-hdr">Metric</div><div class="cmp-hdr">'+aId+' (A)</div><div class="cmp-hdr">'+bId+' (B)</div><div class="cmp-hdr">Delta</div>';
+  for(const[mk,ml]of Object.entries(ML)){
+    const av=aR.map(r=>G(r,mk)).filter(v=>v!=null),bv=bR.map(r=>G(r,mk)).filter(v=>v!=null);
+    const aa=av.length?av.reduce((s,v)=>s+v,0)/av.length:null,ba=bv.length?bv.reduce((s,v)=>s+v,0)/bv.length:null;
+    let dh='—';
+    if(aa!=null&&ba!=null&&Math.abs(aa)>0.001){const p=((ba-aa)/Math.abs(aa)*100);const hib=HIB.has(mk);const good=hib?p>1:p<-1;
+      dh=`<span class="badge ${good?'up':(Math.abs(p)>1?'dn':'')}">${p>0?'+':''}${p.toFixed(1)}%</span>`}
+    h+=`<div>${ml}</div><div>${F(aa)}</div><div>${F(ba)}</div><div>${dh}</div>`;
+  }
+  h+='</div>';c.innerHTML=h;
+}
+
+// ── Param Impact ──
+['pParam','pMetric','pConc'].forEach(id=>document.getElementById(id).onchange=renderParamImpact);
+
+function renderParamImpact(){
+  const pk=document.getElementById('pParam').value,mk=document.getElementById('pMetric').value,conc=parseInt(document.getElementById('pConc').value);
+  if(charts.param)charts.param.destroy();if(!filtered.length||!pk)return;
+
+  const subset=filtered.filter(d=>G(d,'workload.concurrency')===conc);
+  const byVal={};subset.forEach(d=>{const pv=String(G(d,'config.'+pk)||'?');(byVal[pv]=byVal[pv]||[]).push(d)});
+  const labels=Object.keys(byVal).sort();
+  const data=labels.map(l=>{const v=byVal[l].map(r=>G(r,mk)).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b)/v.length:0});
+  const colors=labels.map((_,i)=>COL[i%COL.length]+'99');
+
+  charts.param=new Chart(document.getElementById('paramChart'),{type:'bar',data:{labels,datasets:[{label:`${ML[mk]} by ${pk} (conc=${conc})`,data,backgroundColor:colors}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{x:{title:{display:true,text:pk}},y:{title:{display:true,text:ML[mk]},beginAtZero:true}}}});
+}
+
+// ── Distribution ──
+['distType','distGroup','distTestSel'].forEach(id=>document.getElementById(id).onchange=renderDistribution);
+
+function _distRows(){
+  // filter to only rows that have token_dist data
+  return filtered.filter(d=>d.token_dist&&(d.token_dist.osl||d.token_dist.isl));
+}
+
+function _distKey(d,gk){
+  if(gk==='config_id')return d._ns_config||G(d,'config.config_id')||'?';
+  return G(d,'workload.workload_id')||'?';
+}
+
+function renderDistribution(){
+  if(charts.distHist)charts.distHist.destroy();
+  if(charts.distBox)charts.distBox.destroy();
+  const tk=document.getElementById('distType').value;  // osl or isl
+  const gk=document.getElementById('distGroup').value;
+  const testSel=document.getElementById('distTestSel').value;
+
+  const rows=_distRows();
+  if(!rows.length){document.querySelector('#distTable tbody').innerHTML='<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--fg3)">No token distribution data — requires profile_export.jsonl (export_level: records or raw)</td></tr>';return}
+
+  // Populate test selector once
+  const sel=document.getElementById('distTestSel');
+  if(sel.options.length<=1){
+    const ids=[...new Set(rows.map(d=>d.test_id))].sort();
+    ids.forEach(id=>{if(![...sel.options].some(o=>o.value===id)){const o=document.createElement('option');o.value=id;o.textContent=id;sel.appendChild(o)}});
+  }
+
+  // Group rows by selected dimension
+  const subset=testSel==='*'?rows:rows.filter(d=>d.test_id===testSel);
+  const byG={};subset.forEach(d=>{const g=_distKey(d,gk);(byG[g]=byG[g]||[]).push(d)});
+
+  // Build histogram: merge bins across rows in same group (by label overlap) or just use first
+  // For simplicity: per-group, use the first row's histogram labels as reference and sum counts
+  const histLabels=new Set();
+  Object.values(byG).forEach(rows=>rows.forEach(d=>{const dist=d.token_dist?.[tk];if(dist?.histogram)dist.histogram.forEach(b=>histLabels.add(b.label))}));
+  const allLabels=[...histLabels].sort((a,b)=>parseInt(a)-parseInt(b));
+
+  let ci=0;const histDs=[];
+  for(const[grp,grows]of Object.entries(byG)){
+    const countMap={};
+    grows.forEach(d=>{const dist=d.token_dist?.[tk];if(dist?.histogram)dist.histogram.forEach(b=>{countMap[b.label]=(countMap[b.label]||0)+b.count})});
+    histDs.push({label:grp,data:allLabels.map(l=>countMap[l]||0),backgroundColor:COL[ci%COL.length]+'88',borderColor:COL[ci%COL.length],borderWidth:1});ci++;
+  }
+
+  if(allLabels.length&&histDs.length){
+    charts.distHist=new Chart(document.getElementById('distHistChart'),{
+      type:'bar',
+      data:{labels:allLabels,datasets:histDs},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'},title:{display:true,text:`${tk.toUpperCase()} Token Distribution`}},
+        scales:{x:{title:{display:true,text:'Token range'},ticks:{maxRotation:45}},y:{title:{display:true,text:'Request count'},beginAtZero:true}}}});
+  }
+
+  // Box-plot style: p50/p90/p99 bar chart per group
+  const boxLabels=Object.keys(byG).sort();
+  const p50s=[],p90s=[],p99s=[],avgs=[];
+  boxLabels.forEach(grp=>{
+    const grows=byG[grp];
+    // average the percentile stats across runs in this group
+    const dists=grows.map(d=>d.token_dist?.[tk]).filter(Boolean);
+    const mean=k=>dists.length?Math.round(dists.reduce((s,d)=>s+(d[k]||0),0)/dists.length):0;
+    p50s.push(mean('p50'));p90s.push(mean('p90'));p99s.push(mean('p99'));avgs.push(mean('avg'));
+  });
+  if(boxLabels.length){
+    charts.distBox=new Chart(document.getElementById('distBoxChart'),{
+      type:'bar',
+      data:{labels:boxLabels,datasets:[
+        {label:'avg',data:avgs,backgroundColor:COL[0]+'55',borderColor:COL[0],borderWidth:1},
+        {label:'p50',data:p50s,backgroundColor:COL[1]+'55',borderColor:COL[1],borderWidth:1},
+        {label:'p90',data:p90s,backgroundColor:COL[2]+'55',borderColor:COL[2],borderWidth:1},
+        {label:'p99',data:p99s,backgroundColor:COL[3]+'55',borderColor:COL[3],borderWidth:1},
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'},title:{display:true,text:`${tk.toUpperCase()} Percentiles by ${gk}`}},
+        scales:{x:{title:{display:true,text:gk}},y:{title:{display:true,text:'Tokens'},beginAtZero:true}}}});
+  }
+
+  // Table: one row per test run
+  const th=document.querySelector('#distTable thead tr');
+  const tb=document.querySelector('#distTable tbody');
+  th.innerHTML='<th>Test ID</th><th>Count</th><th>Min</th><th>Avg</th><th>p50</th><th>p90</th><th>p99</th><th>Max</th>';
+  tb.innerHTML=subset.map(d=>{
+    const dist=d.token_dist?.[tk];if(!dist)return'';
+    return`<tr><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis" title="${d.test_id}">${d.test_id}</td><td>${dist.count}</td><td>${dist.min}</td><td>${dist.avg}</td><td>${dist.p50}</td><td>${dist.p90}</td><td>${dist.p99}</td><td>${dist.max}</td></tr>`;
+  }).join('');
+}
+
+// ── Case Detail ──
+let caseData=[], caseIdx=0;
+
+function _escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+// Group test_id → base by stripping _runN suffix
+function _baseId(test_id){return test_id.replace(/_run\d+$/,'')}
+
+// Called from toggleFile (reload=true) or tab switch (reload=false)
+async function refreshCaseSelector(reload=false){
+  const sel=document.getElementById('caseTestSel');
+  const cur=sel.value;
+  const groups=new Map(); // baseId → count
+  allData.forEach(d=>{
+    if(!d.outputs_file)return;
+    const base=_baseId(d.test_id);
+    groups.set(base,(groups.get(base)||0)+1);
+  });
+  while(sel.options.length>1)sel.remove(1);
+  groups.forEach((cnt,base)=>{
+    const o=document.createElement('option');
+    o.value=base;
+    o.textContent=cnt>1?`${base} (${cnt} runs)`:base;
+    sel.appendChild(o);
+  });
+  if(cur&&[...sel.options].some(o=>o.value===cur)){
+    sel.value=cur;
+    if(reload&&caseData.length>0){
+      // sources changed — reload keeping same case position
+      const savedId=caseData[caseIdx]?.id||caseData[caseIdx]?.source_id||'';
+      await loadCaseOutputs(cur);
+      if(savedId){
+        const idx=caseData.findIndex(c=>(c.id||c.source_id)===savedId);
+        if(idx>=0){caseIdx=idx;renderCase();}
+      }
+    }
+  }else{
+    sel.value='';
+    caseData=[];caseIdx=0;
+    document.getElementById('caseCounter').textContent='';
+    document.getElementById('caseDetail').innerHTML='<div class="empty">Select a test with saved outputs to view case details.</div>';
+  }
+}
+
+// Load all runs for a given baseId, merge by case id to show N generations
+async function loadCaseOutputs(baseId){
+  caseData=[];caseIdx=0;
+  document.getElementById('caseDetail').innerHTML='<div class="empty">Loading...</div>';
+  document.getElementById('caseCounter').textContent='';
+  if(!baseId)return;
+  // collect runs sorted by test_id
+  const runs=[];
+  allData.forEach(d=>{if(d.outputs_file&&_baseId(d.test_id)===baseId)runs.push(d)});
+  runs.sort((a,b)=>a.test_id.localeCompare(b.test_id));
+  try{
+    const allOutputs=await Promise.all(runs.map(async d=>{
+      const r=await fetch(API+'/api/outputs?path='+encodeURIComponent(d.outputs_file));
+      const j=await r.json();
+      if(j.error)throw new Error(j.error);
+      const runLabel=d.test_id.match(/_run(\d+)$/)?.[1]||d.test_id;
+      const source=d._source||'';
+      return{runLabel,source,cases:j.data||[]};
+    }));
+    // merge by case id: each entry gets a generations array
+    const merged=new Map();
+    allOutputs.forEach(({runLabel,source,cases})=>{
+      cases.forEach(c=>{
+        const cid=c.id||c.source_id||'';
+        if(!merged.has(cid)){
+          merged.set(cid,{id:c.id,source_id:c.source_id,text_input:c.text_input,
+            bot_name:c.bot_name,isl_tokens:c.isl_tokens,
+            output_length_target:c.output_length_target,generations:[]});
+        }
+        merged.get(cid).generations.push({run:runLabel,source,output_text:c.output_text,osl_tokens:c.osl_tokens});
+      });
+    });
+    caseData=[...merged.values()];
+    if(!caseData.length){document.getElementById('caseDetail').innerHTML='<div class="empty">No cases in file.</div>';return}
+    caseIdx=Math.floor(Math.random()*caseData.length);
+    renderCase();
+  }catch(e){document.getElementById('caseDetail').innerHTML=`<div class="empty">Failed to load: ${e}</div>`}
+}
+
+function searchCaseById(sid){
+  if(!caseData.length)return;
+  sid=sid.trim();
+  if(!sid)return;
+  let idx=caseData.findIndex(c=>(c.id||c.source_id||'')===sid);
+  if(idx<0)idx=caseData.findIndex(c=>(c.id||c.source_id||'').includes(sid));
+  if(idx>=0){caseIdx=idx;renderCase();}
+}
+
+function navigateCase(dir){
+  if(!caseData.length)return;
+  if(dir===0){caseIdx=Math.floor(Math.random()*caseData.length)}
+  else{caseIdx=(caseIdx+dir+caseData.length)%caseData.length}
+  renderCase();
+}
+
+function renderCase(){
+  if(!caseData.length)return;
+  const c=caseData[caseIdx];
+  document.getElementById('caseCounter').textContent=`${caseIdx+1} / ${caseData.length}`;
+  const isl=c.isl_tokens!=null?c.isl_tokens:'—';
+  const target=c.output_length_target!=null?c.output_length_target:'—';
+  const gens=c.generations&&c.generations.length?c.generations
+    :[{run:'1',source:'',output_text:c.output_text,osl_tokens:c.osl_tokens}];
+  // detect multi-source to decide whether to show source badge
+  const sources=new Set(gens.map(g=>g.source).filter(Boolean));
+  const multiSource=sources.size>1;
+  const genRows=gens.map((g,i)=>{
+    const srcBadge=multiSource&&g.source
+      ?`<span style="font-size:10px;background:var(--bg3);padding:1px 5px;border-radius:3px;margin-right:6px">${_escHtml(g.source)}</span>`:'';
+    return`<div${i>0?' style="margin-top:10px"':''}>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <label>${srcBadge}run&nbsp;${_escHtml(g.run)}</label>
+      <span style="font-size:11px;color:var(--fg3);white-space:nowrap;margin-left:8px">OSL&nbsp;${g.osl_tokens!=null?g.osl_tokens:'—'}&nbsp;tok</span>
+    </div>
+    <div class="case-text">${_escHtml(g.output_text||'(empty)')}</div>
+  </div>`;}).join('');
+  document.getElementById('caseDetail').innerHTML=`
+<div class="case-meta">
+  <span><b>id</b> ${_escHtml(c.id||c.source_id||'—')}</span>
+  ${c.bot_name?`<span><b>bot</b> ${_escHtml(c.bot_name)}</span>`:''}
+  <span><b>target OSL</b> ${target}</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+      <label>Input</label>
+      <span style="font-size:11px;color:var(--fg3);white-space:nowrap;margin-left:8px">ISL&nbsp;${isl}&nbsp;tok</span>
+    </div>
+    <div class="case-text">${_escHtml(c.text_input||'')}</div>
+  </div>
+  <div>${genRows}</div>
+</div>`;
+}
+
+// ── Resources ──
+async function loadSamples(path){
+  if(!path)return;
+  try{
+    const r=await fetch(API+'/api/samples?path='+encodeURIComponent(path));const d=await r.json();
+    if(d.data)renderResSeries(d.data);
+  }catch(e){console.error(e)}
+}
+
+function renderResSeries(samples){
+  if(charts.gpu)charts.gpu.destroy();if(charts.sys)charts.sys.destroy();if(!samples.length)return;
+  const t0=samples[0].ts||0;const labels=samples.map(s=>((s.ts||0)-t0).toFixed(0)+'s');
+  const opt={responsive:true,maintainAspectRatio:false,elements:{point:{radius:0}},animation:false};
+
+  charts.gpu=new Chart(document.getElementById('gpuChart'),{type:'line',data:{labels,datasets:[
+    {label:'GPU Util %',data:samples.map(s=>s.gpu_util_pct),borderColor:COL[0],borderWidth:1.5,tension:.3,fill:false,yAxisID:'y'},
+    {label:'VRAM MB',data:samples.map(s=>s.gpu_mem_used_mb),borderColor:COL[1],borderWidth:1.5,tension:.3,fill:false,yAxisID:'y1'},
+    {label:'Temp °C',data:samples.map(s=>s.gpu_temp_c),borderColor:COL[2],borderWidth:1.5,tension:.3,fill:false,yAxisID:'y'}]},
+    options:{...opt,plugins:{title:{display:true,text:'GPU metrics'}},scales:{y:{position:'left',min:0,max:100,title:{display:true,text:'% / °C'}},y1:{position:'right',title:{display:true,text:'MB'},grid:{drawOnChartArea:false}}}}});
+
+  charts.sys=new Chart(document.getElementById('sysChart'),{type:'line',data:{labels,datasets:[
+    {label:'CPU %',data:samples.map(s=>s.cpu_pct),borderColor:COL[3],borderWidth:1.5,tension:.3,fill:false},
+    {label:'Power W',data:samples.map(s=>s.gpu_power_w),borderColor:COL[4],borderWidth:1.5,tension:.3,fill:false,yAxisID:'y1'},
+    {label:'Net TX MB/s',data:samples.map(s=>s.net_sent_mbs),borderColor:COL[5],borderWidth:1.5,tension:.3,fill:false}]},
+    options:{...opt,plugins:{title:{display:true,text:'System metrics'}},scales:{y:{position:'left',min:0,title:{display:true,text:'% / MB/s'}},y1:{position:'right',title:{display:true,text:'Watts'},grid:{drawOnChartArea:false}}}}});
+}
+
+// ── Tabs ──
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tc').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById('t-'+t.dataset.t).classList.add('active');
+  if(t.dataset.t==='charts')renderMainChart();else if(t.dataset.t==='scatter')renderScatter();else if(t.dataset.t==='params')renderParamImpact();else if(t.dataset.t==='dist')renderDistribution();else if(t.dataset.t==='cases')refreshCaseSelector();
+});
+
+// ── Init ──
+refreshResults();
+</script>
+</body>
+</html>

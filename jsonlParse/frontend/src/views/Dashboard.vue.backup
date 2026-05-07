@@ -1,0 +1,523 @@
+<template>
+  <div class="dashboard">
+    <el-container>
+      <el-header height="auto">
+        <div class="header-content">
+          <h1>JSONL数据分析系统</h1>
+          <el-upload
+            :action="uploadUrl"
+            :on-success="handleUploadSuccess"
+            :on-error="handleUploadError"
+            :before-upload="beforeUpload"
+            :show-file-list="false"
+            accept=".jsonl"
+          >
+            <el-button type="primary">上传JSONL文件</el-button>
+          </el-upload>
+        </div>
+      </el-header>
+
+      <el-main>
+        <!-- Statistics Section -->
+        <el-card v-if="statistics" class="statistics-card" shadow="hover">
+          <template #header>
+            <div class="card-header">
+              <span>数据统计</span>
+              <el-button text @click="showCharts = !showCharts">
+                {{ showCharts ? '隐藏图表' : '显示图表' }}
+              </el-button>
+            </div>
+          </template>
+          <div class="statistics-grid">
+            <div class="stat-item">
+              <div class="stat-label">总记录数</div>
+              <div class="stat-value">{{ statistics.total_records }}</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Badcase数量</div>
+              <div class="stat-value error">{{ statistics.badcase_count }}</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Badcase率</div>
+              <div class="stat-value">{{ (statistics.badcase_rate * 100).toFixed(2) }}%</div>
+            </div>
+          </div>
+        </el-card>
+
+        <!-- Charts Section -->
+        <div v-if="showCharts && statistics" class="charts-section">
+          <el-row :gutter="20">
+            <el-col :span="12">
+              <el-card shadow="hover">
+                <template #header>问题定位分布</template>
+                <div ref="问题定位Chart" style="height: 300px"></div>
+              </el-card>
+            </el-col>
+            <el-col :span="12">
+              <el-card shadow="hover">
+                <template #header>问题类型分布</template>
+                <div ref="问题类型Chart" style="height: 300px"></div>
+              </el-card>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20" style="margin-top: 20px">
+            <el-col :span="12">
+              <el-card shadow="hover">
+                <template #header>阶段分布</template>
+                <div ref="stageChart" style="height: 300px"></div>
+              </el-card>
+            </el-col>
+            <el-col :span="12">
+              <el-card shadow="hover">
+                <template #header>模型分布</template>
+                <div ref="modelChart" style="height: 300px"></div>
+              </el-card>
+            </el-col>
+          </el-row>
+        </div>
+
+        <!-- Filters Section -->
+        <el-card class="filters-card" shadow="hover">
+          <template #header>
+            <div class="card-header">
+              <span>筛选条件</span>
+              <el-button text @click="resetFilters">重置</el-button>
+            </div>
+          </template>
+          <el-form :inline="true" :model="filters">
+            <el-form-item label="Badcase">
+              <el-select v-model="filters.is_badcase" placeholder="全部" clearable @change="fetchRecords">
+                <el-option label="是" :value="true"></el-option>
+                <el-option label="否" :value="false"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="问题定位">
+              <el-input v-model="filters.问题定位" placeholder="请输入" clearable @change="fetchRecords"></el-input>
+            </el-form-item>
+            <el-form-item label="模型ID">
+              <el-input v-model="filters.model_id" placeholder="请输入" clearable @change="fetchRecords"></el-input>
+            </el-form-item>
+            <el-form-item label="阶段">
+              <el-input v-model="filters.stage" placeholder="请输入" clearable @change="fetchRecords"></el-input>
+            </el-form-item>
+            <el-form-item label="产品">
+              <el-input v-model="filters.product" placeholder="请输入" clearable @change="fetchRecords"></el-input>
+            </el-form-item>
+            <el-form-item label="标注人">
+              <el-input v-model="filters.anno_by" placeholder="请输入" clearable @change="fetchRecords"></el-input>
+            </el-form-item>
+            <el-form-item label="订单日期">
+              <el-input v-model="filters.order_date" placeholder="请输入" clearable @change="fetchRecords"></el-input>
+            </el-form-item>
+            <el-form-item label="搜索">
+              <el-input v-model="filters.search" placeholder="搜索订单ID/模型ID" clearable @change="fetchRecords">
+                <template #append>
+                  <el-button icon="Search" @click="fetchRecords"></el-button>
+                </template>
+              </el-input>
+            </el-form-item>
+          </el-form>
+        </el-card>
+
+        <!-- Table Section -->
+        <el-card class="table-card" shadow="hover">
+          <el-table
+            :data="records"
+            v-loading="loading"
+            stripe
+            border
+            @sort-change="handleSortChange"
+            style="width: 100%"
+            max-height="600"
+          >
+            <el-table-column prop="id" label="ID" width="80" sortable="custom"></el-table-column>
+            <el-table-column prop="order_id" label="订单ID" width="180" show-overflow-tooltip></el-table-column>
+            <el-table-column prop="is_badcase" label="Badcase" width="100" sortable="custom">
+              <template #default="{ row }">
+                <el-tag :type="row.is_badcase ? 'danger' : 'success'">
+                  {{ row.is_badcase ? '是' : '否' }}
+                </el-tag>
+              </template>
+            </el-table-column>
+            <el-table-column prop="问题定位" label="问题定位" width="120"></el-table-column>
+            <el-table-column prop="model_id" label="模型ID" width="120"></el-table-column>
+            <el-table-column prop="问题类型" label="问题类型" width="180" show-overflow-tooltip>
+              <template #default="{ row }">
+                <el-tag v-for="(type, index) in row.问题类型" :key="index" size="small" style="margin: 2px">
+                  {{ type }}
+                </el-tag>
+              </template>
+            </el-table-column>
+            <el-table-column prop="stage" label="阶段" width="100"></el-table-column>
+            <el-table-column prop="product" label="产品" width="100"></el-table-column>
+            <el-table-column prop="msg_idx" label="消息索引" width="100"></el-table-column>
+            <el-table-column prop="anno_by" label="标注人" width="120"></el-table-column>
+            <el-table-column prop="order_date" label="订单日期" width="120"></el-table-column>
+            <el-table-column prop="anno_date" label="标注日期" width="120"></el-table-column>
+            <el-table-column prop="ab_test_baseline" label="AB测试基线" width="150"></el-table-column>
+            <el-table-column prop="备注" label="备注" width="200" show-overflow-tooltip></el-table-column>
+            <el-table-column label="操作" width="150" fixed="right">
+              <template #default="{ row }">
+                <el-button
+                  v-if="row.候选集链接?.link"
+                  link
+                  type="primary"
+                  size="small"
+                  @click="openLink(row.候选集链接.link)"
+                >
+                  候选集
+                </el-button>
+                <el-button
+                  v-if="row.LS链接?.link"
+                  link
+                  type="primary"
+                  size="small"
+                  @click="openLink(row.LS链接.link)"
+                >
+                  LS链接
+                </el-button>
+              </template>
+            </el-table-column>
+          </el-table>
+
+          <!-- Pagination -->
+          <div class="pagination-container">
+            <el-pagination
+              v-model:current-page="currentPage"
+              v-model:page-size="pageSize"
+              :page-sizes="[20, 50, 100, 200]"
+              :total="total"
+              layout="total, sizes, prev, pager, next, jumper"
+              @size-change="handleSizeChange"
+              @current-change="handlePageChange"
+            />
+          </div>
+        </el-card>
+      </el-main>
+    </el-container>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted, nextTick, watch } from 'vue'
+import { ElMessage } from 'element-plus'
+import * as echarts from 'echarts'
+import { recordAPI } from '../api/record'
+
+const uploadUrl = ref('/api/v1/records/upload')
+const records = ref([])
+const statistics = ref(null)
+const loading = ref(false)
+const showCharts = ref(false)
+
+// Pagination
+const currentPage = ref(1)
+const pageSize = ref(50)
+const total = ref(0)
+
+// Filters
+const filters = ref({
+  is_badcase: null,
+  问题定位: '',
+  model_id: '',
+  stage: '',
+  product: '',
+  anno_by: '',
+  order_date: '',
+  search: ''
+})
+
+// Sorting
+const sortBy = ref('id')
+const sortOrder = ref('desc')
+
+// Chart refs
+const 问题定位Chart = ref(null)
+const 问题类型Chart = ref(null)
+const stageChart = ref(null)
+const modelChart = ref(null)
+
+// Fetch records
+const fetchRecords = async () => {
+  loading.value = true
+  try {
+    const params = {
+      page: currentPage.value,
+      page_size: pageSize.value,
+      sort_by: sortBy.value,
+      sort_order: sortOrder.value,
+      ...filters.value
+    }
+
+    // Remove empty values
+    Object.keys(params).forEach(key => {
+      if (params[key] === '' || params[key] === null) {
+        delete params[key]
+      }
+    })
+
+    const response = await recordAPI.getRecords(params)
+    records.value = response.data
+    total.value = response.total
+  } catch (error) {
+    console.error('Failed to fetch records:', error)
+  } finally {
+    loading.value = false
+  }
+}
+
+// Fetch statistics
+const fetchStatistics = async () => {
+  try {
+    const response = await recordAPI.getStatistics()
+    statistics.value = response
+    if (showCharts.value) {
+      await nextTick()
+      renderCharts()
+    }
+  } catch (error) {
+    console.error('Failed to fetch statistics:', error)
+  }
+}
+
+// Handle upload success
+const handleUploadSuccess = (response) => {
+  ElMessage.success(`成功导入 ${response.records_count} 条记录`)
+  fetchRecords()
+  fetchStatistics()
+}
+
+// Handle upload error
+const handleUploadError = () => {
+  ElMessage.error('上传失败')
+}
+
+// Before upload
+const beforeUpload = (file) => {
+  const isJSONL = file.name.endsWith('.jsonl') || file.name.includes('.jsonl.')
+  if (!isJSONL) {
+    ElMessage.error('只能上传 JSONL 文件')
+    return false
+  }
+  const isLt100M = file.size / 1024 / 1024 < 100
+  if (!isLt100M) {
+    ElMessage.error('文件大小不能超过 100MB')
+    return false
+  }
+  return true
+}
+
+// Handle page change
+const handlePageChange = (page) => {
+  currentPage.value = page
+  fetchRecords()
+}
+
+// Handle page size change
+const handleSizeChange = (size) => {
+  pageSize.value = size
+  currentPage.value = 1
+  fetchRecords()
+}
+
+// Handle sort change
+const handleSortChange = ({ prop, order }) => {
+  if (order) {
+    sortBy.value = prop
+    sortOrder.value = order === 'ascending' ? 'asc' : 'desc'
+  } else {
+    sortBy.value = 'id'
+    sortOrder.value = 'desc'
+  }
+  fetchRecords()
+}
+
+// Reset filters
+const resetFilters = () => {
+  filters.value = {
+    is_badcase: null,
+    问题定位: '',
+    model_id: '',
+    stage: '',
+    product: '',
+    anno_by: '',
+    order_date: '',
+    search: ''
+  }
+  currentPage.value = 1
+  fetchRecords()
+}
+
+// Open link
+const openLink = (url) => {
+  window.open(url, '_blank')
+}
+
+// Render charts
+const renderCharts = () => {
+  if (!statistics.value) return
+
+  // 问题定位 chart
+  if (问题定位Chart.value) {
+    const chart1 = echarts.init(问题定位Chart.value)
+    const data1 = Object.entries(statistics.value.问题定位_distribution).map(([name, value]) => ({ name, value }))
+    chart1.setOption({
+      tooltip: { trigger: 'item' },
+      legend: { orient: 'vertical', left: 'left' },
+      series: [{
+        type: 'pie',
+        radius: '50%',
+        data: data1,
+        emphasis: {
+          itemStyle: {
+            shadowBlur: 10,
+            shadowOffsetX: 0,
+            shadowColor: 'rgba(0, 0, 0, 0.5)'
+          }
+        }
+      }]
+    })
+  }
+
+  // 问题类型 chart
+  if (问题类型Chart.value) {
+    const chart2 = echarts.init(问题类型Chart.value)
+    const data2 = Object.entries(statistics.value.问题类型_distribution)
+    chart2.setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      xAxis: { type: 'category', data: data2.map(d => d[0]), axisLabel: { rotate: 45 } },
+      yAxis: { type: 'value' },
+      series: [{ data: data2.map(d => d[1]), type: 'bar' }]
+    })
+  }
+
+  // Stage chart
+  if (stageChart.value) {
+    const chart3 = echarts.init(stageChart.value)
+    const data3 = Object.entries(statistics.value.stage_distribution).map(([name, value]) => ({ name, value }))
+    chart3.setOption({
+      tooltip: { trigger: 'item' },
+      legend: { orient: 'vertical', left: 'left' },
+      series: [{
+        type: 'pie',
+        radius: '50%',
+        data: data3,
+        emphasis: {
+          itemStyle: {
+            shadowBlur: 10,
+            shadowOffsetX: 0,
+            shadowColor: 'rgba(0, 0, 0, 0.5)'
+          }
+        }
+      }]
+    })
+  }
+
+  // Model chart
+  if (modelChart.value) {
+    const chart4 = echarts.init(modelChart.value)
+    const data4 = Object.entries(statistics.value.model_id_distribution)
+    chart4.setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      xAxis: { type: 'category', data: data4.map(d => d[0]) },
+      yAxis: { type: 'value' },
+      series: [{ data: data4.map(d => d[1]), type: 'bar' }]
+    })
+  }
+}
+
+// Watch showCharts
+watch(showCharts, async (newVal) => {
+  if (newVal && statistics.value) {
+    await nextTick()
+    renderCharts()
+  }
+})
+
+// Mounted
+onMounted(() => {
+  fetchRecords()
+  fetchStatistics()
+})
+</script>
+
+<style scoped>
+.dashboard {
+  padding: 20px;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: white;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.header-content h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.statistics-card {
+  margin-bottom: 20px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 4px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: bold;
+  color: #409eff;
+}
+
+.stat-value.error {
+  color: #f56c6c;
+}
+
+.charts-section {
+  margin-bottom: 20px;
+}
+
+.filters-card {
+  margin-bottom: 20px;
+}
+
+.table-card {
+  margin-bottom: 20px;
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+</style>

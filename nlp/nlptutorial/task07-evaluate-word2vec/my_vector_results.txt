@@ -1,0 +1,2496 @@
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 36.02%
+              precision    recall  f1-score   support
+
+        Noun       0.42      0.37      0.39       127
+        Verb       0.35      0.40      0.38       125
+   Adjective       0.31      0.31      0.31       120
+
+    accuracy                           0.36       372
+   macro avg       0.36      0.36      0.36       372
+weighted avg       0.36      0.36      0.36       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 54.30%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.72      0.73       127
+        Verb       0.48      0.54      0.51       125
+   Adjective       0.40      0.36      0.38       120
+
+    accuracy                           0.54       372
+   macro avg       0.54      0.54      0.54       372
+weighted avg       0.54      0.54      0.54       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 44.35%
+              precision    recall  f1-score   support
+
+        Noun       0.56      0.53      0.54       127
+        Verb       0.42      0.47      0.45       125
+   Adjective       0.35      0.33      0.33       120
+
+    accuracy                           0.44       372
+   macro avg       0.44      0.44      0.44       372
+weighted avg       0.45      0.44      0.44       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 63.98%
+              precision    recall  f1-score   support
+
+        Noun       0.77      0.89      0.83       127
+        Verb       0.57      0.68      0.62       125
+   Adjective       0.52      0.33      0.41       120
+
+    accuracy                           0.64       372
+   macro avg       0.62      0.63      0.62       372
+weighted avg       0.62      0.64      0.62       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 48.92%
+              precision    recall  f1-score   support
+
+        Noun       0.63      0.60      0.61       127
+        Verb       0.45      0.51      0.48       125
+   Adjective       0.39      0.35      0.37       120
+
+    accuracy                           0.49       372
+   macro avg       0.49      0.49      0.49       372
+weighted avg       0.49      0.49      0.49       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 63.98%
+              precision    recall  f1-score   support
+
+        Noun       0.79      0.94      0.86       127
+        Verb       0.56      0.64      0.60       125
+   Adjective       0.50      0.33      0.39       120
+
+    accuracy                           0.64       372
+   macro avg       0.62      0.63      0.62       372
+weighted avg       0.62      0.64      0.62       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 60.22%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.83      0.80       127
+        Verb       0.53      0.61      0.57       125
+   Adjective       0.46      0.36      0.40       120
+
+    accuracy                           0.60       372
+   macro avg       0.59      0.60      0.59       372
+weighted avg       0.59      0.60      0.59       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 68.01%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.98      0.87       127
+        Verb       0.59      0.74      0.66       125
+   Adjective       0.64      0.30      0.41       120
+
+    accuracy                           0.68       372
+   macro avg       0.67      0.67      0.64       372
+weighted avg       0.67      0.68      0.65       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 36.83%
+              precision    recall  f1-score   support
+
+        Noun       0.45      0.48      0.46       127
+        Verb       0.34      0.34      0.34       125
+   Adjective       0.30      0.28      0.29       120
+
+    accuracy                           0.37       372
+   macro avg       0.36      0.37      0.36       372
+weighted avg       0.37      0.37      0.37       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 52.69%
+              precision    recall  f1-score   support
+
+        Noun       0.72      0.77      0.75       127
+        Verb       0.47      0.49      0.48       125
+   Adjective       0.35      0.31      0.33       120
+
+    accuracy                           0.53       372
+   macro avg       0.51      0.52      0.52       372
+weighted avg       0.52      0.53      0.52       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 43.28%
+              precision    recall  f1-score   support
+
+        Noun       0.56      0.59      0.58       127
+        Verb       0.41      0.40      0.40       125
+   Adjective       0.31      0.30      0.30       120
+
+    accuracy                           0.43       372
+   macro avg       0.43      0.43      0.43       372
+weighted avg       0.43      0.43      0.43       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 57.53%
+              precision    recall  f1-score   support
+
+        Noun       0.76      0.84      0.80       127
+        Verb       0.51      0.56      0.54       125
+   Adjective       0.39      0.31      0.34       120
+
+    accuracy                           0.58       372
+   macro avg       0.55      0.57      0.56       372
+weighted avg       0.56      0.58      0.56       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 47.31%
+              precision    recall  f1-score   support
+
+        Noun       0.67      0.65      0.66       127
+        Verb       0.42      0.45      0.43       125
+   Adjective       0.32      0.31      0.31       120
+
+    accuracy                           0.47       372
+   macro avg       0.47      0.47      0.47       372
+weighted avg       0.47      0.47      0.47       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 59.95%
+              precision    recall  f1-score   support
+
+        Noun       0.76      0.91      0.83       127
+        Verb       0.53      0.58      0.56       125
+   Adjective       0.41      0.28      0.34       120
+
+    accuracy                           0.60       372
+   macro avg       0.57      0.59      0.57       372
+weighted avg       0.57      0.60      0.58       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 55.11%
+              precision    recall  f1-score   support
+
+        Noun       0.74      0.83      0.78       127
+        Verb       0.50      0.53      0.51       125
+   Adjective       0.35      0.28      0.31       120
+
+    accuracy                           0.55       372
+   macro avg       0.53      0.55      0.54       372
+weighted avg       0.53      0.55      0.54       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 62.63%
+              precision    recall  f1-score   support
+
+        Noun       0.77      0.94      0.85       127
+        Verb       0.55      0.62      0.58       125
+   Adjective       0.47      0.30      0.37       120
+
+    accuracy                           0.63       372
+   macro avg       0.60      0.62      0.60       372
+weighted avg       0.60      0.63      0.60       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 43.28%
+              precision    recall  f1-score   support
+
+        Noun       0.49      0.52      0.50       127
+        Verb       0.38      0.38      0.38       125
+   Adjective       0.43      0.39      0.41       120
+
+    accuracy                           0.43       372
+   macro avg       0.43      0.43      0.43       372
+weighted avg       0.43      0.43      0.43       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 53.49%
+              precision    recall  f1-score   support
+
+        Noun       0.71      0.75      0.73       127
+        Verb       0.48      0.47      0.48       125
+   Adjective       0.39      0.38      0.38       120
+
+    accuracy                           0.53       372
+   macro avg       0.53      0.53      0.53       372
+weighted avg       0.53      0.53      0.53       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 46.51%
+              precision    recall  f1-score   support
+
+        Noun       0.62      0.63      0.62       127
+        Verb       0.39      0.41      0.40       125
+   Adjective       0.38      0.35      0.36       120
+
+    accuracy                           0.47       372
+   macro avg       0.46      0.46      0.46       372
+weighted avg       0.46      0.47      0.46       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 56.18%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.83      0.79       127
+        Verb       0.49      0.50      0.49       125
+   Adjective       0.40      0.35      0.37       120
+
+    accuracy                           0.56       372
+   macro avg       0.55      0.56      0.55       372
+weighted avg       0.55      0.56      0.55       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 50.54%
+              precision    recall  f1-score   support
+
+        Noun       0.69      0.69      0.69       127
+        Verb       0.45      0.46      0.45       125
+   Adjective       0.37      0.37      0.37       120
+
+    accuracy                           0.51       372
+   macro avg       0.50      0.50      0.50       372
+weighted avg       0.51      0.51      0.51       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 56.72%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.83      0.79       127
+        Verb       0.51      0.54      0.52       125
+   Adjective       0.39      0.33      0.35       120
+
+    accuracy                           0.57       372
+   macro avg       0.55      0.56      0.55       372
+weighted avg       0.55      0.57      0.56       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 54.03%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.79      0.77       127
+        Verb       0.47      0.49      0.48       125
+   Adjective       0.37      0.33      0.35       120
+
+    accuracy                           0.54       372
+   macro avg       0.53      0.54      0.53       372
+weighted avg       0.53      0.54      0.54       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 63.17%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.87      0.83       127
+        Verb       0.57      0.65      0.61       125
+   Adjective       0.48      0.36      0.41       120
+
+    accuracy                           0.63       372
+   macro avg       0.61      0.63      0.62       372
+weighted avg       0.62      0.63      0.62       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 36.02%
+              precision    recall  f1-score   support
+
+        Noun       0.42      0.37      0.39       127
+        Verb       0.35      0.40      0.38       125
+   Adjective       0.31      0.31      0.31       120
+
+    accuracy                           0.36       372
+   macro avg       0.36      0.36      0.36       372
+weighted avg       0.36      0.36      0.36       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 54.30%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.72      0.73       127
+        Verb       0.48      0.54      0.51       125
+   Adjective       0.40      0.36      0.38       120
+
+    accuracy                           0.54       372
+   macro avg       0.54      0.54      0.54       372
+weighted avg       0.54      0.54      0.54       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 44.35%
+              precision    recall  f1-score   support
+
+        Noun       0.56      0.53      0.54       127
+        Verb       0.42      0.47      0.45       125
+   Adjective       0.35      0.33      0.33       120
+
+    accuracy                           0.44       372
+   macro avg       0.44      0.44      0.44       372
+weighted avg       0.45      0.44      0.44       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 63.98%
+              precision    recall  f1-score   support
+
+        Noun       0.77      0.89      0.83       127
+        Verb       0.57      0.68      0.62       125
+   Adjective       0.52      0.33      0.41       120
+
+    accuracy                           0.64       372
+   macro avg       0.62      0.63      0.62       372
+weighted avg       0.62      0.64      0.62       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 48.92%
+              precision    recall  f1-score   support
+
+        Noun       0.63      0.60      0.61       127
+        Verb       0.45      0.51      0.48       125
+   Adjective       0.39      0.35      0.37       120
+
+    accuracy                           0.49       372
+   macro avg       0.49      0.49      0.49       372
+weighted avg       0.49      0.49      0.49       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 63.98%
+              precision    recall  f1-score   support
+
+        Noun       0.79      0.94      0.86       127
+        Verb       0.56      0.64      0.60       125
+   Adjective       0.50      0.33      0.39       120
+
+    accuracy                           0.64       372
+   macro avg       0.62      0.63      0.62       372
+weighted avg       0.62      0.64      0.62       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 60.22%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.83      0.80       127
+        Verb       0.53      0.61      0.57       125
+   Adjective       0.46      0.36      0.40       120
+
+    accuracy                           0.60       372
+   macro avg       0.59      0.60      0.59       372
+weighted avg       0.59      0.60      0.59       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 68.01%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.98      0.87       127
+        Verb       0.59      0.74      0.66       125
+   Adjective       0.64      0.30      0.41       120
+
+    accuracy                           0.68       372
+   macro avg       0.67      0.67      0.64       372
+weighted avg       0.67      0.68      0.65       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 36.83%
+              precision    recall  f1-score   support
+
+        Noun       0.45      0.48      0.46       127
+        Verb       0.34      0.34      0.34       125
+   Adjective       0.30      0.28      0.29       120
+
+    accuracy                           0.37       372
+   macro avg       0.36      0.37      0.36       372
+weighted avg       0.37      0.37      0.37       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 52.69%
+              precision    recall  f1-score   support
+
+        Noun       0.72      0.77      0.75       127
+        Verb       0.47      0.49      0.48       125
+   Adjective       0.35      0.31      0.33       120
+
+    accuracy                           0.53       372
+   macro avg       0.51      0.52      0.52       372
+weighted avg       0.52      0.53      0.52       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 43.28%
+              precision    recall  f1-score   support
+
+        Noun       0.56      0.59      0.58       127
+        Verb       0.41      0.40      0.40       125
+   Adjective       0.31      0.30      0.30       120
+
+    accuracy                           0.43       372
+   macro avg       0.43      0.43      0.43       372
+weighted avg       0.43      0.43      0.43       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 57.53%
+              precision    recall  f1-score   support
+
+        Noun       0.76      0.84      0.80       127
+        Verb       0.51      0.56      0.54       125
+   Adjective       0.39      0.31      0.34       120
+
+    accuracy                           0.58       372
+   macro avg       0.55      0.57      0.56       372
+weighted avg       0.56      0.58      0.56       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 47.31%
+              precision    recall  f1-score   support
+
+        Noun       0.67      0.65      0.66       127
+        Verb       0.42      0.45      0.43       125
+   Adjective       0.32      0.31      0.31       120
+
+    accuracy                           0.47       372
+   macro avg       0.47      0.47      0.47       372
+weighted avg       0.47      0.47      0.47       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 59.95%
+              precision    recall  f1-score   support
+
+        Noun       0.76      0.91      0.83       127
+        Verb       0.53      0.58      0.56       125
+   Adjective       0.41      0.28      0.34       120
+
+    accuracy                           0.60       372
+   macro avg       0.57      0.59      0.57       372
+weighted avg       0.57      0.60      0.58       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 55.11%
+              precision    recall  f1-score   support
+
+        Noun       0.74      0.83      0.78       127
+        Verb       0.50      0.53      0.51       125
+   Adjective       0.35      0.28      0.31       120
+
+    accuracy                           0.55       372
+   macro avg       0.53      0.55      0.54       372
+weighted avg       0.53      0.55      0.54       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 62.63%
+              precision    recall  f1-score   support
+
+        Noun       0.77      0.94      0.85       127
+        Verb       0.55      0.62      0.58       125
+   Adjective       0.47      0.30      0.37       120
+
+    accuracy                           0.63       372
+   macro avg       0.60      0.62      0.60       372
+weighted avg       0.60      0.63      0.60       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 43.28%
+              precision    recall  f1-score   support
+
+        Noun       0.49      0.52      0.50       127
+        Verb       0.38      0.38      0.38       125
+   Adjective       0.43      0.39      0.41       120
+
+    accuracy                           0.43       372
+   macro avg       0.43      0.43      0.43       372
+weighted avg       0.43      0.43      0.43       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 53.49%
+              precision    recall  f1-score   support
+
+        Noun       0.71      0.75      0.73       127
+        Verb       0.48      0.47      0.48       125
+   Adjective       0.39      0.38      0.38       120
+
+    accuracy                           0.53       372
+   macro avg       0.53      0.53      0.53       372
+weighted avg       0.53      0.53      0.53       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 46.51%
+              precision    recall  f1-score   support
+
+        Noun       0.62      0.63      0.62       127
+        Verb       0.39      0.41      0.40       125
+   Adjective       0.38      0.35      0.36       120
+
+    accuracy                           0.47       372
+   macro avg       0.46      0.46      0.46       372
+weighted avg       0.46      0.47      0.46       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 56.18%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.83      0.79       127
+        Verb       0.49      0.50      0.49       125
+   Adjective       0.40      0.35      0.37       120
+
+    accuracy                           0.56       372
+   macro avg       0.55      0.56      0.55       372
+weighted avg       0.55      0.56      0.55       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 50.54%
+              precision    recall  f1-score   support
+
+        Noun       0.69      0.69      0.69       127
+        Verb       0.45      0.46      0.45       125
+   Adjective       0.37      0.37      0.37       120
+
+    accuracy                           0.51       372
+   macro avg       0.50      0.50      0.50       372
+weighted avg       0.51      0.51      0.51       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 56.72%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.83      0.79       127
+        Verb       0.51      0.54      0.52       125
+   Adjective       0.39      0.33      0.35       120
+
+    accuracy                           0.57       372
+   macro avg       0.55      0.56      0.55       372
+weighted avg       0.55      0.57      0.56       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 54.03%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.79      0.77       127
+        Verb       0.47      0.49      0.48       125
+   Adjective       0.37      0.33      0.35       120
+
+    accuracy                           0.54       372
+   macro avg       0.53      0.54      0.53       372
+weighted avg       0.53      0.54      0.54       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 63.17%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.87      0.83       127
+        Verb       0.57      0.65      0.61       125
+   Adjective       0.48      0.36      0.41       120
+
+    accuracy                           0.63       372
+   macro avg       0.61      0.63      0.62       372
+weighted avg       0.62      0.63      0.62       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 36.02%
+              precision    recall  f1-score   support
+
+        Noun       0.42      0.37      0.39       127
+        Verb       0.35      0.40      0.38       125
+   Adjective       0.31      0.31      0.31       120
+
+    accuracy                           0.36       372
+   macro avg       0.36      0.36      0.36       372
+weighted avg       0.36      0.36      0.36       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 54.30%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.72      0.73       127
+        Verb       0.48      0.54      0.51       125
+   Adjective       0.40      0.36      0.38       120
+
+    accuracy                           0.54       372
+   macro avg       0.54      0.54      0.54       372
+weighted avg       0.54      0.54      0.54       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 44.35%
+              precision    recall  f1-score   support
+
+        Noun       0.56      0.53      0.54       127
+        Verb       0.42      0.47      0.45       125
+   Adjective       0.35      0.33      0.33       120
+
+    accuracy                           0.44       372
+   macro avg       0.44      0.44      0.44       372
+weighted avg       0.45      0.44      0.44       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 63.98%
+              precision    recall  f1-score   support
+
+        Noun       0.77      0.89      0.83       127
+        Verb       0.57      0.68      0.62       125
+   Adjective       0.52      0.33      0.41       120
+
+    accuracy                           0.64       372
+   macro avg       0.62      0.63      0.62       372
+weighted avg       0.62      0.64      0.62       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 48.92%
+              precision    recall  f1-score   support
+
+        Noun       0.63      0.60      0.61       127
+        Verb       0.45      0.51      0.48       125
+   Adjective       0.39      0.35      0.37       120
+
+    accuracy                           0.49       372
+   macro avg       0.49      0.49      0.49       372
+weighted avg       0.49      0.49      0.49       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 63.98%
+              precision    recall  f1-score   support
+
+        Noun       0.79      0.94      0.86       127
+        Verb       0.56      0.64      0.60       125
+   Adjective       0.50      0.33      0.39       120
+
+    accuracy                           0.64       372
+   macro avg       0.62      0.63      0.62       372
+weighted avg       0.62      0.64      0.62       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 60.22%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.83      0.80       127
+        Verb       0.53      0.61      0.57       125
+   Adjective       0.46      0.36      0.40       120
+
+    accuracy                           0.60       372
+   macro avg       0.59      0.60      0.59       372
+weighted avg       0.59      0.60      0.59       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 68.01%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.98      0.87       127
+        Verb       0.59      0.74      0.66       125
+   Adjective       0.64      0.30      0.41       120
+
+    accuracy                           0.68       372
+   macro avg       0.67      0.67      0.64       372
+weighted avg       0.67      0.68      0.65       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 36.83%
+              precision    recall  f1-score   support
+
+        Noun       0.45      0.48      0.46       127
+        Verb       0.34      0.34      0.34       125
+   Adjective       0.30      0.28      0.29       120
+
+    accuracy                           0.37       372
+   macro avg       0.36      0.37      0.36       372
+weighted avg       0.37      0.37      0.37       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 52.69%
+              precision    recall  f1-score   support
+
+        Noun       0.72      0.77      0.75       127
+        Verb       0.47      0.49      0.48       125
+   Adjective       0.35      0.31      0.33       120
+
+    accuracy                           0.53       372
+   macro avg       0.51      0.52      0.52       372
+weighted avg       0.52      0.53      0.52       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 43.28%
+              precision    recall  f1-score   support
+
+        Noun       0.56      0.59      0.58       127
+        Verb       0.41      0.40      0.40       125
+   Adjective       0.31      0.30      0.30       120
+
+    accuracy                           0.43       372
+   macro avg       0.43      0.43      0.43       372
+weighted avg       0.43      0.43      0.43       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 57.53%
+              precision    recall  f1-score   support
+
+        Noun       0.76      0.84      0.80       127
+        Verb       0.51      0.56      0.54       125
+   Adjective       0.39      0.31      0.34       120
+
+    accuracy                           0.58       372
+   macro avg       0.55      0.57      0.56       372
+weighted avg       0.56      0.58      0.56       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 47.31%
+              precision    recall  f1-score   support
+
+        Noun       0.67      0.65      0.66       127
+        Verb       0.42      0.45      0.43       125
+   Adjective       0.32      0.31      0.31       120
+
+    accuracy                           0.47       372
+   macro avg       0.47      0.47      0.47       372
+weighted avg       0.47      0.47      0.47       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 59.95%
+              precision    recall  f1-score   support
+
+        Noun       0.76      0.91      0.83       127
+        Verb       0.53      0.58      0.56       125
+   Adjective       0.41      0.28      0.34       120
+
+    accuracy                           0.60       372
+   macro avg       0.57      0.59      0.57       372
+weighted avg       0.57      0.60      0.58       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 55.11%
+              precision    recall  f1-score   support
+
+        Noun       0.74      0.83      0.78       127
+        Verb       0.50      0.53      0.51       125
+   Adjective       0.35      0.28      0.31       120
+
+    accuracy                           0.55       372
+   macro avg       0.53      0.55      0.54       372
+weighted avg       0.53      0.55      0.54       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 62.63%
+              precision    recall  f1-score   support
+
+        Noun       0.77      0.94      0.85       127
+        Verb       0.55      0.62      0.58       125
+   Adjective       0.47      0.30      0.37       120
+
+    accuracy                           0.63       372
+   macro avg       0.60      0.62      0.60       372
+weighted avg       0.60      0.63      0.60       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 43.28%
+              precision    recall  f1-score   support
+
+        Noun       0.49      0.52      0.50       127
+        Verb       0.38      0.38      0.38       125
+   Adjective       0.43      0.39      0.41       120
+
+    accuracy                           0.43       372
+   macro avg       0.43      0.43      0.43       372
+weighted avg       0.43      0.43      0.43       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 53.49%
+              precision    recall  f1-score   support
+
+        Noun       0.71      0.75      0.73       127
+        Verb       0.48      0.47      0.48       125
+   Adjective       0.39      0.38      0.38       120
+
+    accuracy                           0.53       372
+   macro avg       0.53      0.53      0.53       372
+weighted avg       0.53      0.53      0.53       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 46.51%
+              precision    recall  f1-score   support
+
+        Noun       0.62      0.63      0.62       127
+        Verb       0.39      0.41      0.40       125
+   Adjective       0.38      0.35      0.36       120
+
+    accuracy                           0.47       372
+   macro avg       0.46      0.46      0.46       372
+weighted avg       0.46      0.47      0.46       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 56.18%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.83      0.79       127
+        Verb       0.49      0.50      0.49       125
+   Adjective       0.40      0.35      0.37       120
+
+    accuracy                           0.56       372
+   macro avg       0.55      0.56      0.55       372
+weighted avg       0.55      0.56      0.55       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 50.54%
+              precision    recall  f1-score   support
+
+        Noun       0.69      0.69      0.69       127
+        Verb       0.45      0.46      0.45       125
+   Adjective       0.37      0.37      0.37       120
+
+    accuracy                           0.51       372
+   macro avg       0.50      0.50      0.50       372
+weighted avg       0.51      0.51      0.51       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 56.72%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.83      0.79       127
+        Verb       0.51      0.54      0.52       125
+   Adjective       0.39      0.33      0.35       120
+
+    accuracy                           0.57       372
+   macro avg       0.55      0.56      0.55       372
+weighted avg       0.55      0.57      0.56       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 54.03%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.79      0.77       127
+        Verb       0.47      0.49      0.48       125
+   Adjective       0.37      0.33      0.35       120
+
+    accuracy                           0.54       372
+   macro avg       0.53      0.54      0.53       372
+weighted avg       0.53      0.54      0.54       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 63.17%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.87      0.83       127
+        Verb       0.57      0.65      0.61       125
+   Adjective       0.48      0.36      0.41       120
+
+    accuracy                           0.63       372
+   macro avg       0.61      0.63      0.62       372
+weighted avg       0.62      0.63      0.62       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 36.02%
+              precision    recall  f1-score   support
+
+        Noun       0.42      0.37      0.39       127
+        Verb       0.35      0.40      0.38       125
+   Adjective       0.31      0.31      0.31       120
+
+    accuracy                           0.36       372
+   macro avg       0.36      0.36      0.36       372
+weighted avg       0.36      0.36      0.36       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 54.30%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.72      0.73       127
+        Verb       0.48      0.54      0.51       125
+   Adjective       0.40      0.36      0.38       120
+
+    accuracy                           0.54       372
+   macro avg       0.54      0.54      0.54       372
+weighted avg       0.54      0.54      0.54       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 44.35%
+              precision    recall  f1-score   support
+
+        Noun       0.56      0.53      0.54       127
+        Verb       0.42      0.47      0.45       125
+   Adjective       0.35      0.33      0.33       120
+
+    accuracy                           0.44       372
+   macro avg       0.44      0.44      0.44       372
+weighted avg       0.45      0.44      0.44       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 63.98%
+              precision    recall  f1-score   support
+
+        Noun       0.77      0.89      0.83       127
+        Verb       0.57      0.68      0.62       125
+   Adjective       0.52      0.33      0.41       120
+
+    accuracy                           0.64       372
+   macro avg       0.62      0.63      0.62       372
+weighted avg       0.62      0.64      0.62       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 48.92%
+              precision    recall  f1-score   support
+
+        Noun       0.63      0.60      0.61       127
+        Verb       0.45      0.51      0.48       125
+   Adjective       0.39      0.35      0.37       120
+
+    accuracy                           0.49       372
+   macro avg       0.49      0.49      0.49       372
+weighted avg       0.49      0.49      0.49       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 63.98%
+              precision    recall  f1-score   support
+
+        Noun       0.79      0.94      0.86       127
+        Verb       0.56      0.64      0.60       125
+   Adjective       0.50      0.33      0.39       120
+
+    accuracy                           0.64       372
+   macro avg       0.62      0.63      0.62       372
+weighted avg       0.62      0.64      0.62       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 60.22%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.83      0.80       127
+        Verb       0.53      0.61      0.57       125
+   Adjective       0.46      0.36      0.40       120
+
+    accuracy                           0.60       372
+   macro avg       0.59      0.60      0.59       372
+weighted avg       0.59      0.60      0.59       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 68.01%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.98      0.87       127
+        Verb       0.59      0.74      0.66       125
+   Adjective       0.64      0.30      0.41       120
+
+    accuracy                           0.68       372
+   macro avg       0.67      0.67      0.64       372
+weighted avg       0.67      0.68      0.65       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 36.83%
+              precision    recall  f1-score   support
+
+        Noun       0.45      0.48      0.46       127
+        Verb       0.34      0.34      0.34       125
+   Adjective       0.30      0.28      0.29       120
+
+    accuracy                           0.37       372
+   macro avg       0.36      0.37      0.36       372
+weighted avg       0.37      0.37      0.37       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 52.69%
+              precision    recall  f1-score   support
+
+        Noun       0.72      0.77      0.75       127
+        Verb       0.47      0.49      0.48       125
+   Adjective       0.35      0.31      0.33       120
+
+    accuracy                           0.53       372
+   macro avg       0.51      0.52      0.52       372
+weighted avg       0.52      0.53      0.52       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 43.28%
+              precision    recall  f1-score   support
+
+        Noun       0.56      0.59      0.58       127
+        Verb       0.41      0.40      0.40       125
+   Adjective       0.31      0.30      0.30       120
+
+    accuracy                           0.43       372
+   macro avg       0.43      0.43      0.43       372
+weighted avg       0.43      0.43      0.43       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 57.53%
+              precision    recall  f1-score   support
+
+        Noun       0.76      0.84      0.80       127
+        Verb       0.51      0.56      0.54       125
+   Adjective       0.39      0.31      0.34       120
+
+    accuracy                           0.58       372
+   macro avg       0.55      0.57      0.56       372
+weighted avg       0.56      0.58      0.56       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 47.31%
+              precision    recall  f1-score   support
+
+        Noun       0.67      0.65      0.66       127
+        Verb       0.42      0.45      0.43       125
+   Adjective       0.32      0.31      0.31       120
+
+    accuracy                           0.47       372
+   macro avg       0.47      0.47      0.47       372
+weighted avg       0.47      0.47      0.47       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 59.95%
+              precision    recall  f1-score   support
+
+        Noun       0.76      0.91      0.83       127
+        Verb       0.53      0.58      0.56       125
+   Adjective       0.41      0.28      0.34       120
+
+    accuracy                           0.60       372
+   macro avg       0.57      0.59      0.57       372
+weighted avg       0.57      0.60      0.58       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 55.11%
+              precision    recall  f1-score   support
+
+        Noun       0.74      0.83      0.78       127
+        Verb       0.50      0.53      0.51       125
+   Adjective       0.35      0.28      0.31       120
+
+    accuracy                           0.55       372
+   macro avg       0.53      0.55      0.54       372
+weighted avg       0.53      0.55      0.54       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim100_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 62.63%
+              precision    recall  f1-score   support
+
+        Noun       0.77      0.94      0.85       127
+        Verb       0.55      0.62      0.58       125
+   Adjective       0.47      0.30      0.37       120
+
+    accuracy                           0.63       372
+   macro avg       0.60      0.62      0.60       372
+weighted avg       0.60      0.63      0.60       372
+SVM on Random Vectors Accuracy: 30.91%
+              precision    recall  f1-score   support
+
+        Noun       0.29      0.32      0.31       127
+        Verb       0.31      0.27      0.29       125
+   Adjective       0.33      0.33      0.33       120
+
+    accuracy                           0.31       372
+   macro avg       0.31      0.31      0.31       372
+weighted avg       0.31      0.31      0.31       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 43.28%
+              precision    recall  f1-score   support
+
+        Noun       0.49      0.52      0.50       127
+        Verb       0.38      0.38      0.38       125
+   Adjective       0.43      0.39      0.41       120
+
+    accuracy                           0.43       372
+   macro avg       0.43      0.43      0.43       372
+weighted avg       0.43      0.43      0.43       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 53.49%
+              precision    recall  f1-score   support
+
+        Noun       0.71      0.75      0.73       127
+        Verb       0.48      0.47      0.48       125
+   Adjective       0.39      0.38      0.38       120
+
+    accuracy                           0.53       372
+   macro avg       0.53      0.53      0.53       372
+weighted avg       0.53      0.53      0.53       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns5_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 46.51%
+              precision    recall  f1-score   support
+
+        Noun       0.62      0.63      0.62       127
+        Verb       0.39      0.41      0.40       125
+   Adjective       0.38      0.35      0.36       120
+
+    accuracy                           0.47       372
+   macro avg       0.46      0.46      0.46       372
+weighted avg       0.46      0.47      0.46       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns10_lr0.05_it8000.txt
+SVM POS Tagging Accuracy: 56.18%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.83      0.79       127
+        Verb       0.49      0.50      0.49       125
+   Adjective       0.40      0.35      0.37       120
+
+    accuracy                           0.56       372
+   macro avg       0.55      0.56      0.55       372
+weighted avg       0.55      0.56      0.55       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 50.54%
+              precision    recall  f1-score   support
+
+        Noun       0.69      0.69      0.69       127
+        Verb       0.45      0.46      0.45       125
+   Adjective       0.37      0.37      0.37       120
+
+    accuracy                           0.51       372
+   macro avg       0.50      0.50      0.50       372
+weighted avg       0.51      0.51      0.51       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws3_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 56.72%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.83      0.79       127
+        Verb       0.51      0.54      0.52       125
+   Adjective       0.39      0.33      0.35       120
+
+    accuracy                           0.57       372
+   macro avg       0.55      0.56      0.55       372
+weighted avg       0.55      0.57      0.56       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns5_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 54.03%
+              precision    recall  f1-score   support
+
+        Noun       0.75      0.79      0.77       127
+        Verb       0.47      0.49      0.48       125
+   Adjective       0.37      0.33      0.35       120
+
+    accuracy                           0.54       372
+   macro avg       0.53      0.54      0.53       372
+weighted avg       0.53      0.54      0.54       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim200_ws5_bs50_ns10_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 63.17%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.87      0.83       127
+        Verb       0.57      0.65      0.61       125
+   Adjective       0.48      0.36      0.41       120
+
+    accuracy                           0.63       372
+   macro avg       0.61      0.63      0.62       372
+weighted avg       0.62      0.63      0.62       372
+SVM on Random Vectors Accuracy: 34.68%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.39      0.37       127
+        Verb       0.34      0.32      0.33       125
+   Adjective       0.35      0.33      0.34       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns15_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 68.55%
+              precision    recall  f1-score   support
+
+        Noun       0.76      0.99      0.86       127
+        Verb       0.61      0.69      0.65       125
+   Adjective       0.64      0.36      0.46       120
+
+    accuracy                           0.69       372
+   macro avg       0.67      0.68      0.66       372
+weighted avg       0.67      0.69      0.66       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws5_bs50_ns13_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 69.09%
+              precision    recall  f1-score   support
+
+        Noun       0.78      0.97      0.87       127
+        Verb       0.62      0.70      0.65       125
+   Adjective       0.64      0.39      0.48       120
+
+    accuracy                           0.69       372
+   macro avg       0.68      0.69      0.67       372
+weighted avg       0.68      0.69      0.67       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws7_bs50_ns13_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 70.70%
+              precision    recall  f1-score   support
+
+        Noun       0.77      1.00      0.87       127
+        Verb       0.64      0.70      0.67       125
+   Adjective       0.68      0.41      0.51       120
+
+    accuracy                           0.71       372
+   macro avg       0.70      0.70      0.68       372
+weighted avg       0.70      0.71      0.69       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws10_bs50_ns13_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 71.24%
+              precision    recall  f1-score   support
+
+        Noun       0.77      0.99      0.87       127
+        Verb       0.66      0.68      0.67       125
+   Adjective       0.68      0.45      0.54       120
+
+    accuracy                           0.71       372
+   macro avg       0.70      0.71      0.69       372
+weighted avg       0.70      0.71      0.70       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws13_bs50_ns13_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 69.89%
+              precision    recall  f1-score   support
+
+        Noun       0.76      1.00      0.86       127
+        Verb       0.65      0.66      0.65       125
+   Adjective       0.66      0.42      0.52       120
+
+    accuracy                           0.70       372
+   macro avg       0.69      0.69      0.68       372
+weighted avg       0.69      0.70      0.68       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws10_bs50_ns13_lr0.15_it8000.txt
+SVM POS Tagging Accuracy: 70.70%
+              precision    recall  f1-score   support
+
+        Noun       0.75      1.00      0.86       127
+        Verb       0.69      0.63      0.66       125
+   Adjective       0.66      0.47      0.55       120
+
+    accuracy                           0.71       372
+   macro avg       0.70      0.70      0.69       372
+weighted avg       0.70      0.71      0.69       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim50_ws10_bs50_ns13_lr0.13_it8000.txt
+SVM POS Tagging Accuracy: 71.24%
+              precision    recall  f1-score   support
+
+        Noun       0.76      1.00      0.86       127
+        Verb       0.66      0.69      0.67       125
+   Adjective       0.70      0.43      0.54       120
+
+    accuracy                           0.71       372
+   macro avg       0.71      0.71      0.69       372
+weighted avg       0.71      0.71      0.69       372
+SVM on Random Vectors Accuracy: 35.48%
+              precision    recall  f1-score   support
+
+        Noun       0.35      0.31      0.33       127
+        Verb       0.37      0.34      0.36       125
+   Adjective       0.34      0.42      0.38       120
+
+    accuracy                           0.35       372
+   macro avg       0.36      0.36      0.35       372
+weighted avg       0.36      0.35      0.35       372
+
+==================================================
+
+File: /data/wangjiahao/wjh_project/nlp/nlptutorial/task06-train-word2vec/word_vectors/dim75_ws10_bs50_ns13_lr0.1_it8000.txt
+SVM POS Tagging Accuracy: 70.97%
+              precision    recall  f1-score   support
+
+        Noun       0.75      1.00      0.86       127
+        Verb       0.66      0.70      0.68       125
+   Adjective       0.70      0.41      0.52       120
+
+    accuracy                           0.71       372
+   macro avg       0.70      0.70      0.69       372
+weighted avg       0.70      0.71      0.69       372
+SVM on Random Vectors Accuracy: 34.95%
+              precision    recall  f1-score   support
+
+        Noun       0.37      0.43      0.40       127
+        Verb       0.35      0.34      0.35       125
+   Adjective       0.32      0.28      0.30       120
+
+    accuracy                           0.35       372
+   macro avg       0.35      0.35      0.35       372
+weighted avg       0.35      0.35      0.35       372
+
+==================================================
+

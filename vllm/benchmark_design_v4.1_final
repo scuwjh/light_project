@@ -1,0 +1,433 @@
+# LLM Benchmark 框架 — 最终设计 v4（可编码版）
+
+> 基于 v3 + 5 条反馈的最终修订版。本文档即编码规范。
+
+---
+
+## 一、反馈吸收记录
+
+| # | 反馈 | 影响 |
+|---|------|------|
+| 1 | Log Converter 最后做 | 先定义 JSONL schema，D3 暂用手工/脚本构造的 mock 数据 |
+| 2 | Server 管理自动化 | 新增 `server_manager.py`：SSH 远程启停、健康检查、优雅关闭 |
+| 3 | GPU 采样与 Server 管理同方案 | Sampler 作为 Server Manager 子模块，在 Server 侧启停，数据回传 Client |
+| 4 | TRT-LLM 后做 | 代码预留接口，但初期只实现 vLLM 的 server 管理 |
+| 5 | report.html → 交互式 Dashboard | 从静态 Plotly 改为可加载 JSONL 的 Web Dashboard（筛选/对比/表格/曲线） |
+
+---
+
+## 二、修订后架构
+
+```
+┌───────────────────── Client Machine ─────────────────────────┐
+│                                                               │
+│  ┌──────────────┐      ┌───────────────┐                     │
+│  │ Dataset      │─────▶│ Orchestrator  │                     │
+│  │ Factory      │      │ (Python)      │                     │
+│  │ D1-D5 JSONL  │      │               │                     │
+│  └──────────────┘      │ 解析 YAML plan │                     │
+│                        │ 循环: config ×  │                     │
+│                        │   workload ×   │                     │
+│                        │   repeat       │                     │
+│                        └───┬───┬───┬───┘                     │
+│                            │   │   │                          │
+│                 ┌──────────┘   │   └──────────┐              │
+│                 ▼              ▼               ▼              │
+│          SSH: 启动服务    AIPerf profile   SSH: 停止服务       │
+│          SSH: 启动采样    (前台阻塞)      SSH: 停采样+回传     │
+│                                                               │
+│  results/{test_id}/                                          │
+│  ├── environment.yaml                                        │
+│  ├── aiperf/  ← AIPerf artifacts                             │
+│  ├── samples/ ← GPU/Sys JSONL (从 Server scp 回来)           │
+│  └── summary.jsonl  ← 合并后的标准化结果                      │
+│                                                               │
+│  ┌──────────────────────────────────────────┐                │
+│  │ Dashboard (独立 HTML，浏览器打开)          │                │
+│  │ 加载 summary.jsonl → 交互式筛选/对比/曲线  │                │
+│  └──────────────────────────────────────────┘                │
+└───────────────────────────────────────────────────────────────┘
+         │ SSH                           │ HTTP (OpenAI API)
+         ▼                               ▼
+┌───────────────────── Server Machine ─────────────────────────┐
+│                                                               │
+│  ┌─────────────┐    ┌──────────────┐                         │
+│  │ vLLM Server │    │ GPU Sampler  │  ← 由 Client SSH 启停   │
+│  │ :8000       │    │ (Python)     │                         │
+│  └─────────────┘    │ → /tmp/samples.jsonl                   │
+│                     └──────────────┘                         │
+│  GPU Cluster                                                  │
+└───────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 三、数据格式规范（编码前必须锁定）
+
+### 3.1 Dataset JSONL（喂给 AIPerf 的输入）
+
+```jsonl
+// 并发模式（D1/D2/D4/D5）— AIPerf 用 --concurrency 控制速率
+{"text_input": "You are a ...\nUser: hello", "output_length": 256}
+
+// 回放模式（D3）— AIPerf 用 --fixed-schedule 按时间戳发送
+{"text_input": "...", "output_length": 300, "timestamp": 0.000}
+{"text_input": "...", "output_length": 150, "timestamp": 0.052}
+```
+
+### 3.2 GPU Sampler 输出 JSONL（Server 侧采集）
+
+```jsonl
+{"ts": 1712000000.000, "gpu_util_pct": 87, "gpu_mem_used_mb": 18432, "gpu_mem_total_mb": 24576, "gpu_temp_c": 72, "gpu_power_w": 285.3, "gpu_sm_mhz": 2100, "cpu_pct": 23.5, "ram_used_mb": 32768, "ram_total_mb": 65536, "disk_read_mbs": 0.5, "disk_write_mbs": 12.3, "net_sent_mbs": 45.2, "net_recv_mbs": 2.1}
+```
+
+### 3.3 summary.jsonl（Dashboard 加载的标准化格式）
+
+**每行 = 一次测试运行的聚合结果**。Dashboard 加载多个 summary.jsonl 做对比。
+
+```jsonl
+{
+  "test_id": "vllm-awq-baseline_synthetic-c32_run1",
+  "timestamp": "2026-04-05T14:30:00Z",
+
+  "config": {
+    "engine": "vllm",
+    "config_id": "vllm-awq-baseline",
+    "quantization": "awq",
+    "gpu_memory_utilization": 0.90,
+    "max_model_len": 8192,
+    "enable_chunked_prefill": true,
+    "enable_prefix_caching": true,
+    "max_num_seqs": 64,
+    "tensor_parallel_size": 1
+  },
+
+  "workload": {
+    "workload_id": "synthetic-concur-sweep",
+    "dataset": "d1_baseline.jsonl",
+    "concurrency": 32,
+    "duration_seconds": 180
+  },
+
+  "env": {
+    "gpu_model": "NVIDIA RTX 4090",
+    "gpu_count": 1,
+    "gpu_driver": "560.35.03",
+    "vllm_version": "0.8.4"
+  },
+
+  "metrics": {
+    "ttft_ms_avg": 45.2,
+    "ttft_ms_p50": 42.1,
+    "ttft_ms_p90": 58.3,
+    "ttft_ms_p99": 120.5,
+    "itl_ms_avg": 12.3,
+    "itl_ms_p50": 11.8,
+    "itl_ms_p90": 15.2,
+    "itl_ms_p99": 22.1,
+    "e2e_latency_ms_avg": 1234.5,
+    "e2e_latency_ms_p50": 1100.0,
+    "e2e_latency_ms_p99": 2500.0,
+    "output_throughput_tps": 4520.0,
+    "request_throughput_rps": 28.5,
+    "goodput_rps": 25.0,
+    "total_requests": 5130,
+    "error_count": 3,
+    "avg_input_tokens": 512,
+    "avg_output_tokens": 245
+  },
+
+  "resource": {
+    "gpu_util_pct_avg": 87.3,
+    "gpu_util_pct_max": 99.0,
+    "gpu_mem_used_mb_avg": 18432,
+    "gpu_mem_used_mb_max": 20480,
+    "gpu_temp_c_avg": 72,
+    "gpu_temp_c_max": 81,
+    "gpu_power_w_avg": 285.3,
+    "cpu_pct_avg": 23.5,
+    "ram_used_mb_avg": 32768
+  },
+
+  "resource_timeseries_file": "samples/vllm-awq-baseline_synthetic-c32_run1.jsonl"
+}
+```
+
+**Dashboard 的数据源就是一个或多个 summary.jsonl 文件。** 每次完整 benchmark 产出一个文件，里面包含该 plan 所有 (config × workload × concurrency × run) 的聚合行。
+
+---
+
+## 四、模块设计
+
+### 4.1 gpu_sampler.py（运行在 Server 侧）
+
+```
+启动方式: python gpu_sampler.py --output /tmp/bench_samples.jsonl --interval 1
+停止方式: 发送 SIGTERM，graceful shutdown
+
+功能:
+  1. 每 interval 秒调用 nvidia-smi + psutil 采集一行 JSON
+  2. 追加写入 output 文件
+  3. 收到 SIGTERM 后 flush 并退出
+
+指标来源:
+  • GPU: nvidia-smi --query-gpu=... --format=csv,nounits,noheader
+  • CPU/RAM/Disk/Net: psutil
+
+不依赖任何外部服务。单文件，可直接 scp 到 Server 执行。
+```
+
+### 4.2 server_manager.py（运行在 Client 侧，通过 SSH 管理 Server）
+
+```
+职责:
+  1. SSH 到 Server 启动 vLLM/TRT-LLM 服务（后台进程）
+  2. 健康检查（轮询 /health 或 /v1/models）
+  3. SSH 到 Server 启动 gpu_sampler.py
+  4. benchmark 结束后:
+     a. SSH kill gpu_sampler → scp 回 samples JSONL
+     b. SSH kill 推理服务
+     c. 等待端口释放
+
+接口:
+  class ServerManager:
+      def __init__(self, host, user, ssh_key)
+      def start_server(self, engine, launch_cmd, port) -> bool
+      def wait_ready(self, port, timeout=300) -> bool
+      def start_sampler(self, output_path, interval=1) -> bool
+      def stop_sampler(self) -> str  # 返回远程文件路径
+      def fetch_samples(self, remote_path, local_path)
+      def stop_server(self)
+      def cleanup(self)
+
+SSH 方式: subprocess 调用 ssh/scp（避免 paramiko 依赖）
+本地模式: host="localhost" 时退化为直接 subprocess 调用（同机部署）
+```
+
+### 4.3 orchestrator.py（主控，运行在 Client 侧）
+
+```
+输入: benchmark_plan.yaml
+输出: results/{plan_name}_{timestamp}/ 目录
+
+流程 (伪代码):
+
+  plan = load_yaml("benchmark_plan.yaml")
+  results = []
+
+  for config in plan.server_configs:
+      for workload in plan.workloads:
+          for concurrency in workload.concurrency_list:
+              for run in range(plan.repeat):
+
+                  # 1. 启动服务 + 采样
+                  mgr = ServerManager(config.host, ...)
+                  mgr.start_server(config.engine, config.launch_cmd, config.port)
+                  mgr.wait_ready(config.port)
+                  mgr.start_sampler(...)
+
+                  # 2. Warmup
+                  run_aiperf(warmup=True, count=plan.warmup_requests, ...)
+
+                  # 3. 正式测试
+                  aiperf_result = run_aiperf(
+                      url=config.endpoint,
+                      input_file=workload.dataset,
+                      concurrency=concurrency,
+                      duration=plan.benchmark_duration,
+                      ...
+                  )
+
+                  # 4. 停止采样 + 回传
+                  mgr.stop_sampler()
+                  mgr.fetch_samples(remote_path, local_path)
+
+                  # 5. 停止服务 + 冷却
+                  mgr.stop_server()
+                  sleep(plan.cooldown_seconds)
+
+                  # 6. 解析 + 聚合
+                  summary_row = merge_results(aiperf_result, samples, config, workload, concurrency, run)
+                  results.append(summary_row)
+
+  # 7. 写 summary.jsonl
+  write_jsonl(results, "results/.../summary.jsonl")
+
+  # 8. 采集环境快照
+  save_env_snapshot("results/.../environment.yaml")
+
+  print(f"Done. Open dashboard.html and load results/.../summary.jsonl")
+```
+
+### 4.4 dataset_factory.py
+
+```
+输入: configs/benchmark_plan.yaml 中的 workloads 定义 + system_prompts/
+输出: data/datasets/*.jsonl + manifest.json
+
+子命令:
+  python dataset_factory.py generate-baseline --count 500 --isl 512 --osl 256 --seed 42
+  python dataset_factory.py generate-length-sweep --isl 128,256,512,1024,2048,4096 --osl 64,128,256,512 --per-combo 100
+  python dataset_factory.py generate-roleplay-prefix --prompt-dir configs/system_prompts/ --users-per-prompt 20 --turns 5
+  python dataset_factory.py generate-edge-cases --count 200
+
+所有输出遵循 3.1 的 JSONL schema。
+manifest.json 记录每个文件的条数、ISL/OSL 分布统计、SHA256。
+```
+
+### 4.5 Dashboard（交互式 Web 应用）
+
+**核心变化：不是静态报告，而是一个可重复加载数据的分析工具。**
+
+```
+技术选型: 单文件 HTML（内嵌 JS），浏览器直开
+  • 无需后端服务
+  • 用 File API 加载本地 summary.jsonl
+  • 图表库: Chart.js（CDN 加载，轻量）或 Plotly.js
+  • 表格: 原生 HTML table + JS 排序/筛选
+
+功能:
+  1. 数据加载
+     • 拖拽/选择 summary.jsonl 文件
+     • 支持加载多个文件做跨 plan 对比
+     • 加载后自动解析所有维度（config/workload/concurrency）
+
+  2. 筛选面板
+     • Engine: [vllm] [tensorrt-llm]
+     • Config: 多选下拉（从数据自动提取）
+     • Workload: 多选下拉
+     • Concurrency: 范围滑块或多选
+     • Metric: 选择关注的指标（TTFT/ITL/Throughput/...）
+
+  3. 表格视图
+     • 每行 = 一个 test_id
+     • 列 = config 参数 + workload 参数 + 所有 metrics
+     • 点击列头排序
+     • 高亮最优值（同 workload 下吞吐最高/延迟最低）
+     • 支持 CSV 导出
+
+  4. 图表视图
+     • 折线图: 选定 metric 随 concurrency 变化（多 config 叠加对比）
+     • 柱状图: 不同 config 在同一 concurrency 下的 metric 对比
+     • 散点图: Throughput vs TTFT_p99（找最优 trade-off）
+     • 资源曲线: 加载 resource_timeseries_file → GPU util/mem/temp 时序图
+
+  5. 对比模式
+     • 选择 2 个 config → 并排对比所有 metric
+     • 差异百分比高亮（绿色=改善，红色=恶化）
+```
+
+---
+
+## 五、文件结构（最终版）
+
+```
+llm-bench/
+├── README.md
+├── requirements.txt              # aiperf, psutil, plotly, pyyaml
+│
+├── configs/
+│   ├── benchmark_plan.yaml       # 测试计划
+│   └── system_prompts/           # role-play system prompt 库
+│
+├── src/
+│   ├── orchestrator.py           # 主控：解析 plan → 循环执行 → 产出 summary
+│   ├── server_manager.py         # SSH 远程管理：启停服务/采样、健康检查、文件回传
+│   ├── gpu_sampler.py            # Server 侧独立运行：nvidia-smi + psutil → JSONL
+│   ├── dataset_factory.py        # 数据集生成：D1-D5
+│   ├── result_parser.py          # 解析 AIPerf artifacts → 标准化 metrics dict
+│   └── env_snapshot.py           # 采集 GPU/软件/网络环境信息
+│
+├── dashboard/
+│   └── index.html                # 交互式分析 Dashboard（单文件，浏览器直开）
+│
+├── data/
+│   └── datasets/                 # dataset_factory 输出
+│
+└── results/                      # orchestrator 输出
+    └── {plan}_{timestamp}/
+        ├── environment.yaml
+        ├── aiperf/               # AIPerf 原始 artifacts
+        ├── samples/              # GPU 时序采样 JSONL
+        └── summary.jsonl         # ← Dashboard 加载这个文件
+```
+
+---
+
+## 六、编码顺序（依赖关系驱动）
+
+```
+                    ┌──────────────────┐
+                    │ 0. 数据格式 schema │ ← 已在本文档 §3 锁定
+                    └────────┬─────────┘
+                             │
+              ┌──────────────┼──────────────┐
+              ▼              ▼              ▼
+     ┌────────────┐  ┌─────────────┐  ┌──────────────┐
+     │ 1. GPU     │  │ 2. Dataset  │  │ 3. Result    │
+     │ Sampler    │  │ Factory     │  │ Parser       │
+     │ (Server侧) │  │ (D1/D2/D4) │  │ (AIPerf→dict)│
+     └─────┬──────┘  └──────┬──────┘  └──────┬───────┘
+           │                │                 │
+           ▼                │                 │
+     ┌────────────┐         │                 │
+     │ 4. Server  │         │                 │
+     │ Manager    │◀────────┘                 │
+     │ (SSH 编排)  │                           │
+     └─────┬──────┘                           │
+           │                                  │
+           ▼                                  │
+     ┌────────────┐                           │
+     │ 5. Orchest │◀──────────────────────────┘
+     │ rator      │
+     │ (主控循环)  │
+     └─────┬──────┘
+           │ 产出 summary.jsonl
+           ▼
+     ┌────────────┐
+     │ 6. Dashbrd │
+     │ (HTML/JS)  │
+     └────────────┘
+```
+
+**Step 1: gpu_sampler.py** (~80 行)
+  - 零依赖可验证（scp 到任何有 GPU 的机器直接跑）
+  - 输出 JSONL 即 §3.2 格式
+
+**Step 2: dataset_factory.py** (~400 行)
+  - 生成 D1 (baseline) + D2 (length sweep) + D4 (roleplay prefix)
+  - D3 (log converter) 和 D5 (edge cases) 后补
+  - 输出 JSONL 即 §3.1 格式
+
+**Step 3: result_parser.py** (~150 行)
+  - 解析 AIPerf 的 `profile_export.jsonl` + 汇总 CSV
+  - 解析 gpu_sampler 的 JSONL → 计算 avg/max
+  - 合并为 §3.3 summary 格式的一行
+
+**Step 4: server_manager.py** (~200 行)
+  - SSH 启停 vLLM + gpu_sampler
+  - 健康检查 + 文件回传
+  - 本地模式（localhost）兼容
+
+**Step 5: orchestrator.py** (~250 行)
+  - 解析 YAML plan
+  - 驱动 server_manager + aiperf + result_parser 的循环
+  - 产出 summary.jsonl + environment.yaml
+
+**Step 6: dashboard/index.html** (~500 行 HTML/JS)
+  - 加载 summary.jsonl → 筛选/表格/图表
+  - 纯前端，单文件
+
+**总计约 1600 行代码。**
+
+---
+
+## 七、待确认（编码前最后一轮）
+
+| # | 问题 | 默认假设（如不回复按此执行） |
+|---|------|--------------------------|
+| 1 | Server SSH 免密登录是否已配好？ | 是，使用 `ssh user@host` 无需密码 |
+| 2 | vLLM 服务启动命令格式？ | `vllm serve <model> --port 8000 ...` |
+| 3 | Dashboard 图表库偏好？ | Chart.js（轻量 CDN）；如需更强交互用 Plotly.js |
+| 4 | 同时测试多少台 Server？ | 每次测一台，多台串行 |
+| 5 | Python 版本？ | 3.10+，不使用 3.9 以下特性 |

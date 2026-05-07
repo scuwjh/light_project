@@ -1,0 +1,131 @@
+# ============================================================
+# LLM Benchmark Plan
+# Edit this file to define your test matrix.
+# ============================================================
+
+meta:
+  name: "5090-flip-12b.fp8"
+  model: "Flip-12B"
+  tokenizer: "./models/fsft.f2k.chaiapi_pref_v1.3.1.e1.dpo.pref.s180.v1.3.1.e1.pk32_175.s12.8.r3.r32.e1"   # HuggingFace tokenizer name or local path
+  repeat: 3                           # runs per (config × workload × concurrency)
+  warmup_requests: 50
+  benchmark_duration: 180             # seconds per benchmark run
+  cooldown_seconds: 30                # seconds between runs (prevent thermal throttle)
+  seed: 42
+  outputs_sample_size: 200            # collect input/output pairs per test
+
+# ============================================================
+# Server configurations to sweep
+# ============================================================
+server_configs:
+  # --- vLLM configs ---
+  - id: "vllm-flip-12b-baseline"
+    engine: vllm
+    host: "localhost"                 # or "192.168.1.100" for remote
+    # user: "ubuntu"                  # SSH user (only for remote)
+    # ssh_key: "~/.ssh/id_rsa"       # SSH key (only for remote)
+    # ssh_port: 22                    # SSH port (only for remote)
+    server_venv: "/data/hubin/miniconda3/envs/bench-vllm"  # LOCAL: conda env path
+    gpu_ids: [1]                      # Physical GPU indices (nvidia-smi index).
+    #                                 # Single card: [0]  Four cards: [0,1,2,3]
+    #                                 # Sets CUDA_VISIBLE_DEVICES for the server process.
+    #                                 # gpu_sampler monitors exactly these same indices.
+    port: 8000
+    launch_cmd: |
+      vllm serve ./models/fsft.f2k.chaiapi_pref_v1.3.1.e1.dpo.pref.s180.v1.3.1.e1.pk32_175.s12.8.r3.r32.e1 \
+        --port 8000 \
+        --gpu-memory-utilization 0.80 \
+        --max-model-len 8192 \
+        --enable-chunked-prefill \
+        --enable-prefix-caching \
+        --max-num-seqs 72 \
+        --tensor-parallel-size 1 \
+        --quantization fp8 \
+        --dtype auto
+
+  - id: "vllm-flip-12b-highmem"
+    engine: vllm
+    host: "localhost"
+    server_venv: "/data/hubin/miniconda3/envs/bench-vllm"  # LOCAL: conda env path
+    gpu_ids: [1]
+    port: 8000
+    launch_cmd: |
+      vllm serve ./models/fsft.f2k.chaiapi_pref_v1.3.1.e1.dpo.pref.s180.v1.3.1.e1.pk32_175.s12.8.r3.r32.e1 \
+        --port 8000 \
+        --gpu-memory-utilization 0.95 \
+        --max-model-len 8192 \
+        --enable-chunked-prefill \
+        --enable-prefix-caching \
+        --max-num-seqs 72 \
+        --tensor-parallel-size 1 \
+        --quantization fp8 \
+        --dtype auto
+
+  - id: "vllm-flip-12b-no-prefix-cache"
+    engine: vllm
+    host: "localhost"
+    server_venv: "/data/hubin/miniconda3/envs/bench-vllm"  # LOCAL: conda env path
+    gpu_ids: [1]
+    port: 8000
+    launch_cmd: |
+      vllm serve ./models/fsft.f2k.chaiapi_pref_v1.3.1.e1.dpo.pref.s180.v1.3.1.e1.pk32_175.s12.8.r3.r32.e1 \
+        --port 8000 \
+        --gpu-memory-utilization 0.80 \
+        --max-model-len 8192 \
+        --enable-chunked-prefill \
+        --max-num-seqs 72 \
+        --tensor-parallel-size 1 \
+        --quantization fp8 \
+        --dtype auto
+
+  # --- TensorRT-LLM config via Docker (uncomment when ready) ---
+  # - id: "trtllm-awq"
+  #   engine: tensorrt-llm
+  #   host: "localhost"
+  #   port: 8001
+  #   docker_container_name: "bench-trtllm"   # used by stop_server to docker stop/rm
+  #   startup_timeout: 120
+  #   launch_cmd: |
+  #     docker run --rm --gpus all \
+  #       -v /engines:/engines \
+  #       -p 8001:8001 \
+  #       --name bench-trtllm \
+  #       nvcr.io/nvidia/trtllm:0.17.0 \
+  #       trtllm-serve /engines/roleplay-awq-tp1 \
+  #         --port 8001 \
+  #         --kv_cache_free_gpu_mem_fraction 0.85 \
+  #         --max_num_tokens 8192
+
+# ============================================================
+# Workloads
+# ============================================================
+workloads:
+  # W1: Concurrency sweep with fixed-length synthetic data
+  - id: "concurrency-sweep"
+    dataset: "data/datasets/pk.dpo.n5.fsft.24b.6k.nischay.s50w_175.120w_pk175.2603.v1.5.s1m.r1.wsft.3.e1.jsonl"
+    concurrency: [1, 4, 8, 16, 32, 64, 128]
+    streaming: true
+    endpoint_type: chat
+    stop: ["<|im_end|>", "<|eot_id|>"]
+
+  # W2: ISL/OSL length sweep at fixed concurrency
+  - id: "length-sweep"
+    dataset: "data/datasets/d2_length_sweep.jsonl"
+    concurrency: [16, 32]
+    streaming: true
+    endpoint_type: chat
+
+  # W3: Role-play prefix caching test
+  - id: "roleplay-prefix"
+    dataset: "data/datasets/d4_roleplay_prefix.jsonl"
+    concurrency: [16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  # W4: Production log replay (uncomment after log converter is ready)
+  # - id: "production-replay"
+  #   dataset: "data/datasets/d3_production_replay.jsonl"
+  #   concurrency: [32]
+  #   fixed_schedule: true
+  #   streaming: true
+  #   endpoint_type: chat

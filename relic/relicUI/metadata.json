@@ -1,0 +1,7 @@
+{
+  "name": "RelicTalk - 文物灵动",
+  "description": "让文物活起来：通过AI Agent实现文物识别、角色化对话及多文物群聊互动，探索历史的深度关联。",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

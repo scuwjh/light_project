@@ -1,0 +1,19 @@
+.content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.info h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-family: 'Noto Serif SC', serif;
+  color: var(--heritage-ink);
+}
+
+.reason {
+  margin: 0;
+  color: var(--heritage-ink-muted);
+  font-size: 14px;
+  font-style: italic;
+}

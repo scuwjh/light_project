@@ -1,0 +1,64 @@
+# Embedding Server Benchmark Configuration
+#
+# Usage:
+#   poetry run python scripts/bench_embedding_server.py --config scripts/bench_embedding_config.example.yaml
+#
+# Notes:
+#   - Groups with identical vllm_command will reuse the same server (no restart)
+#   - dimensions: only works with Matryoshka-trained models (e.g. Qwen3-Embedding)
+#   - Per-group fields override defaults when specified
+
+defaults:
+  concurrency: [5, 10, 30, 50]     # concurrency levels to test
+  duration: 30                       # seconds per concurrency level
+  warmup_requests: 5                 # warmup requests (excluded from stats)
+  startup_timeout: 300               # max seconds to wait for vLLM to start
+  data_file: scripts/bench_embedding_queries.jsonl
+  output_file: outputs/bench_embedding_results.jsonl
+
+groups:
+  # --- Group 1: Qwen3-Embedding-4B with different dimensions ---
+  - name: "Qwen3-4B-dim512"
+    vllm_command: &qwen3_cmd >-
+      vllm serve /data3/public/models/Qwen3-Embedding-4B
+      --runner pooling
+      --host 0.0.0.0 --port 8991
+      --trust-remote-code
+      --gpu-memory-utilization 0.92
+      --max-model-len 8192
+    url: http://localhost:8991/v1/embeddings
+    model: Qwen3-Embedding-4B
+    dimensions: 512
+    cuda_visible_devices: "0"                        # 指定使用第 0 张 GPU
+    vllm_path: /data/shi/miniconda3/bin/vllm         # vllm 可执行文件路径
+
+  - name: "Qwen3-4B-dim1024"
+    vllm_command: *qwen3_cmd          # reuse server, no restart
+    url: http://localhost:8991/v1/embeddings
+    model: Qwen3-Embedding-4B
+    dimensions: 1024
+    cuda_visible_devices: "0"
+    vllm_path: /data/shi/miniconda3/bin/vllm
+
+  - name: "Qwen3-4B-dim2048"
+    vllm_command: *qwen3_cmd
+    url: http://localhost:8991/v1/embeddings
+    model: Qwen3-Embedding-4B
+    dimensions: 2048
+    cuda_visible_devices: "0"
+    vllm_path: /data/shi/miniconda3/bin/vllm
+
+  # --- Group 2: BGE-M3 (default dimensions) ---
+  # Uncomment to add another model:
+  #
+  # - name: "BGE-M3-default"
+  #   vllm_command: >-
+  #     CUDA_VISIBLE_DEVICES=1
+  #     vllm serve /data3/public/models/bge-m3
+  #     --runner pooling
+  #     --host 0.0.0.0 --port 8991
+  #     --trust-remote-code
+  #   url: http://localhost:8991/v1/embeddings
+  #   model: bge-m3
+  #   concurrency: [5, 10, 20]       # override default concurrency
+  #   duration: 60                     # override default duration

@@ -1,0 +1,114 @@
+# ============================================================
+# LLM Benchmark Plan
+# 对应 vllm/benchmark 命令：
+#   python run_benchmark.py run --port 8003 --cuda-devices 1 --model-idx 1
+#     --gpu-idxs 1,2,3 --dataset-idxs 2,3,4 --concurrency-idxs 1,2,3,4
+#     --quant-idxs 1 --server-idxs 3 --monitor-resources
+#     --experiment-name Qwen3-8B__vllm-0.18.1__3090__time-window-dim
+# ============================================================
+
+meta:
+  name: "Qwen3-8B__vllm-0.18.1__3090__time-window-dim"
+  model: "Qwen3-8B"
+  tokenizer: "/data/public/models/Qwen3-8B"
+  repeat: 1                    # vllm/benchmark 不重复，设为 1
+  warmup_requests: 10          # 对应 num_warmups: 10
+  benchmark_duration: 180      # 时间窗口模式，固定 180s
+  cooldown_seconds: 30
+  seed: 42
+  outputs_sample_size: 0
+
+# ============================================================
+# Server configurations (gpu-idxs 1,2,3 → gpu_memory_utilization 0.80/0.85/0.90)
+# 无量化(quant-idxs 1)，enable_prefix_caching=True，enable_chunked_prefill=True (server-idxs 3)
+# max_num_seqs 统一设为 256
+# ============================================================
+server_configs:
+  - id: "3090-gmu0.80"
+    engine: vllm
+    host: "localhost"
+    server_venv: "/data/wangjiahao/miniconda3/envs/vllm-bench"
+    gpu_ids: [1]
+    port: 8003
+    launch_cmd: |
+      vllm serve /data/public/models/Qwen3-8B \
+        --port 8003 \
+        --gpu-memory-utilization 0.80 \
+        --max-model-len 8192 \
+        --max-num-batched-tokens 16384 \
+        --block-size 16 \
+        --enable-prefix-caching \
+        --enable-chunked-prefill \
+        --max-num-seqs 256 \
+        --tensor-parallel-size 1 \
+        --kv-cache-dtype auto \
+        --dtype auto \
+        --disable-log-stats
+
+  - id: "3090-gmu0.85"
+    engine: vllm
+    host: "localhost"
+    server_venv: "/data/wangjiahao/miniconda3/envs/vllm-bench"
+    gpu_ids: [1]
+    port: 8003
+    launch_cmd: |
+      vllm serve /data/public/models/Qwen3-8B \
+        --port 8003 \
+        --gpu-memory-utilization 0.85 \
+        --max-model-len 8192 \
+        --max-num-batched-tokens 16384 \
+        --block-size 16 \
+        --enable-prefix-caching \
+        --enable-chunked-prefill \
+        --max-num-seqs 256 \
+        --tensor-parallel-size 1 \
+        --kv-cache-dtype auto \
+        --dtype auto \
+        --disable-log-stats
+
+  - id: "3090-gmu0.90"
+    engine: vllm
+    host: "localhost"
+    server_venv: "/data/wangjiahao/miniconda3/envs/vllm-bench"
+    gpu_ids: [1]
+    port: 8003
+    launch_cmd: |
+      vllm serve /data/public/models/Qwen3-8B \
+        --port 8003 \
+        --gpu-memory-utilization 0.90 \
+        --max-model-len 8192 \
+        --max-num-batched-tokens 16384 \
+        --block-size 16 \
+        --enable-prefix-caching \
+        --enable-chunked-prefill \
+        --max-num-seqs 256 \
+        --tensor-parallel-size 1 \
+        --kv-cache-dtype auto \
+        --dtype auto \
+        --disable-log-stats
+
+# ============================================================
+# Workloads (dataset-idxs 2,3,4 → short/medium/long)
+# concurrency-idxs 1,2,3,4 → [32, 64, 128, 256]
+# ============================================================
+workloads:
+  - id: "short"               # random_input_len=256, random_output_len=64
+    synthetic_isl: 256
+    synthetic_osl: 64
+    concurrency: [32, 64, 128, 256]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "medium"              # random_input_len=512, random_output_len=128
+    synthetic_isl: 512
+    synthetic_osl: 128
+    concurrency: [32, 64, 128, 256]
+    streaming: true
+    endpoint_type: chat
+
+  - id: "long"                # random_input_len=1024, random_output_len=256
+    synthetic_isl: 1024
+    synthetic_osl: 256
+    concurrency: [32, 64, 128, 256]
+    streaming: true
+    endpoint_type: chat

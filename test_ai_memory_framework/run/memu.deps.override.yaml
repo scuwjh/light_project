@@ -1,0 +1,10 @@
+services:
+  postgres:
+    ports: !override
+      - "${MEMU_POSTGRES_PORT:-18432}:5432"
+  temporal:
+    ports: !override
+      - "${MEMU_TEMPORAL_PORT:-17233}:7233"
+  temporal-ui:
+    ports: !override
+      - "${MEMU_TEMPORAL_UI_PORT:-18088}:8080"

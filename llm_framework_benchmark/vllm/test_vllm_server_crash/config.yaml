@@ -1,0 +1,36 @@
+# vLLM Server Crash Test Configuration
+
+# Server Configuration
+server:
+  model: "Qwen/Qwen2.5-1.5B-Instruct"
+  host: "0.0.0.0"
+  port: 8000
+  # Additional vLLM server args
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.9
+  max_model_len: 4096
+
+# Stress Test Configuration
+stress_test:
+  # Number of concurrent requests
+  concurrency: 50
+  # Input token length
+  input_len: 256
+  # Output token length
+  output_len: 512
+  # Request timeout in seconds
+  request_timeout: 300
+  # Run duration in seconds (0 = infinite)
+  duration: 0
+
+# Metrics Configuration
+metrics:
+  # Metrics endpoint URL (relative to server)
+  endpoint: "/metrics"
+  # Poll interval in seconds
+  poll_interval: 0.5
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_file: "logs/vllm_crash_test.log"

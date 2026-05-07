@@ -1,0 +1,5 @@
+.git
+.gitmodules
+**/.git
+__pycache__
+*.pyc

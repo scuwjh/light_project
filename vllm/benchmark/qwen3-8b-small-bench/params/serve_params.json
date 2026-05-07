@@ -1,0 +1,20 @@
+[
+  {
+    "enable_prefix_caching": false,
+    "enable_chunked_prefill": false,
+    "max_num_seqs": 64,
+    "enforce_eager": true
+  },
+  {
+    "enable_prefix_caching": true,
+    "enable_chunked_prefill": false,
+    "max_num_seqs": 64,
+    "enforce_eager": true
+  },
+  {
+    "enable_prefix_caching": true,
+    "enable_chunked_prefill": true,
+    "max_num_seqs": 128,
+    "enforce_eager": true
+  }
+]

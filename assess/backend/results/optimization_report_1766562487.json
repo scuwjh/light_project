@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "timestamp": 1766562487,
+    "total_combinations": 3,
+    "test_set_size": 8277,
+    "fewshot_set_size": 3259,
+    "dry_run": true,
+    "primary_metric": "kappa"
+  },
+  "results": [
+    {
+      "config": {
+        "judger_id": "22b2605c-0f78-4262-8587-751b9b40cbb3",
+        "judger_name": "gemini-3-flash-preview",
+        "model": "gemini-3-flash-preview",
+        "temperature": 0.3,
+        "fewshot_k": 0,
+        "fewshot_strategy": "balanced"
+      },
+      "metrics": {
+        "accuracy": 0.3284,
+        "kappa": -0.0002,
+        "f1_macro": 0.288,
+        "f1_per_class": {
+          "M": 0.0954,
+          "N": 0.408,
+          "P": 0.3605
+        },
+        "confusion_matrix": [
+          [
+            157,
+            137,
+            132
+          ],
+          [
+            1516,
+            1460,
+            1433
+          ],
+          [
+            1191,
+            1150,
+            1101
+          ]
+        ],
+        "valid_predictions": 8277,
+        "total_predictions": 8277
+      },
+      "errors": null
+    },
+    {
+      "config": {
+        "judger_id": "08d00ec2-5bc9-4a2d-9689-2bd55cf277b2",
+        "judger_name": "qwq-32b",
+        "model": "qwq-32b",
+        "temperature": 0.3,
+        "fewshot_k": 0,
+        "fewshot_strategy": "random"
+      },
+      "metrics": {
+        "accuracy": 0.3286,
+        "kappa": -0.0102,
+        "f1_macro": 0.2847,
+        "f1_per_class": {
+          "M": 0.0866,
+          "N": 0.4056,
+          "P": 0.3619
+        },
+        "confusion_matrix": [
+          [
+            136,
+            149,
+            141
+          ],
+          [
+            1430,
+            1456,
+            1523
+          ],
+          [
+            1149,
+            1165,
+            1128
+          ]
+        ],
+        "valid_predictions": 8277,
+        "total_predictions": 8277
+      },
+      "errors": null
+    },
+    {
+      "config": {
+        "judger_id": "69ef9bb5-90c3-43d1-841a-23cf1419a133",
+        "judger_name": "qwen-plus",
+        "model": "qwen-plus",
+        "temperature": 0.3,
+        "fewshot_k": 0,
+        "fewshot_strategy": "random"
+      },
+      "metrics": {
+        "accuracy": 0.3341,
+        "kappa": 0.0012,
+        "f1_macro": 0.2897,
+        "f1_per_class": {
+          "M": 0.0862,
+          "N": 0.4133,
+          "P": 0.3697
+        },
+        "confusion_matrix": [
+          [
+            137,
+            124,
+            165
+          ],
+          [
+            1460,
+            1476,
+            1473
+          ],
+          [
+            1156,
+            1134,
+            1152
+          ]
+        ],
+        "valid_predictions": 8277,
+        "total_predictions": 8277
+      },
+      "errors": null
+    }
+  ]
+}

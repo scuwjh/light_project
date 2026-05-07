@@ -1,0 +1,12 @@
+name: light-memory
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: light-memory-qdrant
+    ports:
+      - "16335:6333"
+      - "16336:6334"
+    volumes:
+      - ./data/qdrant:/qdrant/storage
+    restart: unless-stopped

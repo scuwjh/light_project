@@ -1,0 +1,212 @@
+{
+  "metadata": {
+    "timestamp": 1766562858,
+    "total_combinations": 5,
+    "test_set_size": 10946,
+    "fewshot_set_size": 590,
+    "dry_run": true,
+    "primary_metric": "kappa"
+  },
+  "results": [
+    {
+      "config": {
+        "judger_id": "a5b52c07-cd37-4598-9f30-c871910fa031",
+        "judger_name": "deepseek-v3-fast",
+        "model": "deepseek-v3-fast",
+        "temperature": 0.7,
+        "fewshot_k": 0,
+        "fewshot_strategy": "random"
+      },
+      "metrics": {
+        "accuracy": 0.3319,
+        "kappa": 0.0025,
+        "f1_macro": 0.2876,
+        "f1_per_class": {
+          "M": 0.0803,
+          "N": 0.4187,
+          "P": 0.3639
+        },
+        "confusion_matrix": [
+          [
+            173,
+            180,
+            210
+          ],
+          [
+            2004,
+            1993,
+            1870
+          ],
+          [
+            1568,
+            1481,
+            1467
+          ]
+        ],
+        "valid_predictions": 10946,
+        "total_predictions": 10946
+      },
+      "errors": null
+    },
+    {
+      "config": {
+        "judger_id": "0e17c7d9-a228-4030-9db8-28a626d22f4b",
+        "judger_name": "baidu/ernie-4.5-300b-a47b",
+        "model": "baidu/ernie-4.5-300b-a47b",
+        "temperature": 0.7,
+        "fewshot_k": 0,
+        "fewshot_strategy": "random"
+      },
+      "metrics": {
+        "accuracy": 0.3419,
+        "kappa": 0.0081,
+        "f1_macro": 0.2956,
+        "f1_per_class": {
+          "M": 0.0887,
+          "N": 0.4216,
+          "P": 0.3764
+        },
+        "confusion_matrix": [
+          [
+            183,
+            175,
+            205
+          ],
+          [
+            1903,
+            2012,
+            1952
+          ],
+          [
+            1478,
+            1491,
+            1547
+          ]
+        ],
+        "valid_predictions": 10946,
+        "total_predictions": 10946
+      },
+      "errors": null
+    },
+    {
+      "config": {
+        "judger_id": "0753a2e4-47b1-4578-9d96-1c4c5024bf77",
+        "judger_name": "doubao-seed-1-6-250615",
+        "model": "doubao-seed-1-6-250615",
+        "temperature": 0.3,
+        "fewshot_k": 0,
+        "fewshot_strategy": "balanced"
+      },
+      "metrics": {
+        "accuracy": 0.3338,
+        "kappa": 0.0017,
+        "f1_macro": 0.2898,
+        "f1_per_class": {
+          "M": 0.0863,
+          "N": 0.4062,
+          "P": 0.377
+        },
+        "confusion_matrix": [
+          [
+            181,
+            175,
+            207
+          ],
+          [
+            1957,
+            1912,
+            1998
+          ],
+          [
+            1495,
+            1460,
+            1561
+          ]
+        ],
+        "valid_predictions": 10946,
+        "total_predictions": 10946
+      },
+      "errors": null
+    },
+    {
+      "config": {
+        "judger_id": "c7203b9c-c9db-4be3-9f38-1d6adb83dca0",
+        "judger_name": "mistralai/ministral-14b-2512",
+        "model": "mistralai/ministral-14b-2512",
+        "temperature": 0.3,
+        "fewshot_k": 4,
+        "fewshot_strategy": "balanced"
+      },
+      "metrics": {
+        "accuracy": 0.3328,
+        "kappa": -0.0022,
+        "f1_macro": 0.2882,
+        "f1_per_class": {
+          "M": 0.0877,
+          "N": 0.4193,
+          "P": 0.3576
+        },
+        "confusion_matrix": [
+          [
+            184,
+            191,
+            188
+          ],
+          [
+            1881,
+            2003,
+            1983
+          ],
+          [
+            1568,
+            1492,
+            1456
+          ]
+        ],
+        "valid_predictions": 10946,
+        "total_predictions": 10946
+      },
+      "errors": null
+    },
+    {
+      "config": {
+        "judger_id": "30e1b92e-563d-4618-8b17-10047a3a1b4a",
+        "judger_name": "doubao-seed-1-6-thinking-250715",
+        "model": "doubao-seed-1-6-thinking-250715",
+        "temperature": 0.3,
+        "fewshot_k": 8,
+        "fewshot_strategy": "balanced"
+      },
+      "metrics": {
+        "accuracy": 0.3374,
+        "kappa": 0.0091,
+        "f1_macro": 0.2943,
+        "f1_per_class": {
+          "M": 0.0933,
+          "N": 0.4153,
+          "P": 0.3744
+        },
+        "confusion_matrix": [
+          [
+            199,
+            192,
+            172
+          ],
+          [
+            1968,
+            1970,
+            1929
+          ],
+          [
+            1534,
+            1458,
+            1524
+          ]
+        ],
+        "valid_predictions": 10946,
+        "total_predictions": 10946
+      },
+      "errors": null
+    }
+  ]
+}

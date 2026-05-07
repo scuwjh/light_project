@@ -1,0 +1,97 @@
+pgvectorhnsw:
+  - db_label: pg-label-filter-50k
+    task_label: pgvectorhnsw-label-filter-base-load
+    user_name: postgres
+    password: pgvector 
+    host: localhost
+    port: 6801
+    db_name: vectordb
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    k: 5
+    m: 16 
+    ef_construction: 200
+    ef_search: 200
+    label_percentage: 0.01         # ← 关键参数
+    load: true
+    drop_old: true
+
+  # 配置2：label_percentage = 0.01（1% 过滤强度）
+  - db_label: pg-label-filter-50k
+    task_label: pgvectorhnsw-label-filter-1percent
+    user_name: postgres
+    password: pgvector 
+    host: localhost
+    port: 6801
+    db_name: vectordb
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    k: 5
+    m: 16 
+    ef_construction: 200
+    ef_search: 200
+    label_percentage: 0.01         # ← 关键参数
+    load: true
+    drop_old: true
+    search_serial: true 
+    search_concurrent: true
+
+  - db_label: pg-label-filter-50k
+    task_label: pgvectorhnsw-label-filter-10percent
+    user_name: postgres
+    password: pgvector 
+    host: localhost
+    port: 6801
+    db_name: vectordb
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    k: 5
+    m: 16
+    ef_construction: 200 
+    ef_search: 200 
+    label_percentage: 0.1         # ← 关键参数
+    load: true
+    drop_old: true
+    search_serial: true
+    search_concurrent: true
+
+  - db_label: pg-label-filter-50k
+    task_label: pgvectorhnsw-label-filter-20percent
+    user_name: postgres
+    password: pgvector 
+    host: localhost
+    port: 6801
+    db_name: vectordb
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    k: 5
+    m: 16 
+    ef_construction: 200
+    ef_search: 200
+    #custom_case:
+    label_percentage: 0.2         # ← 关键参数
+    load: true
+    drop_old: true
+    search_serial: true
+    search_concurrent: true
+
+
+  - db_label: pg-label-filter-50k
+    task_label: pgvectorhnsw-label-filter-50percent
+    user_name: postgres
+    password: pgvector 
+    host: localhost
+    port: 6801
+    db_name: vectordb
+    case_type: LabelFilterPerformanceCase
+    dataset_with_size_type: "Small OpenAI (1536dim, 50K)"
+    k: 5
+    m: 16 
+    ef_construction: 200
+    ef_search: 200
+    #custom_case:
+    label_percentage: 0.5         # ← 关键参数
+    load: true
+    drop_old: true
+    search_serial: true
+    search_concurrent: true

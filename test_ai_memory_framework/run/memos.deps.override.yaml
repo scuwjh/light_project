@@ -1,0 +1,36 @@
+name: memos-local
+
+services:
+  neo4j:
+    image: neo4j:5.26.4
+    container_name: memos-neo4j
+    environment:
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: "yes"
+      NEO4J_AUTH: "${MEMOS_NEO4J_USER:-neo4j}/${MEMOS_NEO4J_PASSWORD:-memosgraph}"
+    ports:
+      - "${MEMOS_NEO4J_HTTP_PORT:-17474}:7474"
+      - "${MEMOS_NEO4J_BOLT_PORT:-17687}:7687"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:7474"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    volumes:
+      - memos_neo4j_data:/data
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.3
+    container_name: memos-qdrant
+    ports:
+      - "${MEMOS_QDRANT_PORT:-16333}:6333"
+      - "${MEMOS_QDRANT_GRPC_PORT:-16334}:6334"
+    environment:
+      QDRANT__SERVICE__GRPC_PORT: 6334
+      QDRANT__SERVICE__HTTP_PORT: 6333
+    volumes:
+      - memos_qdrant_data:/qdrant/storage
+
+volumes:
+  memos_neo4j_data:
+  memos_qdrant_data:

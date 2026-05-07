@@ -1,0 +1,279 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  padding: 16px;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+.uploadBtn {
+  width: 100%;
+  height: 44px;
+  background: var(--heritage-red) !important;
+  border-color: var(--heritage-red) !important;
+  border-radius: 10px !important;
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(139, 28, 28, 0.25);
+  transition: all 0.2s ease;
+}
+
+.uploadBtn:hover {
+  background: var(--heritage-red-light) !important;
+  border-color: var(--heritage-red-light) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(139, 28, 28, 0.3);
+}
+
+.search {
+  margin-top: 12px;
+}
+
+/* 已识别文物区域 */
+.relicSection {
+  border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+  background: rgba(197, 160, 89, 0.05);
+  overflow: hidden;
+}
+
+.relicSection.expanded {
+  max-height: 250px;
+}
+
+.relicHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--heritage-ink-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.relicHeader:hover {
+  background: rgba(197, 160, 89, 0.1);
+}
+
+.relicHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.collapseIcon {
+  transition: transform 0.3s ease;
+}
+
+.collapseIcon.rotated {
+  transform: rotate(180deg);
+}
+
+.relicList {
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 0 16px 12px;
+}
+
+.relicItem {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.relicItem:hover {
+  background: rgba(197, 160, 89, 0.1);
+}
+
+.relicAvatar {
+  margin: 0 8px;
+}
+
+.relicName {
+  flex: 1;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.relicRemove {
+  color: var(--heritage-ink-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.relicItem:hover .relicRemove {
+  opacity: 1;
+}
+
+.relicRemove:hover {
+  color: var(--heritage-red);
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+}
+
+.guideText {
+  color: var(--heritage-ink-muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.item:hover {
+  background: rgba(197, 160, 89, 0.08);
+}
+
+.item.active {
+  background: rgba(139, 28, 28, 0.08);
+  border-left: 3px solid var(--heritage-red);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-right: 12px;
+  border: 2px solid rgba(197, 160, 89, 0.3);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summary {
+  font-size: 12px;
+  color: var(--heritage-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.time {
+  font-size: 12px;
+  color: var(--heritage-ink-muted);
+}
+
+.delete {
+  color: var(--heritage-ink-muted);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.item:hover .delete {
+  opacity: 1;
+}
+
+.delete:hover {
+  color: var(--heritage-red);
+}
+
+/* 上传弹窗样式 */
+.uploadModalContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.uploadIconWrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(197, 160, 89, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.uploadIcon {
+  font-size: 36px;
+  color: var(--heritage-gold);
+}
+
+.uploadTitle {
+  font-size: 20px;
+  font-weight: bold;
+  font-family: 'Noto Serif SC', serif;
+  color: var(--heritage-ink);
+  margin: 0 0 8px 0;
+}
+
+.uploadSubtitle {
+  font-size: 14px;
+  color: var(--heritage-ink-muted);
+  margin: 0 0 24px 0;
+  text-align: center;
+}
+
+.uploadDragger {
+  width: 100%;
+  height: 150px !important;
+  background: rgba(197, 160, 89, 0.05) !important;
+  border: 2px dashed rgba(197, 160, 89, 0.3) !important;
+  border-radius: 16px !important;
+}
+
+.uploadDragger:hover {
+  border-color: var(--heritage-gold) !important;
+  background: rgba(197, 160, 89, 0.08) !important;
+}
+
+.uploadDraggerContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.uploadDraggerIcon {
+  font-size: 32px;
+  color: var(--heritage-gold);
+}
+
+.uploadLoading {
+  padding: 40px 0;
+}

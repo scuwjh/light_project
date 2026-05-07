@@ -1,0 +1,32 @@
+[
+  {
+    "num_prompts": 500,
+    "num_warmups": 10,
+    "burstiness": 1.0,
+    "_benchmark_name": "sharegpt_单并发-64",
+    "dataset_name": "sharegpt",
+    "max_concurrency": 64,
+    "request_rate": "inf",
+    "dataset_path": "/data/wangjiahao/wjh_project/vllm/benchmark/datasets/ShareGPT_V3_unfiltered_cleaned_split.json"
+  },
+  {
+    "num_prompts": 500,
+    "num_warmups": 10,
+    "burstiness": 1.0,
+    "_benchmark_name": "sharegpt_单并发-128",
+    "dataset_name": "sharegpt",
+    "max_concurrency": 128,
+    "request_rate": "inf",
+    "dataset_path": "/data/wangjiahao/wjh_project/vllm/benchmark/datasets/ShareGPT_V3_unfiltered_cleaned_split.json"
+  },
+  {
+    "num_prompts": 500,
+    "num_warmups": 10,
+    "burstiness": 1.0,
+    "_benchmark_name": "sharegpt_单并发-256",
+    "dataset_name": "sharegpt",
+    "max_concurrency": 256,
+    "request_rate": "inf",
+    "dataset_path": "/data/wangjiahao/wjh_project/vllm/benchmark/datasets/ShareGPT_V3_unfiltered_cleaned_split.json"
+  }
+]

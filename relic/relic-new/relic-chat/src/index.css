@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Heritage Color Palette */
+  --heritage-red: #8B1C1C;
+  --heritage-red-light: #A83232;
+  --heritage-red-dark: #6B1515;
+  --heritage-gold: #C5A059;
+  --heritage-gold-light: #D4B06A;
+  --heritage-gold-dark: #A88A45;
+  --heritage-paper: #F5F2ED;
+  --heritage-paper-dark: #E8E4DB;
+  --heritage-ink: #1A1A1A;
+  --heritage-ink-light: #333333;
+  --heritage-ink-muted: #666666;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+  --shadow-red: 0 4px 14px rgba(139, 28, 28, 0.25);
+  --shadow-gold: 0 4px 14px rgba(197, 160, 89, 0.25);
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--heritage-paper);
+  color: var(--heritage-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Serif font for headings and relic names */
+.serif {
+  font-family: 'Noto Serif SC', serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 28, 28, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 28, 28, 0.35);
+}
+
+/* Global link styles */
+a {
+  color: var(--heritage-red);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--heritage-red-light);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(197, 160, 89, 0.3);
+  color: var(--heritage-ink);
+}

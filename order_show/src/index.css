@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased transition-colors duration-200
+    dark:bg-slate-950 dark:text-gray-50;
+  }
+
+  /* 扁平化设计系统的通用样式 */
+  .btn-primary {
+    @apply bg-primary text-white rounded-md h-14 font-medium
+           transition-all duration-200 hover:bg-primary-dark hover:scale-105
+           shadow-none
+           dark:bg-blue-600 dark:hover:bg-blue-500;
+  }
+
+  .btn-secondary {
+    @apply bg-muted text-foreground rounded-md h-14 font-medium
+           transition-all duration-200 hover:bg-gray-200 hover:scale-105
+           shadow-none
+           dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700;
+  }
+
+  .dark .text-foreground {
+    color: #e5e7eb;
+  }
+
+  .dark .bg-foreground {
+    background-color: #0f172a;
+  }
+
+  .btn-outline {
+    @apply border-4 border-primary text-primary bg-transparent rounded-md h-14 font-semibold
+           transition-all duration-200 hover:bg-primary hover:text-white
+           shadow-none
+           dark:border-blue-400 dark:text-blue-100 dark:hover:bg-blue-500/20 dark:hover:text-blue-50;
+  }
+
+  .card {
+    @apply bg-white rounded-lg p-6 shadow-none border border-gray-100
+           transition-all duration-200 hover:scale-[1.02]
+           dark:bg-slate-900 dark:border-slate-800 dark:hover:scale-[1.01];
+  }
+
+  .card-muted {
+    @apply bg-muted rounded-lg p-6 shadow-none
+           transition-all duration-200 hover:bg-gray-200
+           dark:bg-slate-900 dark:border dark:border-slate-800 dark:hover:bg-slate-800;
+  }
+
+  .input-normal {
+    @apply bg-muted text-foreground rounded-md border-0
+           focus:bg-white focus:border-2 focus:border-primary
+           focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-white
+           transition-all duration-200
+           dark:bg-slate-900 dark:text-gray-100 dark:focus:bg-slate-900 dark:focus:border-blue-400
+           dark:focus:ring-blue-500 dark:focus:ring-offset-slate-950;
+  }
+
+  .section-alt {
+    @apply bg-muted dark:bg-slate-900;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted dark:bg-slate-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 rounded-full dark:bg-slate-600;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500 dark:bg-slate-500;
+  }
+}

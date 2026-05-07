@@ -1,0 +1,46 @@
+# ============================================================
+# LLM Benchmark — Prefix Cache ON vs OFF Comparison
+# Server : 192.168.12.220  GPU2
+# Model  : Qwen3-0.6B
+# Prefix caching : DISABLED
+# Dataset: prefix_len=256, suffix_len=128, repetition=50, num_prompts=500
+# Concurrency: [1, 2, 4, 8, 32, 64, 128]
+# ============================================================
+
+meta:
+  name: "220_qwen3-0.6b_prefix-cache-off"
+  model: "Qwen3-0.6B"
+  tokenizer: "/data/public/models/Qwen3-0.6B"
+  repeat: 1
+  warmup_requests: 20
+  benchmark_duration: 60
+  cooldown_seconds: 15
+  seed: 42
+  outputs_sample_size: 0
+
+server_configs:
+  - id: "vllm-qwen3-0.6b-220-gpu2-cache-off"
+    engine: vllm
+    host: "192.168.12.220"
+    user: "wangjiahao"
+    ssh_key: "~/.ssh/id_rsa"
+    ssh_port: 22
+    server_venv: "/data/wangjiahao/miniconda3/envs/vllm-bench"
+    gpu_ids: [2]
+    port: 8002
+    launch_cmd: |
+      vllm serve /data/wangjiahao/wjh_project/vllm/benchmark/models/Qwen3-0.6B \
+        --port 8002 \
+        --gpu-memory-utilization 0.90 \
+        --max-model-len 4096 \
+        --enable-chunked-prefill \
+        --max-num-seqs 256 \
+        --tensor-parallel-size 1 \
+        --dtype auto \
+
+workloads:
+  - id: "plen256-slen128-rep50"
+    dataset: "datasets/prefix_rep/plen256_slen128_rep50.jsonl"
+    concurrency: [1, 2, 4, 8, 32, 64, 128]
+    streaming: true
+    endpoint_type: chat

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test - Via Proxy Only</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background: #d4edda; }
+        .error { background: #f8d7da; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        pre { background: #f5f5f5; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>API Connection Test (Proxy Only)</h1>
+
+    <h2>Server Info:</h2>
+    <div>Current Page URL: <span id="currentUrl"></span></div>
+    <div>Backend: Port 8900 (via Vite proxy on port 3008)</div>
+
+    <h2>Tests:</h2>
+    <button onclick="testTasks()">Test GET /api/v1/tasks/</button>
+    <button onclick="clearResults()">Clear Results</button>
+
+    <div id="results"></div>
+
+    <script>
+        document.getElementById('currentUrl').textContent = window.location.href;
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+
+        async function testTasks() {
+            const div = document.getElementById('results');
+            div.innerHTML += `<div class="test">Testing /api/v1/tasks/ ...</div>`;
+
+            try {
+                console.log('Making request to /api/v1/tasks/');
+                const response = await fetch('/api/v1/tasks/');
+                console.log('Response status:', response.status);
+
+                const data = await response.json();
+                console.log('Response data:', data);
+
+                div.innerHTML += `<div class="test success">
+                    ✓ Success! Status: ${response.status}<br>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                </div>`;
+            } catch (error) {
+                console.error('Error:', error);
+                div.innerHTML += `<div class="test error">
+                    ✗ Error: ${error.message}<br>
+                    Check browser console for details
+                </div>`;
+            }
+        }
+
+        // Auto test on load
+        window.onload = () => {
+            console.log('Page loaded. Ready to test.');
+            setTimeout(testTasks, 500);
+        };
+    </script>
+</body>
+</html>

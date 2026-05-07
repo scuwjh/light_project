@@ -1,0 +1,115 @@
+# ============================================================
+# LLM Benchmark Plan
+# Edit this file to define your test matrix.
+# ============================================================
+
+meta:
+  name: "vllm-roleplay-tuning"
+  model: "your-roleplay-model"
+  tokenizer: "your-model-tokenizer"   # HuggingFace tokenizer name or local path
+  repeat: 3                           # runs per (config × workload × concurrency)
+  warmup_requests: 50
+  benchmark_duration: 180             # seconds per benchmark run
+  cooldown_seconds: 30                # seconds between runs (prevent thermal throttle)
+  seed: 42
+
+# ============================================================
+# Server configurations to sweep
+# ============================================================
+server_configs:
+  # --- vLLM configs ---
+  - id: "vllm-awq-baseline"
+    engine: vllm
+    host: "localhost"                 # or "192.168.1.100" for remote
+    # user: "ubuntu"                  # SSH user (only for remote)
+    # ssh_key: "~/.ssh/id_rsa"       # SSH key (only for remote)
+    port: 8000
+    model_name: "your-roleplay-model"
+    launch_cmd: |
+      vllm serve /models/roleplay-model-awq \
+        --port 8000 \
+        --quantization awq \
+        --gpu-memory-utilization 0.90 \
+        --max-model-len 8192 \
+        --enable-chunked-prefill \
+        --enable-prefix-caching \
+        --max-num-seqs 64 \
+        --tensor-parallel-size 1 \
+        --dtype auto
+
+  - id: "vllm-awq-highmem"
+    engine: vllm
+    host: "localhost"
+    port: 8000
+    model_name: "your-roleplay-model"
+    launch_cmd: |
+      vllm serve /models/roleplay-model-awq \
+        --port 8000 \
+        --quantization awq \
+        --gpu-memory-utilization 0.95 \
+        --max-model-len 4096 \
+        --enable-chunked-prefill \
+        --enable-prefix-caching \
+        --max-num-seqs 128 \
+        --tensor-parallel-size 1 \
+        --dtype auto
+
+  - id: "vllm-awq-no-prefix-cache"
+    engine: vllm
+    host: "localhost"
+    port: 8000
+    model_name: "your-roleplay-model"
+    launch_cmd: |
+      vllm serve /models/roleplay-model-awq \
+        --port 8000 \
+        --quantization awq \
+        --gpu-memory-utilization 0.90 \
+        --max-model-len 8192 \
+        --enable-chunked-prefill \
+        --max-num-seqs 64 \
+        --tensor-parallel-size 1 \
+        --dtype auto
+
+  # --- TensorRT-LLM config (uncomment when ready) ---
+  # - id: "trtllm-awq"
+  #   engine: tensorrt-llm
+  #   host: "localhost"
+  #   port: 8001
+  #   model_name: "your-roleplay-model"
+  #   launch_cmd: |
+  #     trtllm-serve /engines/roleplay-awq \
+  #       --port 8001 \
+  #       --kv_cache_free_gpu_mem_fraction 0.85
+
+# ============================================================
+# Workloads
+# ============================================================
+workloads:
+  # W1: Concurrency sweep with fixed-length synthetic data
+  - id: "concurrency-sweep"
+    dataset: "data/datasets/d1_baseline.jsonl"
+    concurrency: [1, 4, 8, 16, 32, 64, 128]
+    streaming: true
+    endpoint_type: chat
+
+  # W2: ISL/OSL length sweep at fixed concurrency
+  - id: "length-sweep"
+    dataset: "data/datasets/d2_length_sweep.jsonl"
+    concurrency: [16, 32]
+    streaming: true
+    endpoint_type: chat
+
+  # W3: Role-play prefix caching test
+  - id: "roleplay-prefix"
+    dataset: "data/datasets/d4_roleplay_prefix.jsonl"
+    concurrency: [16, 32, 64]
+    streaming: true
+    endpoint_type: chat
+
+  # W4: Production log replay (uncomment after log converter is ready)
+  # - id: "production-replay"
+  #   dataset: "data/datasets/d3_production_replay.jsonl"
+  #   concurrency: [32]
+  #   fixed_schedule: true
+  #   streaming: true
+  #   endpoint_type: chat
